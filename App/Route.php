@@ -1,0 +1,83 @@
+<?php
+
+namespace WFC\App;
+
+use WDR\Core\Helpers\Util;
+use WDR\Core\Helpers\WC;
+
+defined( 'ABSPATH' ) or exit;
+
+class Route {
+	public static function init() {
+		if ( is_admin() ) {
+
+		}
+		//TODO: remove this filter
+		add_filter( 'wdr_addon_list', function ( $add_ons ) {
+			if ( empty( $add_ons['collection_filter'] ) ) {
+				$add_ons['collection_filter'] = [
+					'name'         => 'Collection Filter',
+					'label'        => 'Collection Filter',
+					'author'       => 'Flycart',
+					'version'      => '1.0.0',
+					'description'  => 'Collection Filter',
+					'icon_url'     => '',
+					'addon_url'    => '',
+					'download_url' => '',
+					'plugin_file'  => 'wdr-filter-collections/wdr-filter-collections.php',
+					'page_url'     => '{addon_page}',
+					'settings_url' => '',
+					'requires'     => [
+						'wp'       => '',
+						'wc'       => '',
+						'wdr_core' => '',
+						'wdr_pro'  => '',
+					],
+					'dependencies' => [],
+					'is_pro'       => true,
+					'is_external'  => true,
+				];
+			}
+
+			return $add_ons;
+		} );
+		add_action( 'wdr_addons_page', function ( $addon ) {
+			if ( $addon != 'wdr-filter-collections' ) {
+				Util::renderTemplate( WFC_PLUGIN_PATH . 'App/Views/main.php' );
+			}
+		}, 10 );
+		add_action( 'admin_enqueue_scripts', function () {
+			if ( ! WC::hasAdminPrivilege() ) {
+				return;
+			}
+			$common_path = WFC_PLUGIN_PATH . 'assets/js/dist';
+			$js_files    = Util::getDirFileLists( $common_path );
+			foreach ( $js_files as $file ) {
+				$path         = str_replace( WFC_PLUGIN_PATH, '', $file );
+				$js_file_name = str_replace( $common_path . '/', '', $file );
+				if ( $js_file_name == 'main.bundle.js' ) {
+					$js_name     = WFC_PLUGIN_SLUG . '-react-ui-' . substr( $js_file_name, 0, - 3 );
+					$js_file_url = WFC_PLUGIN_URL . $path;
+					wp_register_script( $js_name, $js_file_url, [], WFC_PLUGIN_VERSION . '&t=' . time() );
+					wp_enqueue_script( $js_name );
+				}
+			}
+		} );
+		add_filter( 'wdr_filters', function ( $filters ) {
+			if ( ! is_array( $filters ) || ! empty( $filters['collections'] ) ) {
+				return $filters;
+			}
+			if ( ! empty( $filters ) && ! isset( $filters['collections'] ) ) {
+				$filters['collections'] = [
+					'label'       => __( 'Filter Collection', 'wdr-filter-collections' ),
+					'description' => __( 'Collection of filters', 'wdr-filter-collections' ),
+				];
+				if ( Util::isPro() ) {
+					$filters['collections']['handler'] = '\WFC\App\Filters\Collection';
+				}
+			}
+
+			return $filters;
+		} );
+	}
+}

@@ -1,0 +1,23 @@
+{
+  "name": "flycartinc/wdr-filter-collections",
+  "description": "Filter collection for Discount Rule plugin.",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "cartrabbit",
+      "email": "email@example.com"
+    }
+  ],
+  "require": {
+    "php": "7.4.*",
+    "ext-json": "*",
+    "vlucas/valitron": "^1.4",
+    "yahnis-elsts/plugin-update-checker": "^4.11"
+  },
+  "autoload": {
+    "psr-4": {
+      "WFC\\": ""
+    }
+  }
+}
