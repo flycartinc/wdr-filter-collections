@@ -4,13 +4,15 @@ namespace WFC\App;
 
 use WDR\Core\Helpers\Util;
 use WDR\Core\Helpers\WC;
+use WFC\App\Controllers\Labels;
 
 defined( 'ABSPATH' ) or exit;
 
 class Route {
 	public static function init() {
 		if ( is_admin() ) {
-
+			add_action( 'wp_ajax_wfc_local_data', [ Labels::class, 'getLocalData' ] );
+			add_action( 'wp_ajax_wfc_get_labels', [ Labels::class, 'getLabels' ] );
 		}
 		//TODO: remove this filter
 		add_filter( 'wdr_addon_list', function ( $add_ons ) {

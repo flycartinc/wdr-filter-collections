@@ -37,7 +37,7 @@ if ( ! function_exists( 'isWDRPluginVersion' ) ) {
 if ( ! isWDRDiscountRuleActive() || isWDRV2Version() ) {
 	//return;
 }
-
+defined( 'WFC_PLUGIN_NAME' ) || define( 'WFC_PLUGIN_NAME', __( 'Discount Rules: Collections', 'wdr-filter-collections' ) );
 defined( 'WFC_PLUGIN_FILE' ) || define( 'WFC_PLUGIN_FILE', __FILE__ );
 defined( 'WFC_PLUGIN_PATH' ) || define( 'WFC_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 defined( 'WFC_PLUGIN_URL' ) || define( 'WFC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
