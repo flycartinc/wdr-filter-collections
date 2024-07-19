@@ -33,6 +33,13 @@ if ( ! function_exists( 'isWDRPluginVersion' ) ) {
 		return is_array( $plugin_data ) && ! empty( $plugin_data['Version'] ) && version_compare( $plugin_data['Version'], '3.0.0', '<' );
 	}
 }
+// declare WooCommerce feature compatibility
+add_action( 'before_woocommerce_init', function () {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+	}
+} );
+
 // checked Discount rule available and checked is v2 discount version
 if ( ! isWDRDiscountRuleActive() || isWDRV2Version() ) {
 	//return;
@@ -51,4 +58,5 @@ require WFC_PLUGIN_PATH . 'vendor/autoload.php';
 if ( ! class_exists( '\WFC\App\Route' ) ) {
 	return;
 }
-\WFC\App\Route::init();
+\WFC\App\Setup::init();
+add_action( 'wdr_after_init', [ \WFC\App\Route::class, 'init' ] );

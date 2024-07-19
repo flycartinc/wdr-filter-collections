@@ -24,7 +24,8 @@ const App: FC = () => {
                 action: "wfc_get_labels",
             }
             let labelsRes = await PostRequest(labelParams);
-            setLabels(labelsRes?.data)
+            let resJSONLabel = getJSONData(labelsRes?.data);
+            setLabels(resJSONLabel?.data)
         }
         setLoading(false);
     }

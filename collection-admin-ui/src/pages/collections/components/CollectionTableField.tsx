@@ -1,0 +1,14 @@
+import React from 'react';
+import {HeaderProps} from "../collections.types";
+
+const CollectionTableField = ({
+                                  children,
+                                  colSpan,
+                                  gap = "wdr-rbbt-gap-x-2"
+                              }: HeaderProps & React.PropsWithChildren) => {
+    return <div className={`wdr-rule-table-header wdr-rbbt-flex wdr-rbbt-${colSpan}   ${gap} wdr-rbbt-items-center  `}>
+        {children}
+    </div>
+};
+
+export default CollectionTableField;

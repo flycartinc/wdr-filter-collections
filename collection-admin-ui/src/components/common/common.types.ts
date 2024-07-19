@@ -5,10 +5,13 @@ export interface TabProps {
     path: string;
     icon: string;
 }
+
 // @ts-ignore
 export type TrashFunction = (id: string[] | string, status?: string) => void;
 export type DuplicateFunction = (id: string[] | string) => void;
 export type BulkActionFunction = (status: string, ids: string[]) => void;
+export type MultiDeleteFunction = (ids: string[]) => void;
+
 interface ValuesType {
     show: boolean;
     setShow: React.Dispatch<React.SetStateAction<boolean>>;
@@ -21,6 +24,7 @@ interface ValuesType {
     title: string;
     status: string;
 }
+
 export interface AlertDialogProps {
     values?: ValuesType;
 }
@@ -90,7 +94,7 @@ export interface RuleStatus {
 export interface InputWrapperProps {
     label?: string,
     desc?: string,
-    warningDescForLabel?:string,
+    warningDescForLabel?: string,
     label_desc?: string,
     width?: string | undefined,
     errorMessage?: string;
@@ -108,7 +112,7 @@ export interface InputDescriptionProps {
     color?: string;
     errorMessage?: string;
     readDocs?: any;
-    extraStyles?:any
+    extraStyles?: any
 }
 
 export interface DropdownProps {
@@ -155,7 +159,7 @@ export interface DeleteProps {
 export interface TextProps {
     color?: string,
     fontSize?: string,
-    dangerouslySetInnerHTML?:any
+    dangerouslySetInnerHTML?: any
     fontWeight?: string,
     click?: (e: any) => void,
     cursor?: string,
