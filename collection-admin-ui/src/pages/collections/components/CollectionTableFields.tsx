@@ -57,7 +57,7 @@ const CollectionTableFields = ({
                     extraStyles={"wdr-rbbt-overflow-hidden wdr-rbbt-max-w-max wdr-rbbt-overflow-ellipsis wdr-rbbt-whitespace-nowrap wdr-rbbt-py-1 wdr-rbbt-w-[90%]"}
                     color={"wdr-rbbt-text-primary"}
                     cursor={"wdr-rbbt-cursor-pointer"}
-                    tooltipTitle={collection.modified_at_formatted}>{collection.create_at_formatted}
+                    tooltipTitle={collection.modified_at_formatted}>{collection.created_at_formatted}
                 </Text>
             </RowWrapper>
         </CollectionTableField>

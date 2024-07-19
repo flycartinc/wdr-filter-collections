@@ -10,13 +10,14 @@ class Collections extends BaseModel {
 	const TABLE_NAME = 'wfc_filter_collections';
 
 	public static $fields = [
-		'title'       => '%s',
-		'type'        => '%s',
-		'filters'     => '%s',
-		'created_by'  => '%d',
-		'created_at'  => '%d',
-		'modified_by' => '%d',
-		'modified_at' => '%d',
+		'title'         => '%s',
+		'type'          => '%s',
+		'relation_type' => '%s',
+		'collections'   => '%s',
+		'created_by'    => '%d',
+		'created_at'    => '%d',
+		'modified_by'   => '%d',
+		'modified_at'   => '%d',
 	];
 
 	public function create() {
@@ -24,7 +25,8 @@ class Collections extends BaseModel {
 		        `id` int(11) NOT NULL AUTO_INCREMENT,
                 `title` varchar(255) NOT NULL,
                 `type` varchar(100) NOT NULL,
-                `filters` text NOT NULL,
+     			`relation_type` varchar(100) NOT NULL,
+                `collections` longtext NOT NULL,
                 `created_by` int(11) DEFAULT NULL,
                 `created_at`  int(11) UNSIGNED DEFAULT NULL,
                 `modified_by` int(11) DEFAULT NULL,

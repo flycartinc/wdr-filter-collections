@@ -77,7 +77,7 @@ export interface DataTypes {
     checked: boolean,
     title: string,
     created_at: string,
-    create_at_formatted: string,
+    created_at_formatted: string,
     modified_at: string,
     modified_at_formatted: string,
 }

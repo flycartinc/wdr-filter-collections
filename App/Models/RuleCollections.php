@@ -19,7 +19,7 @@ class RuleCollections extends BaseModel {
 		        `id` int(11) NOT NULL AUTO_INCREMENT,
                 `rule_id` int(11) NOT NULL,
                 `collection_id` int(100) NOT NULL,
-    			UNIQUE KEY (`rule_id`, `collection_id`),
+    			UNIQUE KEY rule_collection_idx (`rule_id`, `collection_id`),
                 PRIMARY KEY (`id`)
 			) {charset_collate};" );
 	}
