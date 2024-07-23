@@ -3,7 +3,9 @@
 namespace WFC\App\Filters;
 
 use WDR\Core\Controllers\Admin\Rules;
+use WDR\Core\Helpers\Module;
 use WDR\Core\Modules\Filters\BaseFilter;
+use WFC\App\Models\Collections;
 
 defined( 'ABSPATH' ) or exit;
 
@@ -64,9 +66,51 @@ class Collection extends BaseFilter {
 		if ( empty( $data['method'] ) || empty( $data['value'] ) ) {
 			return false;
 		}
+		$status = false;
+
+		foreach ( $data['value'] as $collection_id ) {
+			$status            = true;
+			$collection_status = false;
+			$collection        = Collections::getById( $collection_id );
+			if ( ! empty( $collection ) && $collection['id'] == $collection_id ) {
+				$relation_ship     = ! empty( $collection['relation_type'] ) ? $collection['relation_type'] : 'and';
+				$collection_status = ( $relation_ship == 'and' );
+				foreach ( self::getFilters( $collection ) as $filter ) {
+					if ( empty( $filter['type'] ) ) {
+						continue;
+					}
+					$handler = Module::getHandler( 'filters', $filter['type'] );
+
+					if ( $handler && $handler->check( $filter, $product, $args ) ) {
+						if ( $relation_ship == 'or' ) {
+							$collection_status = true;
+							break;
+						}
+					} else {
+						if ( $relation_ship == 'and' ) {
+							$collection_status = false;
+							break;
+						}
+					}
+				}
+			}
+			if ( ! $collection_status ) {
+				$status = false;
+
+				return false;
+			}
+		}
 
 		// Check with selected collection values
-		return true;
+		return $status;
+	}
+
+	protected static function getFilters( $collection ) {
+		if ( ! is_array( $collection ) || empty( $collection['collections'] ) ) {
+			return [];
+		}
+
+		return is_string( $collection['collections'] ) ? json_decode( $collection['collections'], true ) : [];
 	}
 
 	/**
@@ -77,9 +121,18 @@ class Collection extends BaseFilter {
 	 * @return array
 	 */
 	function fetch( array $args ): array {
-		$data = [];
+		$data    = [];
+		$default = [ 'search' => '', 'limit' => 20 ];
+		$args    = wp_parse_args( $args, $default );
+		foreach ( Collections::gets( $args ) as $collection ) {
+			if ( isset( $collection['id'] ) && $collection['id'] > 0 ) {
+				$data[] = [
+					'label' => $collection['title'],
+					'value' => $collection['id'],
+				];
+			}
+		}
 
-		// TODO: search selected collection list
 		return $data;
 	}
 
@@ -91,7 +144,23 @@ class Collection extends BaseFilter {
 	 * @return array
 	 */
 	public function addLabel( array $data ): array {
-		//TODO: add labels
+		if ( is_array( $data['value'] ) && ! empty( $data['value'] ) ) {
+			$data['value'] = array_filter( array_map( function ( $id ) {
+				if ( $id <= 0 ) {
+					return false;
+				}
+				$collection = Collections::getById( $id );
+				if ( isset( $collection['id'] ) && $collection['id'] > 0 ) {
+					$data['label'] = ! empty( $collection['title'] ) ? $collection['title'] : '';
+					$data['value'] = $id;
+
+					return $data;
+				}
+
+				return false;
+			}, $data['value'] ) );
+		}
+
 		return $data;
 	}
 

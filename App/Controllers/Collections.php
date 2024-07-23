@@ -34,7 +34,7 @@ class Collections {
 			'order_dir' => $order_dir
 		];
 
-		$collections      = CollectionModel::get( $args );
+		$collections      = CollectionModel::gets( $args );
 		$collection_count = CollectionModel::getTotalCount( [ 'search' => $search ] );
 		wp_send_json_success( [ 'items' => $collections, 'total_count' => $collection_count, 'limit' => $limit ] );
 	}

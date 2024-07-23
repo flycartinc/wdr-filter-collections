@@ -35,7 +35,17 @@ class Collections extends BaseModel {
 			) {charset_collate};" );
 	}
 
-	public static function get( $args = [] ) {
+	public static function getById( $id ) {
+		if ( $id <= 0 ) {
+			return 0;
+		}
+		$where = [ 'id' => $id ];
+		$query = self::buildQuery( [ '*' ], self::getTableName(), '', $where );
+
+		return self::fetchData( $query, 'single' );
+	}
+
+	public static function gets( $args = [] ) {
 		$default = [
 			'search'        => '',
 			'limit'         => 5,
