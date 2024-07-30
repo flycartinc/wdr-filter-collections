@@ -1,7 +1,7 @@
 import React from 'react';
 import CollectionTableField from "./CollectionTableField";
-import {ColWrapper, Icon, RowWrapper, Text} from "@/src/components/common";
-import {CollectionTableFieldProps} from "@/src/pages/collections/collections.types";
+import {ColWrapper, Icon, RowWrapper, Text} from "@/src/components/common/Index";
+import {CollectionTableFieldProps} from "@/src/pages/collections.types";
 import {useNavigate} from "react-router-dom";
 import {useLabelsState} from "@/src/zustand";
 import {useLocalState} from "@/src/zustand/localState";
@@ -49,26 +49,6 @@ const CollectionTableFields = ({
                         }}>{collection.title}
                     </Text>
                 </ColWrapper>
-            </RowWrapper>
-        </CollectionTableField>
-        <CollectionTableField colSpan={"col-span-1"}>
-            <RowWrapper gap={"2xl:wdr-rbbt-gap-x-5 wdr-rbbt-gap-x-3"}>
-                <Text
-                    extraStyles={"wdr-rbbt-overflow-hidden wdr-rbbt-max-w-max wdr-rbbt-overflow-ellipsis wdr-rbbt-whitespace-nowrap wdr-rbbt-py-1 wdr-rbbt-w-[90%]"}
-                    color={"wdr-rbbt-text-primary"}
-                    cursor={"wdr-rbbt-cursor-pointer"}
-                    tooltipTitle={collection.modified_at_formatted}>{collection.created_at_formatted}
-                </Text>
-            </RowWrapper>
-        </CollectionTableField>
-        <CollectionTableField colSpan={"col-span-1"}>
-            <RowWrapper gap={"2xl:wdr-rbbt-gap-x-5 wdr-rbbt-gap-x-3"}>
-                <Text
-                    extraStyles={"wdr-rbbt-overflow-hidden wdr-rbbt-max-w-max wdr-rbbt-overflow-ellipsis wdr-rbbt-whitespace-nowrap wdr-rbbt-py-1 wdr-rbbt-w-[90%]"}
-                    color={"wdr-rbbt-text-primary"}
-                    cursor={"wdr-rbbt-cursor-pointer"}
-                    tooltipTitle={collection.modified_at_formatted}>{collection.modified_at_formatted}
-                </Text>
             </RowWrapper>
         </CollectionTableField>
         <CollectionTableField colSpan={"col-span-1"}>

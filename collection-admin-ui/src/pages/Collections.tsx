@@ -1,30 +1,28 @@
-import React, {ChangeEvent, useState} from 'react';
-import {CollectionProps} from "@/src/pages/collections/collections.types";
-import {useLocalState} from "../../zustand/localState";
-import {useLabelsState, usePathState} from "../../zustand";
-import {Option, MultiDeleteFunction} from "@/src/components/common/common.types";
+import React, { useState} from 'react';
+import {useLocalState} from "@/src/zustand/localState";
+import {useGetCollectionState, useLabelsState, usePathState} from "@/src/zustand";
+import {Option, BulkActionFunction} from "@/src/components/common/common.types";
 import {PostRequest} from "@/src/helpers/Request";
 import {getJSONData} from "@/src/helpers/utils";
 import PageWrapper from "@/src/components/common/PageWrapper";
 import GroupShimmering from "@/src/components/common/GroupShimmering";
-import CollectionTable from "@/src/pages/collections/components/CollectionTable";
+import CollectionTable from "@/src/components/collections/CollectionTable";
 
-const Collections = ({collections, totalCollections, pageCount}: CollectionProps) => {
+const Collections = () => {
     const [loading, setLoading] = React.useState<boolean>(false);
     const {localState} = useLocalState();
-    const {labels} = useLabelsState();
-    const {path, setPath} = usePathState()
     const [limit, setLimit] = React.useState<Option>({label: "10", value: "10"})
     let [offset, setOffset] = React.useState<number>(0);
+    const {collections, setCollections} = useGetCollectionState();
+    const [totalCollections, setTotalCollections] = React.useState<string>("")
+    let [pageCount, setPageCount] = React.useState(0);
     const [search, setSearch] = React.useState<string>("");
     const [sortingOrder, setSortingOrder] = React.useState<string>("id_desc");
     const [activeSorting, setActiveSorting] = React.useState<boolean>(false)
     const [searched, setSearched] = useState<boolean>(false)
     const [selectedCollectionList, setSelectedCollectionList] = React.useState<Array<string>>([]);
     const [selectAllCollection, setSelectAllCollection] = React.useState<boolean>(false);
-    const handleMultiDelete: MultiDeleteFunction = (ids: string[]) => {
-        console.log('multiDelete', ids)
-    }
+
     const handleSelectCollection = (id: string) => {
         let list = [...selectedCollectionList];
         if (list.includes(id)) {
@@ -55,9 +53,9 @@ const Collections = ({collections, totalCollections, pageCount}: CollectionProps
         let res = await PostRequest(params);
         let resJSON = getJSONData(res?.data);
         if (resJSON.success) {
-            collections.set(resJSON.data.items)
-            totalCollections.set(resJSON.data.total_count)
-            pageCount.set(Math.ceil(resJSON.data.total_count / resJSON.data.limit))
+            setCollections(resJSON.data.items)
+            setTotalCollections(resJSON.data.total_count)
+            setPageCount(Math.ceil(resJSON.data.total_count / resJSON.data.limit))
             setSearched(true)
         } else if (resJSON.success === false) {
             // TODO: Toast message
@@ -65,10 +63,42 @@ const Collections = ({collections, totalCollections, pageCount}: CollectionProps
         !isSearch && setSearch("")
         setLoading(false);
     };
-    React.useEffect(() => {
-        getCollections()
-        setPath(location.pathname)
-    }, [limit, offset, sortingOrder])
+
+    // const handleBulkAction: BulkActionFunction = async (status: string, ids: string[]) => {
+    //     let params = {
+    //         wdr_nonce: rule_list_nonce,
+    //         action: "wdr_bulk_actions_discount_rule",
+    //         status,// active,draft,trash
+    //         ids,
+    //     }
+    //     setLoading(true);
+    //     let res = await PostRequest(params);
+    //     let resJSON = getJSONData(res?.data);
+    //     if (resJSON.success) {
+    //
+    //         alertifyToast(resJSON.data.message)
+    //
+    //         const lastPage = Math.ceil(parseInt(totalRules.val) / parseInt(limit.value));
+    //         const lastPageCount = parseInt(totalRules.val) - offset;
+    //         const reduce = parseInt(limit.value);
+    //
+    //         if (lastPage == pageCount.val && lastPageCount > ids.length) {
+    //             getRules();
+    //         } else if (status == "trash") {
+    //             const newOffset = offset - reduce;
+    //             setOffset(newOffset >= 0 ? newOffset : 0);
+    //             getRules();
+    //         }
+    //         getRules();
+    //
+    //     } else if (resJSON.success === false) {
+    //         alertifyToast(resJSON.data.message, false)
+    //     }
+    //     setSelectAllRule(false);
+    //     setSelectedRuleList([])
+    //     setBulkActionType({ label: labels.rules_list.bulk_action, value: "bulk_action" })
+    // }
+
     console.log(collections)
     return <PageWrapper customClassName={`wdr-collection-list-container`}>
         {loading ? <GroupShimmering listData={limit.value} dataHeight={`wdr-rbbt-h-[86px]`}/> :
@@ -77,10 +107,11 @@ const Collections = ({collections, totalCollections, pageCount}: CollectionProps
                     val: activeSorting,
                     set: setActiveSorting
                 }}
-                collections={collections.val}
-                deleteCollection={handleMultiDelete}
+                collections={collections}
+                // deleteCollection={handleBulkAction}
                 getCollections={getCollections}
                 handleSelectCollection={handleSelectCollection}
+                // handleStatus={handleBulkAction}
                 limit={limit}
                 setOffset={setOffset}
                 selectAllCollections={{

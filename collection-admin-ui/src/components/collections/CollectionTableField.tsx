@@ -1,5 +1,5 @@
 import React from 'react';
-import {HeaderProps} from "../collections.types";
+import {HeaderProps} from "@/src/pages/collections.types";
 
 const CollectionTableField = ({
                                   children,

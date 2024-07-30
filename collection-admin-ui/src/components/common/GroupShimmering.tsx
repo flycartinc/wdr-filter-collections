@@ -1,6 +1,6 @@
 import React from 'react';
 import {GroupShimmeringProps} from "./common.types";
-import {ShimmerLoader} from "./index";
+import ShimmerLoader from "./ShimmerLoader";
 
 const GroupShimmering: React.FC<GroupShimmeringProps> = ({
                                                              listData = "5",
@@ -19,8 +19,7 @@ const GroupShimmering: React.FC<GroupShimmeringProps> = ({
         return arr;
     }
 
-    return <div
-        className={` wdr-rbbt-w-full wdr-rbbt-flex-col  ${height} wdr-rbbt-flex wdr-rbbt-items-start ${extraStyles}  ${gap}`}>
+    return <div className={` wdr-rbbt-w-full wdr-rbbt-flex-col  ${height} wdr-rbbt-flex wdr-rbbt-items-start ${extraStyles}  ${gap}`}>
         {
             getArrayValue(listData).map((item) => {
                 return <ShimmerLoader key={item.id} height={dataHeight} width={dataWidth}/>

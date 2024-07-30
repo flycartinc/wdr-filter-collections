@@ -1,7 +1,7 @@
 import React, {PropsWithChildren} from 'react';
 import {TextProps} from "./common.types";
 
-const Text = ({
+export const Text = ({
                   children,
                   color = "wdr-rbbt-text-light",
                   fontSize = "wdr-rbbt-text-xs lg:wdr-rbbt-text-sm",
@@ -27,5 +27,3 @@ const Text = ({
         className={`${color} ${fontStyle} ${width} ${fontSize} ${fontWeight} ${cursor} ${extraStyles}`}
     >{children}</p>
 };
-
-export default Text;

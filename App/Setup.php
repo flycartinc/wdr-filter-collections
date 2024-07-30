@@ -24,13 +24,26 @@ class Setup {
 	public static function activate() {
 		Plugin::checkDependencies();
 		self::maybeRunMigration();
+		$slug ="wdr-filter-collections";
+		$active_addons = (array) get_option( 'wdr_active_addons', [] );
+		if ( ! in_array( $slug, $active_addons ) ) {
+			$active_addons[] = $slug;
+		}
+		update_option( 'wdr_active_addons', $active_addons );
 	}
 
 	/**
 	 * Run plugin activation scripts.
 	 */
 	public static function deactivate() {
-		// silence is golden
+		$slug ="wdr-filter-collections";
+		$active_addons = (array) get_option( 'wdr_active_addons', [] );
+		if ( in_array( $slug, $active_addons ) ) {
+			if ( ( $key = array_search( $slug, $active_addons ) ) !== false ) {
+				unset( $active_addons[ $key ] );
+			}
+		}
+		update_option( 'wdr_active_addons', $active_addons );
 	}
 
 	/**

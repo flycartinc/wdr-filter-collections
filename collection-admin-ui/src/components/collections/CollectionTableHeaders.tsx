@@ -1,7 +1,7 @@
 import React from 'react';
 import Header from "./Header";
-import {Icon, RowWrapper, Text} from "@/src/components/common";
-import {CollectionTableHeaderProps} from "@/src/pages/collections/collections.types";
+import {Icon, RowWrapper, Text} from "@/src/components/common/Index";
+import {CollectionsTableHeaderProps} from "@/src/pages/collections.types";
 import {useLocalState} from "@/src/zustand/localState";
 import {handleSorting} from "@/src/helpers/utils";
 import {useLabelsState} from "@/src/zustand";
@@ -14,7 +14,7 @@ const CollectionTableHeaders = ({
                                     sorting,
                                     activeSorting,
                                     setOffset,
-                                }: CollectionTableHeaderProps) => {
+                                }: CollectionsTableHeaderProps) => {
     const {localState} = useLocalState();
     const {labels} = useLabelsState();
     const collectionLabels = labels.collection_list;

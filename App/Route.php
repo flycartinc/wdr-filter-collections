@@ -18,8 +18,8 @@ class Route {
 		}
 		//TODO: remove this filter
 		add_filter( 'wdr_addon_list', function ( $add_ons ) {
-			if ( empty( $add_ons['collection_filter'] ) ) {
-				$add_ons['collection_filter'] = [
+			if ( empty( $add_ons['wdr-filter-collections'] ) ) {
+				$add_ons['wdr-filter-collections'] = [
 					'name'         => 'Collection Filter',
 					'label'        => 'Collection Filter',
 					'author'       => 'Flycart',
@@ -44,9 +44,9 @@ class Route {
 			}
 
 			return $add_ons;
-		} );
+		} );	
 		add_action( 'wdr_addons_page', function ( $addon ) {
-			if ( $addon != 'wdr-filter-collections' ) {
+			if ( $addon == 'wdr-filter-collections' ) {
 				Util::renderTemplate( WFC_PLUGIN_PATH . 'App/Views/main.php' );
 			}
 		}, 10 );

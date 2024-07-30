@@ -3,17 +3,16 @@ import {HashRouter, Navigate, Route, Routes} from "react-router-dom";
 import {PostRequest} from "./helpers/Request";
 import {getJSONData} from './helpers/utils';
 import {useLocalState} from "./zustand/localState";
-import {useGetCollectionState, useLabelsState} from "./zustand";
-import {LoadingAnimation} from "@/src/components/common";
+import {useLabelsState} from "./zustand";
+import LoadingAnimation from "@/src/components/common/LoadingAnimation";
+
+const Collections=React.lazy(()=>import("@/src/pages/Collections"));
 
 const App: FC = () => {
-    const {localState, setLocalState} = useLocalState();
-    const {labels, setLabels} = useLabelsState();
+    const {setLocalState} = useLocalState();
+    const {setLabels} = useLabelsState();
     const [loading, setLoading] = React.useState<boolean>(true);
-    const Collections = React.lazy(() => import(/* webpackChunkName: "Collections" */'./pages/collections/Collections'));
-    const {collections, setCollections} = useGetCollectionState();
-    const [totalCollections, setTotalCollections] = React.useState<string>("")
-    let [pageCount, setPageCount] = React.useState(0);
+
     const getLocalData = async (params: { action: string }) => {
         let res = await PostRequest(params);
         let resJSON = getJSONData(res?.data);
@@ -44,12 +43,7 @@ const App: FC = () => {
                 <HashRouter>
                     <Routes>
                         <Route path='/collections'
-                               element={<Collections collections={{val: collections, set: setCollections}}
-                                                     pageCount={{val: pageCount, set: setPageCount}}
-                                                     totalCollections={{
-                                                         val: totalCollections,
-                                                         set: setTotalCollections
-                                                     }}/>}/>
+                               element={<Collections/>}/>
                         <Route path="/" element={<Navigate to="collections" replace/>}/>
                     </Routes>
                 </HashRouter>
