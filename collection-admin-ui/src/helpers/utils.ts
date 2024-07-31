@@ -51,3 +51,14 @@ export const handleSorting = (setOffset: any, active: CollectionsTableHeaderProp
         sorting.set(getFieldValue(field, active.val))
     })()
 }
+export const getBulkActionLabel = (action: string, rules_list: any) => {
+    const labels: any = {
+        trash: {
+            title: rules_list.delete_rules_title,
+            desc: rules_list.delete_rules_desc,
+            ok: rules_list.delete_rules_ok,
+            cancel: rules_list.delete_rules_cancel,
+        },
+    };
+    return labels[action] || {};
+};

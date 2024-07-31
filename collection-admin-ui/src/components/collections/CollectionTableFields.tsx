@@ -8,6 +8,7 @@ import {useLocalState} from "@/src/zustand/localState";
 import {Card} from "@/src/components/ui/card";
 import {Checkbox} from '@/src/components/ui/checkbox'
 import {Alert} from '@/src/components/common/Alert';
+import {Badge} from '@/src/components/ui/badge';
 
 const CollectionTableFields = ({
                                    collection,
@@ -25,12 +26,8 @@ const CollectionTableFields = ({
     const collectionLabels = labels.collection_list;
 
     return <Card
-        /*draggable={enableDragOrdering}
-        onDragStart={(e) => handleDragStart(e, indexField)}
-        onDragOver={(e) => handleDragOver(e, indexField)}
-        onDrop={(e: any) => handleDrop(e, indexField)}*/
         className={`wdr-rule-${collection.id}-container wdr-rbbt-grid wdr-rbbt-grid-cols-12 wdr-rbbt-items-center wdr-rbbt-gap-2 lg:wdr-rbbt-gap-x-3 wdr-rbbt-w-full wdr-rbbt-p-4 wdr-rbbt-bg-white wdr-rbbt-border wdr-rbbt-border-gray-light wdr-rbbt-rounded wdr-rbbt-shadow-box `}>
-        <CollectionTableField colSpan={`"col-span-3"`}>
+        <CollectionTableField colSpan={`col-span-6`}>
             <RowWrapper gap={"wdr-rbbt-gap-x-3"} alignItems={"wdr-rbbt-items-center"}>
                 <Checkbox checked={selectedCollectionList.includes(collection.id)} onClick={() => {
                     handleSelectCollection(collection.id)
@@ -43,15 +40,15 @@ const CollectionTableFields = ({
                         tooltipTitle={collection.title}
                         click={(e) => {
                             if (e.ctrlKey) {
-                                let contentURL = `${localState.admin_url}?page=woo-discount-rules-addons#/collections/${collection.id}`;
+                                let contentURL = `${localState.admin_url}?page=woo-discount-rules#/rules/${collection.rule_type}/${collection.id}`;
                                 window.open(contentURL, '_blank');
-                            } else navigate(`/collections/${collection.id}`)
+                            } else navigate(`/rules/${collection.rule_type}/${collection.id}`)
                         }}>{collection.title}
                     </Text>
                 </ColWrapper>
             </RowWrapper>
         </CollectionTableField>
-        <CollectionTableField colSpan={"col-span-1"}>
+        <CollectionTableField colSpan={"col-span-6"}>
             <RowWrapper gap={"2xl:wdr-rbbt-gap-x-5 wdr-rbbt-gap-x-3"}>
                 <Icon
                     tooltipTitle={commonLabels.edit_text}

@@ -3,12 +3,6 @@ import { Option, ToggleSwitchValues } from "@/src/components/common/common.types
 
 export interface CollectionTableProps {
     collections: any;
-    handleDragStart: (e: React.DragEvent<HTMLDivElement>, index: number) => void;
-    handleDragOver: (e: React.DragEvent, index: number) => void;
-    handleDrop: (e: React.DragEvent<HTMLDivElement>, targetId: number) => void;
-    dropTargetIndex: number | null;
-    enableDragOrdering: boolean;
-    setEnableDragOrdering: React.Dispatch<React.SetStateAction<boolean>>;
     deleteCollection: (status: string, ids: string[]) => void;
     duplicateCollection: (id: string) => void;
     handleStatus: (id: string, ids: string[]) => void;
@@ -49,12 +43,7 @@ export interface CollectionProps {
 
 export type CollectionTableFieldProps = {
     collection: DataTypes,
-    handleDragStart: (e: React.DragEvent<HTMLDivElement>, index: number) => void,
-    handleDragOver: (e: React.DragEvent, index: number) => void,
-    handleDrop: (e: React.DragEvent<HTMLDivElement>, targetId: number) => void,
     indexField: number,
-    dropTargetIndex: number | null,
-    enableDragOrdering: boolean,
     deleteCollection: (status: string, ids: string[]) => void;
     duplicateCollection: (id: string) => void;
     handleStatus: (id: string, ids: string[]) => void;
@@ -65,10 +54,6 @@ export type CollectionTableFieldProps = {
 }
 
 export interface CollectionsTableHeaderProps {
-    ordering: {
-        val: boolean,
-        set: (b: boolean) => void,
-    },
     selectAllCollection: {
         val: boolean,
         // set: React.Dispatch<React.SetStateAction<boolean>>;

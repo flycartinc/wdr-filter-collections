@@ -44,6 +44,8 @@ const App: FC = () => {
                     <Routes>
                         <Route path='/collections'
                                element={<Collections/>}/>
+                        <Route path='/collection/0'
+                               element={<Collections/>}/>
                         <Route path="/" element={<Navigate to="collections" replace/>}/>
                     </Routes>
                 </HashRouter>

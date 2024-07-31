@@ -48,6 +48,19 @@ export type RowProps = {
     elementRef?: any;
 } & Pick<ColWrapperProps, 'height' | "display" | 'width'>
 
+export interface PaginationProps {
+    handlePageClick: (data: any) => void;
+    pageCount: number;
+    limit?: number;
+    forcePage?: number,
+    loading: boolean;
+}
+
+export interface CollectionStatus {
+    label: string;
+    value: string;
+};
+
 export interface ShimmerLoaderProps {
     width?: string;
     height?: string;

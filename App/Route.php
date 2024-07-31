@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) or exit;
 
 class Route {
 	public static function init() {
+
 		if ( is_admin() ) {
 			add_action( 'wp_ajax_wfc_local_data', [ Labels::class, 'getLocalData' ] );
 			add_action( 'wp_ajax_wfc_get_labels', [ Labels::class, 'getLabels' ] );
@@ -42,7 +43,7 @@ class Route {
 					'is_external'  => true,
 				];
 			}
-
+			
 			return $add_ons;
 		} );	
 		add_action( 'wdr_addons_page', function ( $addon ) {
@@ -51,14 +52,28 @@ class Route {
 			}
 		}, 10 );
 		add_action( 'admin_enqueue_scripts', function () {
+
 			if ( ! WC::hasAdminPrivilege() ) {
 				return;
 			}
-			$common_path = WFC_PLUGIN_PATH . 'assets/js/dist';
+
+			if(!isset($_GET['addon']) || $_GET['addon'] != 'wdr-filter-collections'){
+				return;
+			}
+
+			
+			$suffix = '';
+			wp_register_style( WFC_PLUGIN_SLUG . '-main-css', WFC_PLUGIN_URL . 'assets/admin/css/dist/style.css', array(), WFC_PLUGIN_VERSION, 'screen' );
+		wp_enqueue_style( WFC_PLUGIN_SLUG . '-main-css' );
+		wp_register_style(WFC_PLUGIN_SLUG . '-wfc-font', WFC_PLUGIN_URL . 'assets/admin/css/wfc_fonts' . $suffix . '.css', array(), WFC_PLUGIN_VERSION . '&t=' . time());
+		wp_enqueue_style(WFC_PLUGIN_SLUG . '-wfc-font');
+
+			$common_path = WFC_PLUGIN_PATH . 'assets/admin/js/dist';
 			$js_files    = Util::getDirFileLists( $common_path );
 			foreach ( $js_files as $file ) {
 				$path         = str_replace( WFC_PLUGIN_PATH, '', $file );
 				$js_file_name = str_replace( $common_path . '/', '', $file );
+		
 				if ( $js_file_name == 'main.bundle.js' ) {
 					$js_name     = WFC_PLUGIN_SLUG . '-react-ui-' . substr( $js_file_name, 0, - 3 );
 					$js_file_url = WFC_PLUGIN_URL . $path;

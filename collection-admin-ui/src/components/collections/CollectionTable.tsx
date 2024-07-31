@@ -10,12 +10,6 @@ import {Button} from "@/src/components/ui/button";
 
 const CollectionTable = ({
                              collections,
-                             handleDragStart,
-                             handleDragOver,
-                             handleDrop,
-                             dropTargetIndex,
-                             enableDragOrdering,
-                             setEnableDragOrdering,
                              deleteCollection,
                              duplicateCollection,
                              handleStatus,
@@ -28,7 +22,7 @@ const CollectionTable = ({
                              setOffset,
                              sorting,
                              activeSorting
-                         }: any) => {
+                         }: CollectionTableProps) => {
     const {labels} = useLabelsState();
     const navigate = useNavigate();
 
@@ -40,7 +34,6 @@ const CollectionTable = ({
             selectedCollectionList={selectedCollectionList}
             selectAllCollection={selectAllCollections}
             collectionsLength={collections.length}
-            ordering={{val: enableDragOrdering, set: setEnableDragOrdering}}
             sorting={sorting}
             activeSorting={activeSorting}
         />
@@ -53,11 +46,6 @@ const CollectionTable = ({
                         setBulkActionType={setBulkActionType}
                         collection={collection}
                         indexField={index}
-                        handleDragStart={handleDragStart}
-                        handleDragOver={handleDragOver}
-                        handleDrop={handleDrop}
-                        dropTargetIndex={dropTargetIndex}
-                        enableDragOrdering={enableDragOrdering}
                         deleteCollection={deleteCollection}
                         handleStatus={handleStatus}
                         handleSelectCollection={handleSelectCollection}

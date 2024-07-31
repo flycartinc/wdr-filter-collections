@@ -10,7 +10,7 @@ module.exports = {
     entry: "./src/index.tsx",
     output: {
         path: __dirname,
-        filename: "../assets/js/dist/[name].bundle.js",
+        filename: "../assets/admin/js/dist/[name].bundle.js",
     },
     module: {
         rules: [
@@ -33,7 +33,7 @@ module.exports = {
         }
     },
     plugins: [react, new MiniCssExtractPlugin({
-        filename: "../assets/css/dist/style.css",
+        filename: "../assets/admin/css/dist/style.css",
     })],
 
 };
