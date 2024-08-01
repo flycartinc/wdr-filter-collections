@@ -10,23 +10,21 @@ import {
     AlertDialogTitle,
 
 } from "@/src/components/ui/alert-dialog";
-import {
-    AlertDialogProps,
-    BulkActionFunction,
-    DuplicateFunction,
-    MultiDeleteFunction,
-    TrashFunction
-} from './common.types';
+import {AlertDialogProps, BulkActionFunction, DuplicateFunction, TrashFunction} from './common.types';
 
 export const Alert: React.FC<AlertDialogProps> = ({values}) => {
     const handleActions = () => {
-        if (values?.status === "delete" && values.ids) {
-            return () => (values?.action as MultiDeleteFunction)(values.ids);
+        if (values?.status === "trash" && values.ids) {
+            return () => (values?.action as BulkActionFunction)(values.status, values.ids);
 
-        } /*else {
+        } else if (values?.status === "trash" && !values.ids) {
+            return () => (values?.action as TrashFunction)(values.status, values.id);
+        } else if (values?.status != "trash" && values?.ids) {
+            return () => (values?.action as BulkActionFunction)(values.status, values?.ids);
+        } else {
             //@ts-ignore
             return () => (values?.action as DuplicateFunction)(values?.id);
-        }*/
+        }
     };
 
     return (

@@ -1,4 +1,4 @@
-import {CollectionTableHeaderProps} from "@/src/pages/collections/collections.types";
+import {CollectionsTableHeaderProps} from "@/src/pages/collections.types";
 
 export const isString = (data: any): string => {
     if (typeof data === "string") {
@@ -42,7 +42,7 @@ export const getFieldValue = (field: string, active: boolean) => {
     }
     return active ? fieldValue[field].asc : fieldValue[field].desc;
 }
-export const handleSorting = (setOffset: any, active: CollectionTableHeaderProps["activeSorting"], sorting: CollectionTableHeaderProps["sorting"], field: string) => {
+export const handleSorting = (setOffset: any, active: CollectionsTableHeaderProps["activeSorting"], sorting: CollectionsTableHeaderProps["sorting"], field: string) => {
     setOffset(0)
     active.set(!active.val)
     active.val ? (() => {
@@ -51,3 +51,14 @@ export const handleSorting = (setOffset: any, active: CollectionTableHeaderProps
         sorting.set(getFieldValue(field, active.val))
     })()
 }
+export const getBulkActionLabel = (action: string, rules_list: any) => {
+    const labels: any = {
+        trash: {
+            title: rules_list.delete_rules_title,
+            desc: rules_list.delete_rules_desc,
+            ok: rules_list.delete_rules_ok,
+            cancel: rules_list.delete_rules_cancel,
+        },
+    };
+    return labels[action] || {};
+};

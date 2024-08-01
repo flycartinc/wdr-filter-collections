@@ -1,7 +1,7 @@
 import React from 'react';
 import Header from "./Header";
-import {Icon, RowWrapper, Text} from "@/src/components/common";
-import {CollectionTableHeaderProps} from "@/src/pages/collections/collections.types";
+import {Icon, RowWrapper, Text} from "@/src/components/common/Index";
+import {CollectionsTableHeaderProps} from "@/src/pages/collections.types";
 import {useLocalState} from "@/src/zustand/localState";
 import {handleSorting} from "@/src/helpers/utils";
 import {useLabelsState} from "@/src/zustand";
@@ -14,14 +14,14 @@ const CollectionTableHeaders = ({
                                     sorting,
                                     activeSorting,
                                     setOffset,
-                                }: CollectionTableHeaderProps) => {
+                                }: CollectionsTableHeaderProps) => {
     const {localState} = useLocalState();
     const {labels} = useLabelsState();
     const collectionLabels = labels.collection_list;
 
     return <div
         className={`wdr-rules-table-header-container  wdr-rbbt-grid wdr-rbbt-grid-cols-12 wdr-rbbt-items-center wdr-rbbt-w-full wdr-rbbt-py-3 wdr-rbbt-px-3  `}>
-        <Header colSpan={`${localState.has_languages ? "wdr-rbbt-col-span-4" : "wdr-rbbt-col-span-3"}`}>
+        <Header colSpan={`${localState.has_languages ? "wdr-rbbt-col-span-4" : "wdr-rbbt-col-span-6"}`}>
             <RowWrapper gap={"wdr-rbbt-gap-x-3"} alignItems={"wdr-rbbt-items-center"}>
                 <Checkbox checked={selectAllCollection.val && collectionsLength === selectedCollectionList.length}
                           onClick={
@@ -48,17 +48,8 @@ const CollectionTableHeaders = ({
                 </RowWrapper>
             </RowWrapper>
         </Header>
-        <Header colSpan={`wdr-rbbt-col-span-2`}>
-            <Text fontWeight={"wdr-rbbt-font-semibold"}
-                  color={"wdr-rbbt-text-dark"}>{collectionLabels.created_label}</Text>
-        </Header>
-        <Header colSpan={`${localState.has_languages ? "wdr-rbbt-col-span-1" : "wdr-rbbt-col-span-2"}`}>
-            <Text fontWeight={"wdr-rbbt-font-semibold"}
-                  color={"wdr-rbbt-text-dark"}>{collectionLabels.modified_label}</Text>
-        </Header>
-        <Header colSpan={`wdr-rbbt-col-span-1`}>
-            <Text fontWeight={"wdr-rbbt-font-semibold"}
-                  color={"wdr-rbbt-text-dark"}>{collectionLabels.action_label}</Text>
+        <Header colSpan={`wdr-rbbt-col-span-6`}>
+            <Text fontWeight={"wdr-rbbt-font-semibold"} color={"wdr-rbbt-text-dark"}>{collectionLabels.action_text}</Text>
         </Header>
     </div>
 };

@@ -19,7 +19,7 @@ const Icon = ({
     return <i
         title={tooltipTitle}
         onClick={click}
-        className={`wdr-icon  ${customClass} ${color} wdr wdrf-${icon} ${cursor}   ${fontSize} ${show} ${width}
+        className={`wdr-icon  ${customClass} ${color} wdr wfc-${icon} ${cursor}   ${fontSize} ${show} ${width}
    ${fontWeight} ${opacity} ${extraStyles} 
     `}/>
 };

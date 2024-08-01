@@ -1,29 +1,23 @@
 import React, {lazy} from 'react';
-import CollectionTableHeaders from "@/src/pages/collections/components/CollectionTableHeaders";
+import CollectionTableHeaders from "@/src/components/collections/CollectionTableHeaders";
 
 const CollectionTableFields = lazy(() => import(/* CollectionTableFields */'./CollectionTableFields'))
-import {CollectionTableProps} from "@/src/pages/collections/collections.types";
-import {ColWrapper, ShimmerLoader, Text, Icon} from "@/src/components/common";
+import {CollectionTableProps} from "@/src/pages/collections.types";
+import {ColWrapper, ShimmerLoader, Text, Icon} from "@/src/components/common/Index";
 import {useLabelsState} from "@/src/zustand";
 import {useNavigate} from "react-router-dom";
 import {Button} from "@/src/components/ui/button";
 
 const CollectionTable = ({
                              collections,
-                             /*handleDragStart,
-                             handleDragOver,
-                             handleDrop,
-                             dropTargetIndex,
-                             enableDragOrdering,
-                             setEnableDragOrdering,*/
                              deleteCollection,
-                             /*duplicateCollection,
-                             handleStatus,*/
+                             duplicateCollection,
+                             handleStatus,
                              handleSelectCollection,
                              selectedCollectionList,
                              selectAllCollections,
                              setSelectedCollectionList,
-                             /*setBulkActionType,*/
+                             setBulkActionType,
                              limit,
                              setOffset,
                              sorting,
@@ -31,6 +25,7 @@ const CollectionTable = ({
                          }: CollectionTableProps) => {
     const {labels} = useLabelsState();
     const navigate = useNavigate();
+
     return <div
         className={`wdr-rule-table-container wdr-rbbt-mt-1 wdr-rbbt-flex wdr-rbbt-min-h-[400px] wdr-rbbt-flex-col  `}>
         <CollectionTableHeaders
@@ -39,7 +34,6 @@ const CollectionTable = ({
             selectedCollectionList={selectedCollectionList}
             selectAllCollection={selectAllCollections}
             collectionsLength={collections.length}
-            //ordering={{val: enableDragOrdering, set: setEnableDragOrdering}}
             sorting={sorting}
             activeSorting={activeSorting}
         />
@@ -48,15 +42,12 @@ const CollectionTable = ({
                 return <React.Suspense key={index} fallback={<ShimmerLoader height={"wdr-rbbt-h-10"}/>}>
                     <CollectionTableFields
                         key={index}
+                        duplicateCollection={duplicateCollection}
+                        setBulkActionType={setBulkActionType}
                         collection={collection}
                         indexField={index}
-                        /*handleDragStart={handleDragStart}
-                        handleDragOver={handleDragOver}
-                        handleDrop={handleDrop}
-                        dropTargetIndex={dropTargetIndex}
-                        enableDragOrdering={enableDragOrdering}*/
                         deleteCollection={deleteCollection}
-                        /*handleStatus={handleStatus}*/
+                        handleStatus={handleStatus}
                         handleSelectCollection={handleSelectCollection}
                         selectedCollectionList={selectedCollectionList}
                         setSelectedCollectionList={setSelectedCollectionList}
