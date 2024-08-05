@@ -1,4 +1,4 @@
-import React, {ChangeEvent, useState} from 'react';
+import React, {ChangeEvent, useEffect, useState} from 'react';
 import {useLocalState} from "@/src/zustand/localState";
 import {useGetCollectionState, useLabelsState, usePathState} from "@/src/zustand";
 import {Option, BulkActionFunction, CollectionStatus} from "@/src/components/common/common.types";
@@ -29,38 +29,7 @@ const Collections = () => {
     const [limit, setLimit] = React.useState<Option>({label: "10", value: "10"})
     let [offset, setOffset] = React.useState<number>(0);
     const [bulkActionType, setBulkActionType] = React.useState<Option>({label: "Bulk Action", value: "bulk_action"})
-    const [collections, setCollections] = useState([{
-        "id": "1",
-        "status": "active",
-        "priority": "1",
-        "exclusive": "1",
-        "rule_type": "buy_x_get_y",
-        "title": "Buy x get y",
-        "description": "",
-        "filters": "[{\"type\":\"all_products\"}]",
-        "conditions": null,
-        "discount_context": "item",
-        "discount_data": "{\"type\":\"bxgy_all\",\"operator\":\"product_cumulative\",\"mode\":\"cheapest\",\"recursive\":\"0\",\"ranges\":[{\"from\":\"20\",\"to\":\"30\",\"products\":[],\"categories\":[],\"free_qty\":\"20\",\"free_type\":\"free_product\"}]}",
-        "extra_data": "{\"discount_bar\":{\"display\":\"0\",\"badge_color_picker\":\"#ffffff\",\"badge_text_color_picker\":\"#000000\",\"badge_text\":\"\"},\"condition_relationship\":\"and\"}",
-        "schedule_from": null,
-        "schedule_to": null,
-        "usage_limit": null,
-        "usage_limit_per_user": null,
-        "used_count": "0",
-        "languages": null,
-        "custom_coupons": null,
-        "created_by": "1",
-        "created_at": "1720374198",
-        "updated_by": "1",
-        "updated_at": "1722233855",
-        "display_language": "N\/A",
-        "created_at_formatted": "July 7, 2024 5:43 pm",
-        "updated_at_formatted": "July 29, 2024 6:17 am",
-        "schedule_from_formatted": "N\/A",
-        "schedule_to_formatted": "N\/A",
-        "discount_type_formatted": "Buy X get Y",
-        "server_status": "- ( running )"
-    }]);
+    const [collections, setCollections] = useState([]);
     const [totalCollections, setTotalCollections] = React.useState<string>("")
     let [pageCount, setPageCount] = React.useState(0);
     const [search, setSearch] = React.useState<string>("");
@@ -137,7 +106,7 @@ const Collections = () => {
     const handleBulkAction: BulkActionFunction = async (status: string, ids: string[]) => {
         let params = {
             wdr_nonce: localState.nonce.collection_list_nonce,
-            action: "wdr_bulk_actions_discount_rule",
+            action: "wdr_bulk_actions_filter_collections",
             status,// active,draft,trash
             ids,
         }
@@ -145,7 +114,6 @@ const Collections = () => {
         let res = await PostRequest(params);
         let resJSON = getJSONData(res?.data);
         if (resJSON.success) {
-
             alert(resJSON.data.message)
 
             const lastPage = Math.ceil(parseInt(totalCollections) / parseInt(limit.value));
@@ -166,7 +134,7 @@ const Collections = () => {
         }
         setSelectAllCollection(false);
         setSelectedCollectionList([])
-        setBulkActionType({label: labels.rules_list.bulk_action, value: "bulk_action"})
+        setBulkActionType({label: labels.collections_list.bulk_action, value: "bulk_action"})
     }
 
     const handlePagination = (data: any) => {
@@ -180,24 +148,10 @@ const Collections = () => {
         setSelectAllCollection(false);
         setLimit(option)
     }
-    const duplicateCollection = async (id: string) => {
-        let params = {
-            wdr_nonce: localState.nonce.collection_list_nonce,
-            action: "wdr_duplicate_discount_rule",
-            id
-        }
-        let res = await PostRequest(params);
-        let resJSON = getJSONData(res?.data);
-        if (resJSON.success) {
-            alert(resJSON.data.message)
-            getCollections();
-        } else if (resJSON.success === false) {
-            alert(resJSON.data.message)
-        }
 
-
-        console.log(collections)
-    };
+    useEffect(() => {
+        getCollections()
+    }, []);
 
     return <PageWrapper customClassName={`wdr-collection-list-container`}>
         <FlexBetweenWrapper>
@@ -258,7 +212,7 @@ const Collections = () => {
                         extraStyles={"wdr-rbbt-relative wdr-rbbt-left-9 wdr-rbbt-transform"}
                         fontSize={"wdr-rbbt-text-base"}
                         icon={"search"}
-                        customClass={"wfc-rule-search-icon"} />
+                        customClass={"wfc-collection-search-icon"} />
                     <Input
                         className="wdr-rbbt-pl-10 !wdr-rbbt-w-68"
                         value={search}
@@ -269,7 +223,7 @@ const Collections = () => {
                         onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
                             if (e.key === "Enter") getCollections(true);
                         }}
-                        placeholder={labels.collection_list.search_rules}
+                        placeholder={labels.collection_list.search_collections}
                     />
                     {
                         search.length > 0 &&
@@ -282,7 +236,7 @@ const Collections = () => {
                             }}
                             fontSize={"wdr-rbbt-text-lg"}
                             icon={"close-circle"}
-                            customClass={"wfc-rule-clear-icon"} />
+                            customClass={"wfc-collection-clear-icon"} />
                     }
                     <Button
                         disabled={search.length == 0}
@@ -315,7 +269,6 @@ const Collections = () => {
                     val: activeSorting,
                     set: setActiveSorting
                 }}
-                duplicateCollection={duplicateCollection}
                 collections={collections}
                 deleteCollection={handleBulkAction}
                 setBulkActionType={setBulkActionType}

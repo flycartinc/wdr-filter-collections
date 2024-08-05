@@ -26,8 +26,8 @@ const CollectionTableFields = ({
     const collectionLabels = labels.collection_list;
 
     return <Card
-        className={`wdr-rule-${collection.id}-container wdr-rbbt-grid wdr-rbbt-grid-cols-12 wdr-rbbt-items-center wdr-rbbt-gap-2 lg:wdr-rbbt-gap-x-3 wdr-rbbt-w-full wdr-rbbt-p-4 wdr-rbbt-bg-white wdr-rbbt-border wdr-rbbt-border-gray-light wdr-rbbt-rounded wdr-rbbt-shadow-box `}>
-        <CollectionTableField colSpan={`col-span-6`}>
+        className={`wdr-collection-${collection.id}-container wdr-rbbt-grid wdr-rbbt-grid-cols-12 wdr-rbbt-items-center wdr-rbbt-gap-2 lg:wdr-rbbt-gap-x-3 wdr-rbbt-w-full wdr-rbbt-p-4 wdr-rbbt-bg-white wdr-rbbt-border wdr-rbbt-border-gray-light wdr-rbbt-rounded wdr-rbbt-shadow-box `}>
+        <CollectionTableField colSpan={`col-span-3`}>
             <RowWrapper gap={"wdr-rbbt-gap-x-3"} alignItems={"wdr-rbbt-items-center"}>
                 <Checkbox checked={selectedCollectionList.includes(collection.id)} onClick={() => {
                     handleSelectCollection(collection.id)
@@ -40,40 +40,50 @@ const CollectionTableFields = ({
                         tooltipTitle={collection.title}
                         click={(e) => {
                             if (e.ctrlKey) {
-                                let contentURL = `${localState.admin_url}?page=woo-discount-rules#/rules/${collection.rule_type}/${collection.id}`;
+                                let contentURL = `${localState.admin_url}?page=woo-discount-rules#/collections/${collection.collection_type}/${collection.id}`;
                                 window.open(contentURL, '_blank');
-                            } else navigate(`/rules/${collection.rule_type}/${collection.id}`)
+                            } else navigate(`/collections/${collection.collection_type}/${collection.id}`)
                         }}>{collection.title}
                     </Text>
                 </ColWrapper>
             </RowWrapper>
         </CollectionTableField>
-        <CollectionTableField colSpan={"col-span-6"}>
+        <CollectionTableField colSpan={`col-span-3`}>
+            <RowWrapper gap={"wdr-rbbt-gap-x-3"} alignItems={"wdr-rbbt-items-center"}>
+                <Text
+                    extraStyles={"wdr-rbbt-overflow-hidden wdr-rbbt-max-w-max wdr-rbbt-overflow-ellipsis wdr-rbbt-whitespace-nowrap wdr-rbbt-py-1 wdr-rbbt-w-[90%]"}
+                    color={"wdr-rbbt-text-primary"}
+                    cursor={"wdr-rbbt-cursor-pointer"}
+                   >Created
+                </Text>
+            </RowWrapper>
+        </CollectionTableField>
+        <CollectionTableField colSpan={`col-span-3`}>
+            <RowWrapper gap={"wdr-rbbt-gap-x-3"} alignItems={"wdr-rbbt-items-center"}>
+                <Text
+                    extraStyles={"wdr-rbbt-overflow-hidden wdr-rbbt-max-w-max wdr-rbbt-overflow-ellipsis wdr-rbbt-whitespace-nowrap wdr-rbbt-py-1 wdr-rbbt-w-[90%]"}
+                    color={"wdr-rbbt-text-primary"}
+                    cursor={"wdr-rbbt-cursor-pointer"}
+                   >Modified
+                </Text>
+            </RowWrapper>
+        </CollectionTableField>
+        <CollectionTableField colSpan={"col-span-3"}>
             <RowWrapper gap={"2xl:wdr-rbbt-gap-x-5 wdr-rbbt-gap-x-3"}>
                 <Icon
                     tooltipTitle={commonLabels.edit_text}
                     color={"wdr-rbbt-text-light hover:wdr-rbbt-text-primary"}
                     icon={"edit"}
-                    customClass={"wdr-rule-edit-icon"}
+                    customClass={"wdr-collection-edit-icon"}
                     click={() => {
                         navigate(`/collections/${collection.id}`)
                     }}
                 />
-                {/*<Icon
-                    tooltipTitle={commonLabels.duplicate_text}
-                    color={"wdr-rbbt-text-light hover:wdr-rbbt-text-green-primary"}
-                    icon={"copy"}
-                    customClass={"wdr-rule-copy-icon"}
-                    // click={() => duplicateRule(rule.id)}
-                    click={() => {
-                        setDuplicateConfirmAlertShow(true)
-                    }}
-                />*/}
                 <Icon
                     tooltipTitle={commonLabels.delete_text}
                     color={"wdr-rbbt-text-light hover:wdr-rbbt-text-red-primary"}
                     icon={"trash"}
-                    customClass={"wdr-rule-delete-icon"}
+                    customClass={"wdr-collection-delete-icon"}
                     click={() => {
                         setDeleteConfirmAlertShow(true)
                     }}
@@ -92,7 +102,7 @@ const CollectionTableFields = ({
                         message: collectionLabels.delete_collection_message,
                         ok: collectionLabels.delete_ok,
                         cancel: collectionLabels.delete_cancel,
-                        title: collectionLabels.delete_rule_title,
+                        title: collectionLabels.delete_collection_title,
                         status: "delete",
                     },
                 })}

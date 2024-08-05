@@ -20,8 +20,8 @@ const CollectionTableHeaders = ({
     const collectionLabels = labels.collection_list;
 
     return <div
-        className={`wdr-rules-table-header-container  wdr-rbbt-grid wdr-rbbt-grid-cols-12 wdr-rbbt-items-center wdr-rbbt-w-full wdr-rbbt-py-3 wdr-rbbt-px-3  `}>
-        <Header colSpan={`${localState.has_languages ? "wdr-rbbt-col-span-4" : "wdr-rbbt-col-span-6"}`}>
+        className={`wdr-collections-table-header-container  wdr-rbbt-grid wdr-rbbt-grid-cols-12 wdr-rbbt-items-center wdr-rbbt-w-full wdr-rbbt-py-3 wdr-rbbt-px-3  `}>
+        <Header colSpan={`wdr-rbbt-col-span-3`}>
             <RowWrapper gap={"wdr-rbbt-gap-x-3"} alignItems={"wdr-rbbt-items-center"}>
                 <Checkbox checked={selectAllCollection.val && collectionsLength === selectedCollectionList.length}
                           onClick={
@@ -48,7 +48,13 @@ const CollectionTableHeaders = ({
                 </RowWrapper>
             </RowWrapper>
         </Header>
-        <Header colSpan={`wdr-rbbt-col-span-6`}>
+        <Header colSpan={`wdr-rbbt-col-span-3`}>
+            <Text fontWeight={"wdr-rbbt-font-semibold"} color={"wdr-rbbt-text-dark"}>{collectionLabels.created}</Text>
+        </Header>
+        <Header colSpan={`wdr-rbbt-col-span-3`}>
+            <Text fontWeight={"wdr-rbbt-font-semibold"} color={"wdr-rbbt-text-dark"}>{collectionLabels.modified}</Text>
+        </Header>
+        <Header colSpan={`wdr-rbbt-col-span-3`}>
             <Text fontWeight={"wdr-rbbt-font-semibold"} color={"wdr-rbbt-text-dark"}>{collectionLabels.action_text}</Text>
         </Header>
     </div>

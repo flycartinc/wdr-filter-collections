@@ -11,7 +11,6 @@ import {Button} from "@/src/components/ui/button";
 const CollectionTable = ({
                              collections,
                              deleteCollection,
-                             duplicateCollection,
                              handleStatus,
                              handleSelectCollection,
                              selectedCollectionList,
@@ -27,7 +26,7 @@ const CollectionTable = ({
     const navigate = useNavigate();
 
     return <div
-        className={`wdr-rule-table-container wdr-rbbt-mt-1 wdr-rbbt-flex wdr-rbbt-min-h-[400px] wdr-rbbt-flex-col  `}>
+        className={`wdr-collection-table-container wdr-rbbt-mt-1 wdr-rbbt-flex wdr-rbbt-min-h-[400px] wdr-rbbt-flex-col  `}>
         <CollectionTableHeaders
             setOffset={setOffset}
             limit={limit}
@@ -42,7 +41,6 @@ const CollectionTable = ({
                 return <React.Suspense key={index} fallback={<ShimmerLoader height={"wdr-rbbt-h-10"}/>}>
                     <CollectionTableFields
                         key={index}
-                        duplicateCollection={duplicateCollection}
                         setBulkActionType={setBulkActionType}
                         collection={collection}
                         indexField={index}
@@ -56,8 +54,8 @@ const CollectionTable = ({
             })}
         </ColWrapper> : <ColWrapper alignItems={"wdr-rbbt-items-center"} justifyContent={"wdr-rbbt-justify-center"}
                                     extraStyles={"wdr-rbbt-min-h-[400px]"}>
-            <Icon fontSize={"wdr-rbbt-text-[80px]"} icon={"not-found"} customClass={"wdr-empty-rule-icon"}/>
-            <Text fontSize={"wdr-rbbt-text-base"} color={"wdr-rbbt-text-dark"}>{labels.common.no_rules_found}</Text>
+            <Icon fontSize={"wdr-rbbt-text-[80px]"} icon={"not-found"} customClass={"wdr-empty-collection-icon"}/>
+            <Text fontSize={"wdr-rbbt-text-base"} color={"wdr-rbbt-text-dark"}>{labels.common.no_collections_found}</Text>
             {/*<Button className=' wdr-rbbt-flex wdr-rbbt-gap-2'
                     onClick={() => {
                         navigate(`/add_new_rule`)
