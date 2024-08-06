@@ -229,7 +229,7 @@ img{
     background: #8c8f94 !important;
 }
 
-.wdr-search-rule-input, .wdr-search-addon-input {
+.wdr-search-collection-input, .wdr-search-addon-input {
     padding-left: 40px !important;
     padding-right: 0px !important;
 }

@@ -4,7 +4,6 @@ import { Option, ToggleSwitchValues } from "@/src/components/common/common.types
 export interface CollectionTableProps {
     collections: any;
     deleteCollection: (status: string, ids: string[]) => void;
-    duplicateCollection: (id: string) => void;
     handleStatus: (id: string, ids: string[]) => void;
     handleSelectCollection: (id: string) => void;
     selectedCollectionList: string[];
@@ -44,8 +43,7 @@ export interface CollectionProps {
 export type CollectionTableFieldProps = {
     collection: DataTypes,
     indexField: number,
-    deleteCollection: (status: string, ids: string[]) => void;
-    duplicateCollection: (id: string) => void;
+    deleteCollection: (status: string, ids: string[]) => void
     handleStatus: (id: string, ids: string[]) => void;
     handleSelectCollection: (id: string) => void;
     selectedCollectionList: string[];
@@ -78,7 +76,7 @@ export interface DataTypes {
     checked: boolean,
     title: string,
     exclusive: string;
-    rule_type: string,
+    collection_type: string,
     discount_type_formatted: string,
     start_date: string,
     expires_on: string,

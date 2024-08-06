@@ -5,6 +5,7 @@ import {getJSONData} from './helpers/utils';
 import {useLocalState} from "./zustand/localState";
 import {useLabelsState} from "./zustand";
 import LoadingAnimation from "@/src/components/common/LoadingAnimation";
+import CreateCollection from "@/src/components/CreateCollection/CreateCollection";
 
 const Collections=React.lazy(()=>import("@/src/pages/Collections"));
 
@@ -45,7 +46,7 @@ const App: FC = () => {
                         <Route path='/collections'
                                element={<Collections/>}/>
                         <Route path='/collection/0'
-                               element={<Collections/>}/>
+                               element={<CreateCollection/>}/>
                         <Route path="/" element={<Navigate to="collections" replace/>}/>
                     </Routes>
                 </HashRouter>

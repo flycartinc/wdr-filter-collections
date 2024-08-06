@@ -6,7 +6,7 @@ const CollectionTableField = ({
                                   colSpan,
                                   gap = "wdr-rbbt-gap-x-2"
                               }: HeaderProps & React.PropsWithChildren) => {
-    return <div className={`wdr-rule-table-header wdr-rbbt-flex wdr-rbbt-${colSpan}   ${gap} wdr-rbbt-items-center  `}>
+    return <div className={`wdr-collection-table-header wdr-rbbt-flex wdr-rbbt-${colSpan}   ${gap} wdr-rbbt-items-center  `}>
         {children}
     </div>
 };

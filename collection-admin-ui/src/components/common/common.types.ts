@@ -35,6 +35,86 @@ export interface ColWrapperProps {
     elementRef?: any;
 }
 
+
+export interface InputWrapperProps {
+    label?: string,
+    desc?: string,
+    warningDescForLabel?:string,
+    label_desc?: string,
+    width?: string | undefined,
+    errorMessage?: string;
+    warningDesc?: string;
+    span?: string;
+    extraStyles?: string;
+    readDocs?: any;
+    descStyles?: string;
+    isOptional?: boolean;
+    label_readDocs?: any;
+}
+
+export interface DeleteProps {
+    click: () => void,
+    disabled?: boolean;
+    extraStyles?: string;
+    toolTipTitle?: string;
+}
+
+export interface SelectProps {
+    options?: any,
+    readonly?: boolean,
+    // groupedOptions?: GroupedOption[]
+    width?: string | undefined,
+    menuPlacement?: string,
+    isSearchable?: boolean,
+    isMulti?: boolean,
+    isDisabled?: boolean,
+    placeholder?: string;
+    onChange?: (value: any) => void;
+    value?: string | string[] | Option[],
+    customClassName: string,
+    isClearable?: boolean,
+    isGrouped?: boolean;
+    isAsyncSelect?: boolean;
+    loadOptions?: any;
+    searchValue?: string;
+    error?: boolean;
+    nestedSelectItems?: boolean
+}
+
+export interface SectionTitleDescProps {
+    desc?: string;
+    title: string;
+    isOptional?: boolean;
+}
+
+export interface InputDescriptionProps {
+    desc?: string;
+    color?: string;
+    errorMessage?: string;
+    readDocs?: any;
+    extraStyles?:any
+}
+
+export interface PageTitleContainerProps {
+    label: string,
+    fontSize?: string,
+    version?: string,
+}
+export interface SectionFieldsProps {
+    width?: string;
+    extraStyles?: string;
+    padding?: string;
+}
+
+export interface SmallProps {
+    color?: string,
+    fontSize?: string,
+    fontWeight?: string,
+    click?: () => void,
+    cursor?: string,
+    extraStyles?: string,
+}
+
 export type RowProps = {
     gap?: string,
     onMouseEnter?: any,
