@@ -1,7 +1,7 @@
 import React from "react";
 import {
     ColWrapper,
-    RowWrapper,
+    RowWrapper, SelectField,
     Text,
 } from "@/src/components/common/Index";
 import SectionFieldsWrapper from "@/src/components/common/SectionFieldWrapper";
@@ -13,7 +13,7 @@ import {
     useCollectionState,
 } from "@/src/zustand";
 import {
-    getJSONData,
+    getJSONData, handleFields,
     handleShowAllProductsWarningCard,
 } from "@/src/helpers/utils";
 import SectionTitleDescContainer from "@/src/components/common/SectionTitleDescContainer";
@@ -24,6 +24,7 @@ import {Card} from "@/src/components/ui/card";
 import FilterInputSheet from "./FilterInputSheet";
 import {useLocalState} from "@/src/zustand/localState";
 import {PostRequest} from "@/src/helpers/Request";
+import {Option} from "@/src/components/common/common.types";
 
 export interface FiltersProps {
     showFilterWarning: {
@@ -88,6 +89,17 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
         }
     };
 
+    const matchAllOrAny = [
+        {
+            value: "and",
+            label: labels.common.match_all
+        },
+        {
+            value: "or",
+            label: labels.common.match_any
+        }
+    ]
+
     const handleUpdateFilter = (
         key_value: number,
         type: string,
@@ -119,7 +131,7 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
         setDrawerSaveLoading(true)
         let params = {
             wdr_nonce: localState.nonce.collection_validate_nonce,
-            action: "wdr_collection_filter_validate",
+            action: "wfc_collection_filter_validate",
             filters: tempFilter ? JSON.stringify(tempFilter) : {},
         }
         let res = await PostRequest(params);
@@ -147,12 +159,26 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
     return (
         <Card className="wdr-rbbt-p-4 !wdr-rbbt-shadow-md">
             <ColWrapper>
-                <RowWrapper justifyContent={"wdr-rbbt-justify-between"}>
+                <RowWrapper justifyContent={"wdr-rbbt-justify-between wdr-rbbt-grid wdr-rbbt-grid-cols-12"}>
                     <SectionTitleDescContainer
+                        extraStyles={"wdr-rbbt-col-span-9"}
                         title={labels.filters.title}
                         desc={labels.filters.desc}
                     />
+                    <ColWrapper customClassName={"wdr-rbbt-flex-col wdr-rbbt-items-end !wdr-rbbt-gap-y-2 wdr-rbbt-col-span-3"}>
+                        <Text color={"wdr-rbbt-text-light"} fontSize={"wdr-rbbt-text-xs"}
+                              fontWeight={"wdr-rbbt-font-semibold"}>
+                            {labels.filters.filter_relationship}
+                        </Text>
+                        <SelectField
+                            value={State.relation_type}
+                            options={matchAllOrAny}
+                            onChange={(value: Option) => {
+                                setState(handleFields(State, value, "relation_type"))
+                            }}
+                            customClassName={'!wdr-rbbt-w-auto'} />
 
+                    </ColWrapper>
                     {/*<FilterTypeDropdown handleAddFilter={handleAddFilter}/>*/}
                 </RowWrapper>
                 {handleShowAllProductsWarningCard(State.filters) && (

@@ -103,7 +103,7 @@ const CollectionTableFields = ({
                         ok: collectionLabels.delete_ok,
                         cancel: collectionLabels.delete_cancel,
                         title: collectionLabels.delete_collection_title,
-                        status: "delete",
+                        status: "trash",
                     },
                 })}
             />

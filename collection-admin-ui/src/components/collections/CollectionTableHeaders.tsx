@@ -18,7 +18,6 @@ const CollectionTableHeaders = ({
     const {localState} = useLocalState();
     const {labels} = useLabelsState();
     const collectionLabels = labels.collection_list;
-
     return <div
         className={`wdr-collections-table-header-container  wdr-rbbt-grid wdr-rbbt-grid-cols-12 wdr-rbbt-items-center wdr-rbbt-w-full wdr-rbbt-py-3 wdr-rbbt-px-3  `}>
         <Header colSpan={`wdr-rbbt-col-span-3`}>

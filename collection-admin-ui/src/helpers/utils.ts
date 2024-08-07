@@ -1,7 +1,7 @@
-import {CollectionsTableHeaderProps} from "@/src/pages/collections.types";
-import {Option} from "@/src/components/common/common.types";
-import {GroupedOption} from "@/src/components/common/SelectField";
-import {PostRequest} from "@/src/helpers/Request";
+import { CollectionsTableHeaderProps } from "@/src/pages/collections.types";
+import { Option } from "@/src/components/common/common.types";
+import { GroupedOption } from "@/src/components/common/SelectField";
+import { PostRequest } from "@/src/helpers/Request";
 
 export const isString = (data: any): string => {
     if (typeof data === "string") {
@@ -49,7 +49,7 @@ export const validateNumber = (targetValue: any, isAllowFractionalNumber: boolea
 export const getFilterSearchValueOptions = async (method: string, searchedText: string, nonce: string, module: string) => {
     let params: any = {
         wdr_nonce: nonce,
-        action: "wdr_ajax_fetch",
+        action: "wfc_ajax_fetch",
         module,
         key: method,
         'args[search]': searchedText,
