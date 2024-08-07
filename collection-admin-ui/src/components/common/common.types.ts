@@ -85,6 +85,7 @@ export interface SectionTitleDescProps {
     desc?: string;
     title: string;
     isOptional?: boolean;
+    extraStyles?: string;
 }
 
 export interface InputDescriptionProps {

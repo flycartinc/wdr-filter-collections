@@ -43,7 +43,10 @@ const Collections = () => {
     const [bulkActionAlertShow, setBulkActionAlertShow] = React.useState<boolean>(false)
    const commonLabels=labels.common;
     const navigate=useNavigate();
+
     const handleSelectCollection = (id: string) => {
+        console.log(id)
+
         let list = [...selectedCollectionList];
         if (list.includes(id)) {
             list.splice(list.indexOf(id), 1);
@@ -67,6 +70,26 @@ const Collections = () => {
             value: "draft",
         },
     ]
+
+    const handleSelectAllCollection = () => {
+        let list: string[] = [];
+        collections.map((rule: any) => {
+            return list.push(rule.id);
+        })
+        setSelectedCollectionList(list);
+    }
+    useEffect(() => {
+        selectAllCollection ? handleSelectAllCollection() : setSelectedCollectionList([])
+    }, [selectAllCollection]);
+
+   useEffect(() => {
+        if (collections.length != 0) {
+            if (collections.length == selectedCollectionList.length) {
+                setSelectAllCollection(true)
+            }
+        }
+    }, [selectedCollectionList])
+
     const getCollections = async (isSearch: boolean = false) => {
         let params: {
             wfc_nonce: string;
@@ -256,7 +279,7 @@ const Collections = () => {
             </RowWrapper>
             <Button className='wdr-rbbt-flex wdr-rbbt-gap-2'
                     onClick={() => {
-                        navigate(`/collection/0`)
+                        navigate(`/collections/0`)
                     }}
             >
                 <Icon icon={"add-circle"} customClass={"wfc-add-circle"} color={"wdr-rbbt-text-white"} />

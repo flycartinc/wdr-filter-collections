@@ -10,7 +10,6 @@
  * Author URI:        https://flycart.org
  * Text Domain:       wdr-filter-collections
  * Domain Path:       /i18n/languages
- * Requires Plugins:  woo-discount-rules
  * License:           GPL v3 or later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  */

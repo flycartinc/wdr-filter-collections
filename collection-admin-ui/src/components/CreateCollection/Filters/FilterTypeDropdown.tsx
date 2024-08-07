@@ -55,7 +55,7 @@ export const FilterTypeDropdown: React.FC<FilterTypeDropdownProps> = ({
                         }}
                         className="wdr-rbbt-flex wdr-rbbt-gap-2 focus-visible:!wdr-rbbt-ring-0 focus-visible:!wdr-rbbt-shadow-none"
                     >
-                        <i className={`wdr wdrf-arrow-down ${isButtonHovered && 'wdr-rbbt-opacity-70'} wdr-rbbt-wdr-rbbt-bg-primary wdr-rbbt-text-white`}/>
+                        <i className={`wfc- wfc-arrow-down ${isButtonHovered && 'wdr-rbbt-opacity-70'} wdr-rbbt-wdr-rbbt-bg-primary wdr-rbbt-text-white`}/>
                         {labels.common.add_filter}
                     </Button>
                 </DropdownMenuTrigger>
@@ -98,7 +98,7 @@ export const FilterTypeDropdown: React.FC<FilterTypeDropdownProps> = ({
                                     </div>
                                     {option.is_pro && isListHovered && whichListHovered == i ?
                                         <div>
-                                            <i className='wdr wdrf-arrow-line-right wdr-rbbt-text-primary wdr-rbbt-text-lg'/>
+                                            <i className='wfc- wfc-arrow-line-right wdr-rbbt-text-primary wdr-rbbt-text-lg'/>
                                         </div> : ''
                                     }
                                 </DropdownMenuItem>

@@ -124,7 +124,7 @@ const FilterInputSheet = ({
                             className="!wdr-rbbt-bg-white wdr-rbbt-rounded-t-[10px] wdr-rbbt-h-full wdr-rbbt-w-30% !wdr-rbbt-max-w-30% ">
                             <div className="wdr-rbbt-absolute wdr-rbbt-cursor-pointer" onClick={setEmptyTempState}
                             >
-                                <i className="wdr wdrf-close-circle !wdr-rbbt-text-xl wdr-rbbt-bg-white wdr-rbbt-relative wdr-rbbt-top-6 wdr-rbbt-right-16 wdr-rbbt-border wdr-rbbt-rounded-3xl wdr-rbbt-p-1"></i>
+                                <i className="wfc- wfc-close-circle !wdr-rbbt-text-xl wdr-rbbt-bg-white wdr-rbbt-relative wdr-rbbt-top-6 wdr-rbbt-right-16 wdr-rbbt-border wdr-rbbt-rounded-3xl wdr-rbbt-p-1"></i>
                             </div>
                             <div
                                 className="wdr-rbbt-flex wdr-rbbt-flex-col wdr-rbbt-justify-between wdr-rbbt-h-full wdr-rbbt-p-6">
@@ -142,7 +142,7 @@ const FilterInputSheet = ({
                                             {drawerSaveLoading.val ? (
                                                 <ClipLoader size={"20px"} color="white"></ClipLoader>) : ''}
                                             {isCheckedAllFields.val ?
-                                                <i className="wdr wdrf-tick-circle wdr-rbbt-text-lg wdr-rbbt-text-secondary" /> : ''}
+                                                <i className="wfc- wfc-tick-circle wdr-rbbt-text-lg wdr-rbbt-text-secondary" /> : ''}
                                             {getButtonText()}
                                         </Button>
                                     </SheetHeader>
@@ -265,7 +265,7 @@ const FilterInputSheet = ({
                                         {drawerSaveLoading.val ? (
                                             <ClipLoader size={"20px"} color="white"></ClipLoader>) : ''}
                                         {isCheckedAllFields.val ?
-                                            <i className="wdr wdrf-tick-circle wdr-rbbt-text-lg wdr-rbbt-text-secondary" /> : ''}
+                                            <i className="wfc- wfc-tick-circle wdr-rbbt-text-lg wdr-rbbt-text-secondary" /> : ''}
                                         {getButtonText()}
                                     </Button>
                                 </div>
