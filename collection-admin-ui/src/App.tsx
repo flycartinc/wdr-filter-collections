@@ -3,17 +3,19 @@ import {HashRouter, Navigate, Route, Routes} from "react-router-dom";
 import {PostRequest} from "./helpers/Request";
 import {getJSONData} from './helpers/utils';
 import {useLocalState} from "./zustand/localState";
-import {useLabelsState} from "./zustand";
+import {useLabelsState, usePathState} from "./zustand";
 import LoadingAnimation from "@/src/components/common/LoadingAnimation";
 import CreateCollection from "@/src/components/CreateCollection/CreateCollection";
+import PageTitleContainer from "@/src/components/common/PageTitleContainer";
 
 const Collections = React.lazy(() => import("@/src/pages/Collections"));
 
 const App: FC = () => {
     const {setLocalState} = useLocalState();
     const {setLabels} = useLabelsState();
+    const {path}=usePathState()
     const [loading, setLoading] = React.useState<boolean>(true);
-
+    const {localState}=useLocalState()
     const getLocalData = async (params: { action: string }) => {
         let res = await PostRequest(params);
         let resJSON = getJSONData(res?.data);
@@ -36,12 +38,13 @@ const App: FC = () => {
         }
         getLocalData(params)
     }, [])
-
+console.log()
     return (<div
-        className={'wdr-wrapper wdr-rbbt-bg-white wdr-rbbt-rounded-md   wdr-rbbt-min-h-[95vh] wdr-rbbt-flex wdr-rbbt-w-full wdr-rbbt-flex-col wdr-rbbt-gap-y-2 2xl:wdr-rbbt-gap-y-2 wdr-rbbt-p-3 md:wdr-rbbt-p-4'}>
+        className={'wdr-wrapper wdr-rbbt-bg-white wdr-rbbt-rounded-md wdr-rbbt-gap-y-5 wdr-rbbt-min-h-[95vh] wdr-rbbt-flex wdr-rbbt-w-full wdr-rbbt-flex-col 2xl:wdr-rbbt-gap-y-2 wdr-rbbt-p-3 md:wdr-rbbt-p-4'}>
         {loading ? <LoadingAnimation height={"wdr-rbbt-h-75vh"}/> :
             <React.Suspense fallback={<LoadingAnimation height={"wdr-rbbt-h-75vh"}/>}>
                 <HashRouter>
+                    {path=="/collections" && <PageTitleContainer label={localState.plugin_title} version={`v${localState.version}`}/>}
                     <Routes>
                         <Route path='/collections'
                                element={<Collections/>}/>

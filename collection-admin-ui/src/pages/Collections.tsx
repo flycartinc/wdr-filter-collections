@@ -1,7 +1,7 @@
 import React, {ChangeEvent, useEffect, useState} from 'react';
 import {useLocalState} from "@/src/zustand/localState";
 import {useGetCollectionState, useLabelsState, usePathState} from "@/src/zustand";
-import {Option, BulkActionFunction, CollectionStatus} from "@/src/components/common/common.types";
+import {Option, BulkDeleteFunction, CollectionStatus} from "@/src/components/common/common.types";
 import {PostRequest} from "@/src/helpers/Request";
 import {getBulkActionLabel, getJSONData} from "@/src/helpers/utils";
 import PageWrapper from "@/src/components/common/PageWrapper";
@@ -19,7 +19,7 @@ import {
 import {Button} from "@/src/components/ui/button";
 import Icon from "@/src/components/common/Icon";
 import {Input} from "@/src/components/ui/input";
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
 import Pagination from "@/src/components/common/Pagination";
 import {Alert} from "@/src/components/common/Alert";
 
@@ -32,6 +32,7 @@ const Collections = () => {
     const [collections, setCollections] = useState([]);
     const [totalCollections, setTotalCollections] = React.useState<string>("")
     let [pageCount, setPageCount] = React.useState(0);
+    const {setPath}=usePathState()
     const [search, setSearch] = React.useState<string>("");
     const [sortingOrder, setSortingOrder] = React.useState<string>("id_desc");
     const [activeSorting, setActiveSorting] = React.useState<boolean>(false)
@@ -39,11 +40,10 @@ const Collections = () => {
     const [selectedCollectionList, setSelectedCollectionList] = React.useState<Array<string>>([]);
     const [selectAllCollection, setSelectAllCollection] = React.useState<boolean>(false);
     const {labels} = useLabelsState()
-    const [currentActiveTabStatus, setCurrentActiveTabStatus] = useState("all")
-    const [bulkActionAlertShow, setBulkActionAlertShow] = React.useState<boolean>(false)
+    const [bulkDeleteAlertShow, setBulkDeleteAlertShow] = React.useState<boolean>(false)
    const commonLabels=labels.common;
     const navigate=useNavigate();
-
+   const location=useLocation()
     const handleSelectCollection = (id: string) => {
         console.log(id)
 
@@ -122,15 +122,11 @@ const Collections = () => {
         setLoading(false);
     };
 
-    const handleChooseBulkActionType = (option: Option) => {
-        setBulkActionType(option);
-    }
 
-    const handleBulkAction: BulkActionFunction = async (status: string, ids: string[]) => {
+    const handleBulkDelete: BulkDeleteFunction = async (status: string, ids: string[]) => {
         let params = {
             wdr_nonce: localState.nonce.collection_list_nonce,
-            action: "wdr_bulk_actions_filter_collections",
-            status,// active,draft,trash
+            action: "wfc_bulk_delete_collections",
             ids,
         }
         setLoading(true);
@@ -172,110 +168,70 @@ const Collections = () => {
         setLimit(option)
     }
 
-    useEffect(() => {
-        getCollections()
-    }, []);
+    React.useEffect(() => {
+        getCollections();
+        setPath(location.pathname)
+    }, [limit, offset, sortingOrder])
 
     return <PageWrapper customClassName={`wdr-collection-list-container`}>
         <FlexBetweenWrapper>
-            <Tabs>
-                <TabsList defaultValue='all'>
-                    {
-                        collectionStatus.map((status: CollectionStatus, index: number) => {
-                            return <TabsTrigger
-                                className='!wdr-rbbt-rounded-md !wdr-rbbt-text-sm !wdr-rbbt-font-bold !wdr-rbbt-text-primary data-[state=active]:!wdr-rbbt-bg-primary data-[state=active]:!wdr-rbbt-text-secondary'
-                                value={status.value}
-                                key={index}
-                                onClick={() => {
-                                    setCurrentActiveTabStatus(status.value)
-                                    setOffset(0)
-                                }}
-                                data-state={status.value == currentActiveTabStatus ? 'active' : 'inactive'}
-                            >{status.label}</TabsTrigger>
-                        })
-                    }
-                </TabsList>
-            </Tabs>
-        </FlexBetweenWrapper>
-        <FlexBetweenWrapper>
             <RowWrapper width={""}>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant="outline"
-                                className='wdr-rbbt-flex wdr-rbbt-gap-3 wdr-rbbt-border wdr-rbbt-border-primary'>{bulkActionType.label}
-                            <Icon color={"wdr-rbbt-text-primary"} icon={"arrow-down"}
-                                  customClass={"wfc-bulk-action-icon"}
-                            /> </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        {
-                            labels.select_options.bulk_action_options.map((item: Option, index: any) => {
-                                return <DropdownMenuCheckboxItem
-                                    key={index}
-                                    checked={item.value == bulkActionType.value}
-                                    onClick={() => handleChooseBulkActionType(item)}
-                                >
-                                    {item.label}
-                                </DropdownMenuCheckboxItem>
-                            })
-                        }
-                    </DropdownMenuContent>
-                </DropdownMenu>
-                <Button
-                    className='wdr-rbbt-border wdr-rbbt-border-primary'
-                    disabled={!["active", "draft", "trash"].includes(bulkActionType.value) || selectedCollectionList.length <= 0}
-                    onClick={() => {
-                        setBulkActionAlertShow(true)
-                    }}
-                >
-                    {commonLabels.apply_text}
-                </Button>
-                <RowWrapper alignItems={"wdr-rbbt-items-center"} extraStyles={"!wdr-rbbt-gap-x-2 wdr-rbbt-relative"}>
-                    <Icon
-                        extraStyles={"wdr-rbbt-relative wdr-rbbt-left-9 wdr-rbbt-transform"}
-                        fontSize={"wdr-rbbt-text-base"}
-                        icon={"search"}
-                        customClass={"wfc-collection-search-icon"} />
-                    <Input
-                        className="wdr-rbbt-pl-10 !wdr-rbbt-w-68"
-                        value={search}
-                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                            setSearched(false);
-                            setSearch(e.target.value)
-                        }}
-                        onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
-                            if (e.key === "Enter") getCollections(true);
-                        }}
-                        placeholder={labels.collection_list.search_collections}
-                    />
-                    {
-                        search.length > 0 &&
-                        <Icon
-                            extraStyles={"wdr-rbbt-absolute wdr-rbbt-right-24"}
-                            click={search.length > 0 ? () => {
-                                setSearch("")
-                                searched && getCollections(false)
-                            } : () => {
-                            }}
-                            fontSize={"wdr-rbbt-text-lg"}
-                            icon={"close-circle"}
-                            customClass={"wfc-collection-clear-icon"} />
-                    }
+                {selectedCollectionList.length > 0 ?
                     <Button
-                        disabled={search.length == 0}
-                        onClick={() => getCollections(true)}
+                        className='wdr-rbbt-border wdr-rbbt-border-primary'
+                        onClick={() => {
+                            setBulkDeleteAlertShow(true)
+                        }}
                     >
-                        {/*{commonLabels.apply_text}*/} Search
-                    </Button>
-                    {/*<Icon*/}
-                    {/*    cursor={search.length > 0 ? "wdr-rbbt-cursor-pointer" : "wdr-rbbt-cursor-not-allowed"}*/}
-                    {/*    color={"wdr-rbbt-text-light"}*/}
-                    {/*    click={search.length > 0 ? () => getRules(false) : () => {*/}
-                    {/*    }}*/}
-                    {/*    tooltipTitle={commonLabels.refresh_text}*/}
-                    {/*    extraStyles={"wdr-rbbt-relative  wdr-rbbt-right-5 wdr-rbbt-border wdr-rbbt-border-gray-light wdr-rbbt-p-2 wdr-rbbt-rounded"}*/}
-                    {/*    icon={"refresh"} customClass={"wdr-rule-refresh-icon"}/>*/}
-                </RowWrapper>
+                        {commonLabels.delete_text}
+                    </Button> :
+                    <RowWrapper alignItems={"wdr-rbbt-items-center"} extraStyles={"!wdr-rbbt-gap-x-2 wdr-rbbt-relative"}>
+                        <Icon
+                            extraStyles={"wdr-rbbt-absolute wdr-rbbt-left-4 wdr-rbbt-transform"}
+                            fontSize={"wdr-rbbt-text-base"}
+                            icon={"search"}
+                            customClass={"wfc-collection-search-icon"} />
+                        <Input
+                            className="wdr-rbbt-pl-10 !wdr-rbbt-w-68"
+                            value={search}
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                                setSearched(false);
+                                setSearch(e.target.value)
+                            }}
+                            onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+                                if (e.key === "Enter") getCollections(true);
+                            }}
+                            placeholder={labels.collection_list.search_collections}
+                        />
+                        {
+                            search.length > 0 &&
+                            <Icon
+                                extraStyles={"wdr-rbbt-absolute wdr-rbbt-right-24"}
+                                click={search.length > 0 ? () => {
+                                    setSearch("")
+                                    searched && getCollections(false)
+                                } : () => {
+                                }}
+                                fontSize={"wdr-rbbt-text-lg"}
+                                icon={"close-circle"}
+                                customClass={"wfc-collection-clear-icon"} />
+                        }
+                        <Button
+                            disabled={search.length == 0}
+                            onClick={() => getCollections(true)}
+                        >
+                            {/*{commonLabels.apply_text}*/} Search
+                        </Button>
+                        {/*<Icon*/}
+                        {/*    cursor={search.length > 0 ? "wdr-rbbt-cursor-pointer" : "wdr-rbbt-cursor-not-allowed"}*/}
+                        {/*    color={"wdr-rbbt-text-light"}*/}
+                        {/*    click={search.length > 0 ? () => getRules(false) : () => {*/}
+                        {/*    }}*/}
+                        {/*    tooltipTitle={commonLabels.refresh_text}*/}
+                        {/*    extraStyles={"wdr-rbbt-relative  wdr-rbbt-right-5 wdr-rbbt-border wdr-rbbt-border-gray-light wdr-rbbt-p-2 wdr-rbbt-rounded"}*/}
+                        {/*    icon={"refresh"} customClass={"wdr-rule-refresh-icon"}/>*/}
+                    </RowWrapper>
+                }
             </RowWrapper>
             <Button className='wdr-rbbt-flex wdr-rbbt-gap-2'
                     onClick={() => {
@@ -293,11 +249,11 @@ const Collections = () => {
                     set: setActiveSorting
                 }}
                 collections={collections}
-                deleteCollection={handleBulkAction}
+                deleteCollection={handleBulkDelete}
                 setBulkActionType={setBulkActionType}
                 getCollections={getCollections}
                 handleSelectCollection={handleSelectCollection}
-                handleStatus={handleBulkAction}
+                handleStatus={handleBulkDelete}
                 limit={limit}
                 setOffset={setOffset}
                 selectAllCollections={{
@@ -344,15 +300,15 @@ const Collections = () => {
         {
             // @ts-ignore
             <Alert values={{
-                show: bulkActionAlertShow,
-                setShow: setBulkActionAlertShow,
+                show: bulkDeleteAlertShow,
+                setShow: setBulkDeleteAlertShow,
                 ids: selectedCollectionList,
-                action: handleBulkAction,
-                message: getBulkActionLabel(bulkActionType.value, labels.collection_list).desc,
-                ok: getBulkActionLabel(bulkActionType.value, labels.collection_list).ok,
-                cancel: getBulkActionLabel(bulkActionType.value, labels.collection_list).cancel,
-                title: getBulkActionLabel(bulkActionType.value, labels.collection_list).title,
-                status: bulkActionType.value,
+                action: handleBulkDelete,
+                title:labels.collection_list.bulk_delete_title,
+                message: labels.collection_list.bulk_delete_desc,
+                ok:  labels.collection_list.bulk_delete_ok,
+                cancel:  labels.collection_list.bulk_delete_cancel,
+                status:"trash",
             }}
             />
         }

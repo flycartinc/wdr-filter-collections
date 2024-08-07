@@ -32,7 +32,7 @@ class Labels {
 		wp_send_json_success( [
 			'common'          => [
 				'no_collections_found' => __( 'Create a collection for filters. Get started now!', 'wdr-filter-collections' ),
-				'apply_text'           => __( 'Apply', 'wdr-filter-collections' ),
+				'delete_text'           => __( 'Delete', 'wdr-filter-collections' ),
 				'add_collections'      => __( 'Add Collections', 'wdr-filter-collections' ),
 				'previous'             => __( 'Prev', 'wdr-filter-collections' ),
 				'add_filter'             => __( 'Add Filter', 'wdr-filter-collections' ),
@@ -67,10 +67,10 @@ class Labels {
 				'delete_collection_message'    => __( 'Do you want to delete this collection?', 'wdr-filter-collections' ),
 				'delete_ok'                    => __( 'Ok', 'wdr-filter-collections' ),
 				'delete_cancel'                => __( 'Cancel', 'wdr-filter-collections' ),
-				'duplicate_cancel'             => __( 'No', 'wdr-filter-collections' ),
-				'duplicate_collection_title'   => __( 'Duplicate Collection?', 'wdr-filter-collections' ),
-				'duplicate_collection_message' => __( 'Are you sure want to duplicate this collection ?', 'wdr-filter-collections' ),
-				'duplicate_ok'                 => __( 'Yes', 'wdr-filter-collections' ),
+                'bulk_delete_title'            => __( 'Delete Collections ?', 'wdr-filter-collections' ),
+                'bulk_delete_desc'             => __( 'Do you want to delete these selected collections?', 'wdr-filter-collections' ),
+                'bulk_delete_ok'               => __( 'Ok', 'wdr-filter-collections' ),
+                'bulk_delete_cancel'           => __( 'Cancel', 'wdr-filter-collections' ),
 				'title_text'                   => __( 'Title', 'wdr-filter-collections' ),
 				'discount_type'                => __( 'Discount Type', 'wdr-filter-collections' ),
 				'start_date'                   => __( 'Start Date', 'wdr-filter-collections' ),

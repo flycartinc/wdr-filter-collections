@@ -1,14 +1,14 @@
 
 export type TrashFunction = (id: string[] | string, status?: string) => void;
 export type DuplicateFunction = (id: string[] | string) => void;
-export type BulkActionFunction = (status: string, ids: string[]) => void;
+export type BulkDeleteFunction = (status: string, ids: string[]) => void;
 
 interface ValuesType {
     show: boolean;
     setShow: React.Dispatch<React.SetStateAction<boolean>>;
     id: string;
     ids: string[];
-    action: TrashFunction | BulkActionFunction | DuplicateFunction;
+    action: TrashFunction | BulkDeleteFunction | DuplicateFunction;
     message: string;
     ok: string;
     cancel: string;

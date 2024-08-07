@@ -25,6 +25,7 @@ const CollectionTableFields = ({
     const {localState} = useLocalState()
     const collectionLabels = labels.collection_list;
 
+    console.log(selectedCollectionList)
     return <Card
         className={`wdr-collection-${collection.id}-container wdr-rbbt-grid wdr-rbbt-grid-cols-12 wdr-rbbt-items-center wdr-rbbt-gap-2 lg:wdr-rbbt-gap-x-3 wdr-rbbt-w-full wdr-rbbt-p-4 wdr-rbbt-bg-white wdr-rbbt-border wdr-rbbt-border-gray-light wdr-rbbt-rounded wdr-rbbt-shadow-box `}>
         <CollectionTableField colSpan={`col-span-3`}>
@@ -103,7 +104,7 @@ const CollectionTableFields = ({
                         ok: collectionLabels.delete_ok,
                         cancel: collectionLabels.delete_cancel,
                         title: collectionLabels.delete_collection_title,
-                        status: "delete",
+                        status: "trash",
                     },
                 })}
             />
