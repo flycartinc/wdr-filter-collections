@@ -15,9 +15,10 @@ class Route {
 		if ( is_admin() ) {
 			add_action( 'wp_ajax_wfc_local_data', [ Labels::class, 'getLocalData' ] );
 			add_action( 'wp_ajax_wfc_get_labels', [ Labels::class, 'getLabels' ] );
-			add_action( 'wp_ajax_wfc_get_collections', [ Collections::class, 'getCollections' ] );
+			add_action( 'wp_ajax_wfc_get_collections', [ Collections::class, 'gets' ] );
 			add_action( 'wp_ajax_wfc_bulk_delete_collections', [ Collections::class, 'bulkDelete' ] );
-			add_action( 'wp_ajax_wfc_get_collection', [ Collections::class, 'getCollection' ] );
+
+			add_action( 'wp_ajax_wfc_get_collection', [ Collections::class, 'get' ] );
 		}
 		//TODO: remove this filter
 		add_filter( 'wdr_addon_list', function ( $add_ons ) {
