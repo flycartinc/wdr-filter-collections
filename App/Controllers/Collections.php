@@ -112,6 +112,7 @@ class Collections {
 		if ( ! empty( $filters ) ) {
 			$filters = Rules::getFilterVariations( $filters );
 		}
+
 		$relation_type = Input::get( 'relation_type', 'and' );
 		$data          = [
 			'title'         => wp_unslash( apply_filters( 'title_save_pre', wp_slash( $_POST['title'] ) ) ),
@@ -139,20 +140,22 @@ class Collections {
 		$id                = (int) Input::get( 'id', 0 );
 		$current_user      = (int) User::getCurrentId();
 		$current_timestamp = (int) current_time( 'timestamp', true );
-		$data              = apply_filters( 'wdr_before_rule_save', $data, $id );
-		if ( empty( $rule_id ) ) {
-			$post_data['created_by'] = $current_user;
-			$post_data['created_at'] = $current_timestamp;
-			$rule_id                 = CollectionModel::insert( $post_data );
-			if ( $rule_id > 0 ) {
-				$data['id']      = $rule_id;
+		$data              = apply_filters( 'wfc_before_collection_save', $data, $id );
+
+		if ( empty( $id ) ) {
+			$data['created_by'] = $current_user;
+			$data['created_at'] = $current_timestamp;
+			$id                 = CollectionModel::insert( $data );
+
+			if ( $id > 0 ) {
+				$data['id']      = $id;
 				$data['message'] = __( 'Collection saved successfully!', 'woo-discount-rules' );;
 				wp_send_json_success( $data );
 			}
 		} else {
-			$post_data['modified_by'] = $current_user;
-			$post_data['modified_at'] = $current_timestamp;
-			$result                   = CollectionModel::update( $post_data, [ 'id' => $id ] );
+			$data['modified_by'] = $current_user;
+			$data['modified_at'] = $current_timestamp;
+			$result              = CollectionModel::update( $data, [ 'id' => $id ] );
 			if ( $result ) {
 				$data['message'] = __( 'Collection saved successfully!', 'woo-discount-rules' );;
 				wp_send_json_success( $data );
