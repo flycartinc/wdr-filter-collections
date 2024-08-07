@@ -1,27 +1,26 @@
-
 import React from "react";
 import {
     InputWrapper,
     SelectField,
     Text,
 } from "@/src/components/common/Index";
-import { Option } from "../../common/common.types";
-import { FilterTypeProps } from "../CreateCollection.types";
+import {Option} from "../../common/common.types";
+import {FilterTypeProps} from "../CreateCollection.types";
 import {
     getFilterFields,
     getFilterLoadOptions,
     handleFields,
     validateNumber,
 } from "@/src/helpers/utils";
-import { useLocalState } from "@/src/zustand/localState";
+import {useLocalState} from "@/src/zustand/localState";
 import {
     useFilterFields,
     useLabelsState,
 } from "@/src/zustand";
 import {Sheet, SheetContent, SheetHeader, SheetTitle} from "@/src/components/ui/sheet";
-import { Button } from "@/src/components/ui/button";
-import { Input } from '@/src/components/ui/input'
-import { ClipLoader } from "react-spinners";
+import {Button} from "@/src/components/ui/button";
+import {Input} from '@/src/components/ui/input'
+import {ClipLoader} from "react-spinners";
 import {DialogTitle} from "@radix-ui/react-dialog";
 
 const FilterInputSheet = ({
@@ -37,11 +36,11 @@ const FilterInputSheet = ({
                           }: FilterTypeProps) => {
     const [loading, setLoading] = React.useState(true);
     // const [inputFieldsJSON,setInputFieldsJSON] = React.useState<any>({});
-    const { allFilterFields } = useFilterFields();
-    const { localState } = useLocalState();
+    const {allFilterFields} = useFilterFields();
+    const {localState} = useLocalState();
     // const {collectionState} = useRuleState();
-    const { labels } = useLabelsState();
-    const { collection_list_nonce } = localState.nonce;
+    const {labels} = useLabelsState();
+    const {collection_edit_nonce} = localState.nonce;
     const [show, setShow] = React.useState<boolean>(false);
     let type = filterFields?.type;
     const [searchValue, setSearchValue] = React.useState<string>("");
@@ -63,7 +62,7 @@ const FilterInputSheet = ({
 
     React.useEffect(() => {
         // setInputFieldsJSON( getFilterFields(allFilterFields, type));
-        let oldState: any = { ...filterFields };
+        let oldState: any = {...filterFields};
         Object.keys(inputFieldsJSON).map((fieldName: string) => {
             if (!Object.keys(oldState).includes(fieldName)) {
                 oldState[fieldName] = inputFieldsJSON[fieldName].default;
@@ -129,7 +128,8 @@ const FilterInputSheet = ({
                             <div
                                 className="wdr-rbbt-flex wdr-rbbt-flex-col wdr-rbbt-justify-between wdr-rbbt-h-full wdr-rbbt-p-6">
                                 <div className="wdr-rbbt-flex wdr-rbbt-flex-col wdr-rbbt-gap-6">
-                                    <SheetHeader className="wdr-rbbt-flex wdr-rbbt-justify-between wdr-rbbt-items-center !wdr-rbbt-flex-row" >
+                                    <SheetHeader
+                                        className="wdr-rbbt-flex wdr-rbbt-justify-between wdr-rbbt-items-center !wdr-rbbt-flex-row">
                                         <SheetTitle
                                             className={"wdr-rbbt-text-lg wdr-rbbt-text-primary !wdr-rbbt-font-bold wdr-rbbt-capitalize wdr-rbbt-tracking-wide wdr-rbbt-whitespace-nowrap wdr-rbbt-relative"}
                                         >
@@ -177,7 +177,7 @@ const FilterInputSheet = ({
                                                                             getFilterLoadOptions(
                                                                                 value,
                                                                                 type,
-                                                                                collection_list_nonce,
+                                                                                collection_edit_nonce,
                                                                                 "filters",
                                                                                 setSearchValue
                                                                             )

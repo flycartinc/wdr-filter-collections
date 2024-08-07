@@ -130,8 +130,8 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
     const checkAllFields = async () => {
         setDrawerSaveLoading(true)
         let params = {
-            wdr_nonce: localState.nonce.collection_validate_nonce,
-            action: "wfc_collection_filter_validate",
+            wfc_nonce: localState.nonce.collection_edit_nonce,
+            action: "wfc_filter_validate",
             filters: tempFilter ? JSON.stringify(tempFilter) : {},
         }
         let res = await PostRequest(params);

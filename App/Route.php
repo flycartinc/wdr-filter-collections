@@ -13,12 +13,17 @@ class Route {
 	public static function init() {
 
 		if ( is_admin() ) {
-			add_action( 'wp_ajax_wfc_local_data', [ Labels::class, 'getLocalData' ] );
-			add_action( 'wp_ajax_wfc_get_labels', [ Labels::class, 'getLabels' ] );
-			add_action( 'wp_ajax_wfc_get_collections', [ Collections::class, 'gets' ] );
-			add_action( 'wp_ajax_wfc_bulk_delete_collections', [ Collections::class, 'bulkDelete' ] );
+			if ( wp_doing_ajax() ) {
+				add_action( 'wp_ajax_wfc_local_data', [ Labels::class, 'getLocalData' ] );
+				add_action( 'wp_ajax_wfc_get_labels', [ Labels::class, 'getLabels' ] );
+				add_action( 'wp_ajax_wfc_collection_save', [ Collections::class, 'save' ] );
+				add_action( 'wp_ajax_wfc_get_collections', [ Collections::class, 'gets' ] );
+				add_action( 'wp_ajax_wfc_bulk_delete_collections', [ Collections::class, 'bulkDelete' ] );
 
-			add_action( 'wp_ajax_wfc_get_collection', [ Collections::class, 'get' ] );
+				add_action( 'wp_ajax_wfc_get_collection', [ Collections::class, 'get' ] );
+				add_action( 'wp_ajax_wfc_ajax_fetch', [ Collections::class, 'fetch' ] );
+				add_action( 'wp_ajax_wfc_filter_validate', [ Collections::class, 'validateFilter' ] );
+			}
 		}
 		//TODO: remove this filter
 		add_filter( 'wdr_addon_list', function ( $add_ons ) {

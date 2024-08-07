@@ -84,7 +84,7 @@ const createCollection = ({}) => {
             const isCreated: boolean = ["0", 0].includes(collection_id);
 
             let params: any = {
-                wdr_nonce: collection_save_nonce,
+                wfc_nonce: collection_save_nonce,
                 action: "wfc_collection_save",
             }
             if ("filter_fields" in State)
@@ -103,7 +103,6 @@ const createCollection = ({}) => {
             let res = await PostRequest(params);
             let resJSON = getJSONData(res?.data);
             if (resJSON.success) {
-                alert(resJSON.data.message)
                 if (close) {
                     navigate("/collections")
                 } else {
@@ -142,7 +141,7 @@ const createCollection = ({}) => {
                             type: "all_products",
                         },
                     ],
-                    relation_type: "or"
+                    relation_type: "and"
 
                 });
                 setErrors({});

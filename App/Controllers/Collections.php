@@ -5,6 +5,7 @@ namespace WFC\App\Controllers;
 use Valitron\Validator;
 use WDR\Core\Controllers\Admin\Rules;
 use WDR\Core\Helpers\Input;
+use WDR\Core\Helpers\Module;
 use WDR\Core\Helpers\Util;
 use WDR\Core\Models\WP\User;
 use WFC\App\Helpers\Common;
@@ -104,7 +105,7 @@ class Collections {
 	}
 
 	public static function save() {
-		if ( ! Common::isSecurityValid( 'collection-edit-nonce' ) ) {
+		if ( ! Common::isSecurityValid( 'collection-save-nonce' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
 		}
 		$filters = Rules::removeLabel( Util::jsonDecode( Input::get( 'filters', null ) ), 'filters' );
@@ -158,5 +159,41 @@ class Collections {
 			}
 		}
 		wp_send_json_error( [ 'message' => __( 'Collection save failed', 'woo-discount-rules' ) ] );
+	}
+
+	public static function fetch() {
+		if ( ! Common::isSecurityValid( 'collection-edit-nonce' ) ) {
+			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
+		}
+		$module              = (string) Input::get( 'module', '' );
+		$key                 = (string) Input::get( 'key', '' );
+		$args                = (array) Input::get( 'args', [] );
+		$args['api_request'] = true;
+		$args['key']         = $key;
+
+		$handler = Module::getHandler( $module, $key );
+
+		if ( Util::isMethodExists( $handler, 'fetch' ) ) {
+			wp_send_json_success( $handler->fetch( $args ) );
+		}
+		wp_send_json_error( [ 'message' => __( 'Invalid request.', 'woo-discount-rules' ) ] );
+	}
+
+	public static function validateFilter() {
+		if ( ! Common::isSecurityValid( 'collection-edit-nonce' ) ) {
+			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
+		}
+		$filter = Rules::removeSingleLabel( Util::jsonDecode( Input::get( 'filters', null ) ), 'filters' );
+		if ( empty( $filter['type'] ) ) {
+			wp_send_json_error( [ 'message' => __( 'Invalid rule type', 'woo-discount-rules' ) ] );
+		}
+		$errors = Rules::validateSingleFields( $filter );
+		if ( empty( $errors ) ) {
+			wp_send_json_success();
+		}
+		wp_send_json_error( [
+			'field_error' => $errors,
+			'message'     => __( 'Basic validation failed', 'woo-discount-rules' )
+		] );
 	}
 }
