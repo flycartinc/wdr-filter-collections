@@ -17,6 +17,7 @@ export let defaultCollectionState: CreateCollectionState = {
             type: "all_products",
         },
     ],
+    relation_type:"or"
 };
 
 export interface PathState {
@@ -32,7 +33,8 @@ export interface CreateCollectionState {
     id: string;
     title: string;
     description: string;
-    filters: Filter[];
+    filters: Filter[],
+    relation_type:string;
 }
 
 type CreateCollectionStore = {

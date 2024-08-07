@@ -32,10 +32,13 @@ class Labels {
 		wp_send_json_success( [
 			'common'          => [
 				'no_collections_found' => __( 'Create a collection for filters. Get started now!', 'wdr-filter-collections' ),
-				'apply_text'           => __( 'Apply', 'wdr-filter-collections' ),
+				'delete_text'           => __( 'Delete', 'wdr-filter-collections' ),
 				'add_collections'      => __( 'Add Collections', 'wdr-filter-collections' ),
 				'previous'             => __( 'Prev', 'wdr-filter-collections' ),
-				'next'                 => __( 'Next', 'wdr-filter-collections' ),
+				'add_filter'             => __( 'Add Filter', 'wdr-filter-collections' ),
+                'next'                 => __( 'Next', 'wdr-filter-collections' ),
+                'match_all'                 => __( 'Match All', 'wdr-filter-collections' ),
+                'match_any'                 => __( 'Match Any', 'wdr-filter-collections' ),
 			],
 			'select_options'  => [
 				'bulk_action_options' => [
@@ -64,10 +67,10 @@ class Labels {
 				'delete_collection_message'    => __( 'Do you want to delete this collection?', 'wdr-filter-collections' ),
 				'delete_ok'                    => __( 'Ok', 'wdr-filter-collections' ),
 				'delete_cancel'                => __( 'Cancel', 'wdr-filter-collections' ),
-				'duplicate_cancel'             => __( 'No', 'wdr-filter-collections' ),
-				'duplicate_collection_title'   => __( 'Duplicate Collection?', 'wdr-filter-collections' ),
-				'duplicate_collection_message' => __( 'Are you sure want to duplicate this collection ?', 'wdr-filter-collections' ),
-				'duplicate_ok'                 => __( 'Yes', 'wdr-filter-collections' ),
+                'bulk_delete_title'            => __( 'Delete Collections ?', 'wdr-filter-collections' ),
+                'bulk_delete_desc'             => __( 'Do you want to delete these selected collections?', 'wdr-filter-collections' ),
+                'bulk_delete_ok'               => __( 'Ok', 'wdr-filter-collections' ),
+                'bulk_delete_cancel'           => __( 'Cancel', 'wdr-filter-collections' ),
 				'title_text'                   => __( 'Title', 'wdr-filter-collections' ),
 				'discount_type'                => __( 'Discount Type', 'wdr-filter-collections' ),
 				'start_date'                   => __( 'Start Date', 'wdr-filter-collections' ),
@@ -91,14 +94,15 @@ class Labels {
 			],
 			'collection'      => [
 				'empty_filter_warning' => __( 'Please choose at least one filter in order to activate this collection.', 'wdr-filter-collections' ),
+				'save_collection'                 => __( 'Save', 'wdr-filter-collections' ),
+				'save_and_close'            => __( 'Save & Close', 'wdr-filter-collections' ),
+				'cancel_text'               => __( 'Cancel', 'wdr-filter-collections' ),
 			],
 			'filters'         => [
-				'title'                    => __( 'Filters', 'wdr-filter-collections' ),
+                'title'                    => __( 'Filters', 'wdr-filter-collections' ),
+                'filter_relationship'      => __( 'Relation type', 'wdr-filter-collections' ),
 				'desc'                     => __( 'Choose products / categories / tags / attributes that gets the discount', 'wdr-filter-collections' ),
 				'not_in_list_warning_text' => __( "Include an 'All products' filter with the 'Not in list' type to apply the discount to all products, excluding the specific filter.", 'wdr-filter-collections' ),
-				'all_products'             => [
-					'description' => __( 'Discount applies to all eligible products in the store', 'wdr-filter-collections' ),
-				],
 				'products'                 => [
 					'description' => __( 'Choose products that get the discount using "In List". If you want to exclude a few products, choose "Not In List" and select the products you wanted to exclude from discount. (You can add multiple filters)', 'wdr-filter-collections' ),
 				],

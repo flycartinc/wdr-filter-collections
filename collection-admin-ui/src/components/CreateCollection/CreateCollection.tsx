@@ -66,6 +66,7 @@ const createCollection = ({}) => {
 
             if (resJSON.success && resJSON.data !== null && id !== "0") {
                 processField(resJSON.data, 'filters');
+                processField(resJSON.data, 'relation_type');
                 setAllFilterFields(resJSON?.data.filter_fields);
                 setState(resJSON.data);
             } else if (resJSON.success === true && id === "0") {
@@ -90,7 +91,7 @@ const createCollection = ({}) => {
                 delete State.filter_fields;
 
             Object.keys(State).map((key: string) => {
-                if (["filters"].includes(key)) {
+                if (["filters","relation_type"].includes(key)) {
                     // @ts-ignore
                     params[key] = JSON.stringify(State[key]);
                 } else {
@@ -140,6 +141,8 @@ const createCollection = ({}) => {
                             type: "all_products",
                         },
                     ],
+                    relation_type: "and"
+
                 });
                 setErrors({});
                 setErrorList([]);
@@ -177,12 +180,12 @@ const createCollection = ({}) => {
                                         width={""}>
                                 <RowWrapper alignItems={"wdr-rbbt-items-center"} width={""}>
                                     <Button
-                                        disabled={isSaving}
+                                        disabled={isSaving || State.filters.length==0}
                                         onClick={() => saveCollection(false)}
                                     >{collectionLabels.save_collection}</Button>
                                     <Button
                                         className='!wdr-rbbt-border-primary hover:wdr-rbbt-bg-white wdr-rbbt-border wdr-rbbt-bg-white !wdr-rbbt-text-black'
-                                        disabled={isSaving}
+                                        disabled={isSaving || State.filters.length==0}
                                         onClick={saveAndClose}>{collectionLabels.save_and_close}</Button>
                                     <Button variant="destructive" onClick={() => {
                                         setState(defaultCollectionState);

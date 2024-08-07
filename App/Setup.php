@@ -57,7 +57,8 @@ class Setup {
 	 * Maybe run database migration.
 	 */
 	public static function maybeRunMigration() {
-		$db_version = get_option( 'wfc_version', '1.0.0' );
+		$db_version = get_option( 'wfc_version', '0.0.1' );
+		
 		if ( version_compare( $db_version, WFC_PLUGIN_VERSION, '<' ) ) {
 			self::runMigration();
 			update_option( 'wfc_version', WFC_PLUGIN_VERSION );
