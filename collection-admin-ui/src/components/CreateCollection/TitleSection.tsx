@@ -1,5 +1,5 @@
 import {useErrorState, useLabelsState, useCollectionState} from "../../zustand";
-import { getErrorMessage, handleFields} from "../../helpers/utils";
+import {getErrorMessage, handleFields} from "../../helpers/utils";
 import {
     ColWrapper,
     InputWrapper,
@@ -14,12 +14,11 @@ import {Badge} from "@/src/components/ui/badge";
 import {Card} from "@/src/components/ui/card";
 
 export interface TitleSectionProps {
-    actionType: string;
     loading: boolean;
     collection_id?: string;
 }
 
-const TitleSection: React.FC<TitleSectionProps> = ({actionType, loading, collection_id}) => {
+const TitleSection: React.FC<TitleSectionProps> = ({collection_id}) => {
 
     const {errors, errorList} = useErrorState();
     const titleInputRef = useRef(null);

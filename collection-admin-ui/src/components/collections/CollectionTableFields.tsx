@@ -40,9 +40,9 @@ const CollectionTableFields = ({
                         tooltipTitle={collection.title}
                         click={(e) => {
                             if (e.ctrlKey) {
-                                let contentURL = `${localState.admin_url}?page=woo-discount-rules#/collections/${collection.collection_type}/${collection.id}`;
+                                let contentURL = `${localState.admin_url}?page=woo-discount-rules#/collections/${collection.id}`;
                                 window.open(contentURL, '_blank');
-                            } else navigate(`/collections/${collection.collection_type}/${collection.id}`)
+                            } else navigate(`/collections/${collection.id}`)
                         }}>{collection.title}
                     </Text>
                 </ColWrapper>
@@ -54,7 +54,7 @@ const CollectionTableFields = ({
                     extraStyles={"wdr-rbbt-overflow-hidden wdr-rbbt-max-w-max wdr-rbbt-overflow-ellipsis wdr-rbbt-whitespace-nowrap wdr-rbbt-py-1 wdr-rbbt-w-[90%]"}
                     color={"wdr-rbbt-text-primary"}
                     cursor={"wdr-rbbt-cursor-pointer"}
-                   >Created
+                >Created
                 </Text>
             </RowWrapper>
         </CollectionTableField>
@@ -64,7 +64,7 @@ const CollectionTableFields = ({
                     extraStyles={"wdr-rbbt-overflow-hidden wdr-rbbt-max-w-max wdr-rbbt-overflow-ellipsis wdr-rbbt-whitespace-nowrap wdr-rbbt-py-1 wdr-rbbt-w-[90%]"}
                     color={"wdr-rbbt-text-primary"}
                     cursor={"wdr-rbbt-cursor-pointer"}
-                   >Modified
+                >Modified
                 </Text>
             </RowWrapper>
         </CollectionTableField>

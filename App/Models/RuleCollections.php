@@ -23,4 +23,13 @@ class RuleCollections extends BaseModel {
                 PRIMARY KEY (`id`)
 			) {charset_collate};" );
 	}
+
+
+	public static function isRuleHaveCollection( $collection_id ) {
+		if ( empty( $collection_id ) ) {
+			return false;
+		}
+
+		return ! empty( self::getRow( self::db()->get_row( "SELECT * FROM {table} WHERE `collection_id` = %d", $collection_id ) ) );
+	}
 }

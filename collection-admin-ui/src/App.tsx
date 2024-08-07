@@ -7,7 +7,7 @@ import {useLabelsState} from "./zustand";
 import LoadingAnimation from "@/src/components/common/LoadingAnimation";
 import CreateCollection from "@/src/components/CreateCollection/CreateCollection";
 
-const Collections=React.lazy(()=>import("@/src/pages/Collections"));
+const Collections = React.lazy(() => import("@/src/pages/Collections"));
 
 const App: FC = () => {
     const {setLocalState} = useLocalState();
@@ -45,7 +45,7 @@ const App: FC = () => {
                     <Routes>
                         <Route path='/collections'
                                element={<Collections/>}/>
-                        <Route path='/collection/0'
+                        <Route path='/collections/:collection_id'
                                element={<CreateCollection/>}/>
                         <Route path="/" element={<Navigate to="collections" replace/>}/>
                     </Routes>

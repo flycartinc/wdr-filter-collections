@@ -13,7 +13,7 @@ class Collections extends BaseModel {
 		'title'         => '%s',
 		'type'          => '%s',
 		'relation_type' => '%s',
-		'collections'   => '%s',
+		'filters'       => '%s',
 		'created_by'    => '%d',
 		'created_at'    => '%d',
 		'modified_by'   => '%d',
@@ -26,7 +26,7 @@ class Collections extends BaseModel {
                 `title` varchar(255) NOT NULL,
                 `type` varchar(100) NOT NULL,
      			`relation_type` varchar(100) NOT NULL,
-                `collections` longtext NOT NULL,
+                `filters` longtext NOT NULL,
                 `created_by` int(11) DEFAULT NULL,
                 `created_at`  int(11) UNSIGNED DEFAULT NULL,
                 `modified_by` int(11) DEFAULT NULL,
@@ -72,7 +72,7 @@ class Collections extends BaseModel {
 	public static function getTotalCount( $args = [] ) {
 		$default = [
 			'search'        => '',
-			'limit'         => - 1,
+			'limit'         => 0,
 			'search_fields' => [ 'title' ]
 		];
 		$args    = array_merge( $default, $args );
@@ -81,7 +81,7 @@ class Collections extends BaseModel {
 		if ( ! empty( $search ) && is_string( $search ) ) {
 			$where[] = self::buildSearchWhereQuery( $search, $search_fields );
 		}
-		$order = ! empty( $limit ) ? self::db()->prepare( " LIMIT %d  OFFSET %d", [
+		$order = ! empty( $limit ) ? self::db()->prepare( "LIMIT %d  OFFSET %d", [
 			$limit,
 			$offset
 		] ) : '';
