@@ -48,8 +48,8 @@ export const validateNumber = (targetValue: any, isAllowFractionalNumber: boolea
 
 export const getFilterSearchValueOptions = async (method: string, searchedText: string, nonce: string, module: string) => {
     let params: any = {
-        wdr_nonce: nonce,
-        action: "wdr_ajax_fetch",
+        wfc_nonce: nonce,
+        action: "wfc_ajax_fetch",
         module,
         key: method,
         'args[search]': searchedText,
@@ -205,7 +205,7 @@ export const handleShowAllProductsWarningCard = (filters: Filter[]) => {
 
 export const handleFields = (newState: any, value: any, fields: any) => {
     fields = fields.split(".");
-    let data = { ...newState };
+    let data = {...newState};
     let currentState = data;
 
     fields.forEach((field: any, index: number) => {
