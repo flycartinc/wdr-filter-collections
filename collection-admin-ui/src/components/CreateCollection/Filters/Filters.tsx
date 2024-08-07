@@ -174,7 +174,6 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
                             value={State.relation_type}
                             options={matchAllOrAny}
                             onChange={(value: Option) => {
-                                console.log(value)
                                 setState(handleFields(State, value, "relation_type"))
                             }}
                             customClassName={'!wdr-rbbt-w-auto'} />

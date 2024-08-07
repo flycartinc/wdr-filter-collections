@@ -38,7 +38,6 @@ const App: FC = () => {
         }
         getLocalData(params)
     }, [])
-console.log()
     return (<div
         className={'wdr-wrapper wdr-rbbt-bg-white wdr-rbbt-rounded-md wdr-rbbt-gap-y-5 wdr-rbbt-min-h-[95vh] wdr-rbbt-flex wdr-rbbt-w-full wdr-rbbt-flex-col 2xl:wdr-rbbt-gap-y-2 wdr-rbbt-p-3 md:wdr-rbbt-p-4'}>
         {loading ? <LoadingAnimation height={"wdr-rbbt-h-75vh"}/> :

@@ -45,8 +45,6 @@ const Collections = () => {
     const navigate=useNavigate();
    const location=useLocation()
     const handleSelectCollection = (id: string) => {
-        console.log(id)
-
         let list = [...selectedCollectionList];
         if (list.includes(id)) {
             list.splice(list.indexOf(id), 1);
