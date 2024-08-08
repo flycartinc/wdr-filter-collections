@@ -12,11 +12,7 @@ export let defaultCollectionState: CreateCollectionState = {
     id: "0",
     title: "",
     description: "",
-    filters: [
-        {
-            type: "all_products",
-        },
-    ],
+    filters: [],
     relation_type:"or"
 };
 

@@ -12,7 +12,6 @@ export interface CollectionTableProps {
         val: boolean,
         set: React.Dispatch<React.SetStateAction<boolean>>;
     }
-    setBulkActionType: React.Dispatch<React.SetStateAction<Option>>;
     limit: Option;
     setOffset: React.Dispatch<React.SetStateAction<number>>,
     getCollections: (value: boolean) => void;
@@ -48,7 +47,6 @@ export type CollectionTableFieldProps = {
     handleSelectCollection: (id: string) => void;
     selectedCollectionList: string[];
     setSelectedCollectionList: React.Dispatch<React.SetStateAction<string[]>>
-    setBulkActionType: React.Dispatch<React.SetStateAction<Option>>
 }
 
 export interface CollectionsTableHeaderProps {

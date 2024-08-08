@@ -5,8 +5,6 @@ const CollectionTableFields = lazy(() => import(/* CollectionTableFields */'./Co
 import {CollectionTableProps} from "@/src/pages/collections.types";
 import {ColWrapper, ShimmerLoader, Text, Icon} from "@/src/components/common/Index";
 import {useLabelsState} from "@/src/zustand";
-import {useNavigate} from "react-router-dom";
-import {Button} from "@/src/components/ui/button";
 
 const CollectionTable = ({
                              collections,
@@ -16,14 +14,12 @@ const CollectionTable = ({
                              selectedCollectionList,
                              selectAllCollections,
                              setSelectedCollectionList,
-                             setBulkActionType,
                              limit,
                              setOffset,
                              sorting,
                              activeSorting
                          }: CollectionTableProps) => {
-    const {labels} = useLabelsState();
-    const navigate = useNavigate();
+    const {labels} = useLabelsState()
 
     return <div
         className={`wdr-collection-table-container wdr-rbbt-mt-1 wdr-rbbt-flex wdr-rbbt-min-h-[400px] wdr-rbbt-flex-col  `}>
@@ -41,7 +37,6 @@ const CollectionTable = ({
                 return <React.Suspense key={index} fallback={<ShimmerLoader height={"wdr-rbbt-h-10"}/>}>
                     <CollectionTableFields
                         key={index}
-                        setBulkActionType={setBulkActionType}
                         collection={collection}
                         indexField={index}
                         deleteCollection={deleteCollection}
