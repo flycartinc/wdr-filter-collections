@@ -1,7 +1,7 @@
-import { CollectionsTableHeaderProps } from "@/src/pages/collections.types";
-import { Option } from "@/src/components/common/common.types";
-import { GroupedOption } from "@/src/components/common/SelectField";
-import { PostRequest } from "@/src/helpers/Request";
+import {CollectionsTableHeaderProps} from "@/src/pages/collections.types";
+import {Option} from "@/src/components/common/common.types";
+import {GroupedOption} from "@/src/components/common/SelectField";
+import {PostRequest} from "@/src/helpers/Request";
 
 export const isString = (data: any): string => {
     if (typeof data === "string") {
@@ -150,7 +150,7 @@ export const getErrorList = (jsonData: any, setErrorList: (list: string[]) => vo
             setErrorList(errorList)
         }
         if (key === "message") {
-            alert(jsonData[key]);
+            //alert(jsonData[key]);
         }
     })
 }

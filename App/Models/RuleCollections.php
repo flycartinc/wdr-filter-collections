@@ -30,6 +30,6 @@ class RuleCollections extends BaseModel {
 			return false;
 		}
 
-		return ! empty( self::getRow( self::db()->get_row( "SELECT * FROM {table} WHERE `collection_id` = %d", $collection_id ) ) );
+		return ! empty( self::db()->get_row( "SELECT * FROM {table} WHERE `collection_id` = %d", $collection_id ) );
 	}
 }

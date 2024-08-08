@@ -32,7 +32,7 @@ const Collections = () => {
     const [collections, setCollections] = useState([]);
     const [totalCollections, setTotalCollections] = React.useState<string>("")
     let [pageCount, setPageCount] = React.useState(0);
-    const {setPath}=usePathState()
+    const {setPath} = usePathState()
     const [search, setSearch] = React.useState<string>("");
     const [sortingOrder, setSortingOrder] = React.useState<string>("id_desc");
     const [activeSorting, setActiveSorting] = React.useState<boolean>(false)
@@ -41,9 +41,9 @@ const Collections = () => {
     const [selectAllCollection, setSelectAllCollection] = React.useState<boolean>(false);
     const {labels} = useLabelsState()
     const [bulkDeleteAlertShow, setBulkDeleteAlertShow] = React.useState<boolean>(false)
-   const commonLabels=labels.common;
-    const navigate=useNavigate();
-   const location=useLocation()
+    const commonLabels = labels.common;
+    const navigate = useNavigate();
+    const location = useLocation()
     const handleSelectCollection = (id: string) => {
         let list = [...selectedCollectionList];
         if (list.includes(id)) {
@@ -80,7 +80,7 @@ const Collections = () => {
         selectAllCollection ? handleSelectAllCollection() : setSelectedCollectionList([])
     }, [selectAllCollection]);
 
-   useEffect(() => {
+    useEffect(() => {
         if (collections.length != 0) {
             if (collections.length == selectedCollectionList.length) {
                 setSelectAllCollection(true)
@@ -123,7 +123,7 @@ const Collections = () => {
 
     const handleBulkDelete: BulkDeleteFunction = async (status: string, ids: string[]) => {
         let params = {
-            wdr_nonce: localState.nonce.collection_list_nonce,
+            wfc_nonce: localState.nonce.collection_list_nonce,
             action: "wfc_bulk_delete_collections",
             ids,
         }
@@ -131,7 +131,7 @@ const Collections = () => {
         let res = await PostRequest(params);
         let resJSON = getJSONData(res?.data);
         if (resJSON.success) {
-            alert(resJSON.data.message)
+            //alert(resJSON.data.message)
 
             const lastPage = Math.ceil(parseInt(totalCollections) / parseInt(limit.value));
             const lastPageCount = parseInt(totalCollections) - offset;
@@ -147,7 +147,7 @@ const Collections = () => {
             getCollections();
 
         } else if (resJSON.success === false) {
-            alert(resJSON.data.message)
+            //alert(resJSON.data.message)
         }
         setSelectAllCollection(false);
         setSelectedCollectionList([])
@@ -183,12 +183,13 @@ const Collections = () => {
                     >
                         {commonLabels.delete_text}
                     </Button> :
-                    <RowWrapper alignItems={"wdr-rbbt-items-center"} extraStyles={"!wdr-rbbt-gap-x-2 wdr-rbbt-relative"}>
+                    <RowWrapper alignItems={"wdr-rbbt-items-center"}
+                                extraStyles={"!wdr-rbbt-gap-x-2 wdr-rbbt-relative"}>
                         <Icon
                             extraStyles={"wdr-rbbt-absolute wdr-rbbt-left-4 wdr-rbbt-transform"}
                             fontSize={"wdr-rbbt-text-base"}
                             icon={"search"}
-                            customClass={"wfc-collection-search-icon"} />
+                            customClass={"wfc-collection-search-icon"}/>
                         <Input
                             className="wdr-rbbt-pl-10 !wdr-rbbt-w-68"
                             value={search}
@@ -212,7 +213,7 @@ const Collections = () => {
                                 }}
                                 fontSize={"wdr-rbbt-text-lg"}
                                 icon={"close-circle"}
-                                customClass={"wfc-collection-clear-icon"} />
+                                customClass={"wfc-collection-clear-icon"}/>
                         }
                         <Button
                             disabled={search.length == 0}
@@ -236,7 +237,7 @@ const Collections = () => {
                         navigate(`/collections/0`)
                     }}
             >
-                <Icon icon={"add-circle"} customClass={"wfc-add-circle"} color={"wdr-rbbt-text-white"} />
+                <Icon icon={"add-circle"} customClass={"wfc-add-circle"} color={"wdr-rbbt-text-white"}/>
                 {commonLabels.add_collections}
             </Button>
         </FlexBetweenWrapper>
@@ -293,7 +294,7 @@ const Collections = () => {
                     pageCount={pageCount}
                     forcePage={Math.floor(offset / parseInt(limit.value))}
                     limit={parseInt(limit.value)}
-                    loading={loading} />
+                    loading={loading}/>
             </RowWrapper>}
         {
             // @ts-ignore
@@ -302,11 +303,11 @@ const Collections = () => {
                 setShow: setBulkDeleteAlertShow,
                 ids: selectedCollectionList,
                 action: handleBulkDelete,
-                title:labels.collection_list.bulk_delete_title,
+                title: labels.collection_list.bulk_delete_title,
                 message: labels.collection_list.bulk_delete_desc,
-                ok:  labels.collection_list.bulk_delete_ok,
-                cancel:  labels.collection_list.bulk_delete_cancel,
-                status:"trash",
+                ok: labels.collection_list.bulk_delete_ok,
+                cancel: labels.collection_list.bulk_delete_cancel,
+                status: "trash",
             }}
             />
         }

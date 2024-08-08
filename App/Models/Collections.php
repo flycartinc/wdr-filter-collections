@@ -39,7 +39,7 @@ class Collections extends BaseModel {
 		if ( $id <= 0 ) {
 			return 0;
 		}
-		$where = [ 'id' => $id ];
+		$where = [ self::db()->prepare( 'id=%d', $id ) ];
 		$query = self::buildQuery( [ '*' ], self::getTableName(), '', $where );
 
 		return self::fetchData( $query, 'single' );

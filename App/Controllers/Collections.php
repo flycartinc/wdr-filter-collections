@@ -75,7 +75,7 @@ class Collections {
 		}
 		$collection_ids = (string) Input::get( 'ids' );
 		$collection_ids = explode( ',', $collection_ids );
-		$collection_ids = apply_filters( 'wdr_before_rule_action', $collection_ids );
+		$collection_ids = apply_filters( 'wfc_before_bulk_delete', $collection_ids );
 		if ( empty( $collection_ids ) ) {
 			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
 		}
