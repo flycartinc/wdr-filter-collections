@@ -28,16 +28,16 @@ if ( ! function_exists( 'isWDRDiscountRuleActive' ) ) {
 if ( ! function_exists( 'isWDRPluginVersion' ) ) {
 	function isWDRV2Version() {
 		$plugin_path = WP_PLUGIN_DIR . '/woo-discount-rules/woo-discount-rules.php';
-		if(!file_exists($plugin_path)){
+		if ( ! file_exists( $plugin_path ) ) {
 			$plugin_path = WP_PLUGIN_DIR . '/woo-discount-rules-pro/woo-discount-rules-pro.php';
 		}
-		if(!file_exists($plugin_path)){
+		if ( ! file_exists( $plugin_path ) || ! function_exists( 'get_plugin_data' ) ) {
 			return false;
 		}
 		$plugin_data = get_plugin_data( $plugin_path );
-		
 
-		return is_array( $plugin_data ) && ! empty( $plugin_data['Version'] ) && version_compare( $plugin_data['Version'], '3.0.0', '<' );
+
+		return is_array( $plugin_data ) && ! empty( $plugin_data['Version'] ) && version_compare( $plugin_data['Version'], '2.9.0', '<' );
 	}
 }
 // declare WooCommerce feature compatibility
@@ -48,9 +48,9 @@ add_action( 'before_woocommerce_init', function () {
 } );
 
 // checked Discount rule available and checked is v2 discount version
-// if ( ! isWDRDiscountRuleActive() || isWDRV2Version() ) {
-// 	//return;
-// }
+if ( ! isWDRDiscountRuleActive() || isWDRV2Version() ) {
+	return;
+}
 defined( 'WFC_PLUGIN_NAME' ) || define( 'WFC_PLUGIN_NAME', __( 'Discount Rules: Collections', 'wdr-filter-collections' ) );
 defined( 'WFC_PLUGIN_FILE' ) || define( 'WFC_PLUGIN_FILE', __FILE__ );
 defined( 'WFC_PLUGIN_PATH' ) || define( 'WFC_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );

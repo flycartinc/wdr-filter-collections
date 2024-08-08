@@ -10,6 +10,10 @@ defined( 'ABSPATH' ) || exit;
 
 
 class Labels {
+	/**
+	 * Get local data.
+	 * @return void
+	 */
 	public static function getLocalData() {
 		wp_send_json_success( [
 			'ajax_url'     => admin_url( 'admin-ajax.php' ),
@@ -25,6 +29,10 @@ class Labels {
 		] );
 	}
 
+	/**
+	 * Get labels.
+	 * @return void
+	 */
 	public static function getLabels() {
 		if ( ! Common::isSecurityValid( 'collection-list-nonce' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'wdr-filter-collections' ) ] );

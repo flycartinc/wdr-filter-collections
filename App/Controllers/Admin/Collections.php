@@ -1,12 +1,13 @@
 <?php
 
-namespace WFC\App\Controllers;
+namespace WFC\App\Controllers\Admin;
 
 use Valitron\Validator;
 use WDR\Core\Controllers\Admin\Rules;
 use WDR\Core\Helpers\Input;
 use WDR\Core\Helpers\Module;
 use WDR\Core\Helpers\Util;
+use WDR\Core\Helpers\WC;
 use WDR\Core\Models\WP\User;
 use WFC\App\Helpers\Common;
 use WFC\App\Models\Collections as CollectionModel;
@@ -15,9 +16,49 @@ use WFC\App\Models\RuleCollections;
 defined( 'ABSPATH' ) || exit;
 
 class Collections {
+
+	/**
+	 * Adds the necessary admin scripts and styles.
+	 * This method is responsible for enqueueing the styles and scripts required
+	 * for the admin section. It checks for the admin privilege and the addon
+	 * being accessed before adding the styles and scripts.
+	 * @return void
+	 */
+	public static function addAdminScripts() {
+		if ( ! WC::hasAdminPrivilege() ) {
+			return;
+		}
+
+		if ( ! isset( $_GET['addon'] ) || $_GET['addon'] != 'wdr-filter-collections' ) {
+			return;
+		}
+
+
+		$suffix = '';
+		wp_enqueue_style( WFC_PLUGIN_SLUG . '-main-css', WFC_PLUGIN_URL . 'assets/admin/css/dist/style.css', [], WFC_PLUGIN_VERSION, 'screen' );
+		wp_enqueue_style( WFC_PLUGIN_SLUG . '-wfc-font', WFC_PLUGIN_URL . 'assets/admin/css/wfc_fonts' . $suffix . '.css', [], WFC_PLUGIN_VERSION . '&t=' . time() );
+
+		$common_path = WFC_PLUGIN_PATH . 'assets/admin/js/dist';
+		$js_files    = Util::getDirFileLists( $common_path );
+		foreach ( $js_files as $file ) {
+			$path         = str_replace( WFC_PLUGIN_PATH, '', $file );
+			$js_file_name = str_replace( $common_path . '/', '', $file );
+
+			if ( $js_file_name == 'main.bundle.js' ) {
+				$js_name     = WFC_PLUGIN_SLUG . '-react-ui-' . substr( $js_file_name, 0, - 3 );
+				$js_file_url = WFC_PLUGIN_URL . $path;
+				wp_enqueue_script( $js_name, $js_file_url, [], WFC_PLUGIN_VERSION . '&t=' . time() );
+			}
+		}
+	}
+
+	/**
+	 * Get a collection list.
+	 * @return void
+	 */
 	public static function gets() {
 		if ( ! Common::isSecurityValid( 'collection-list-nonce' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'wdr-filter-collections' ) ] );
 		}
 
 		$shorting_field = (string) Input::get( 'sorting_field', '' );
@@ -45,9 +86,13 @@ class Collections {
 		wp_send_json_success( [ 'items' => $collections, 'total_count' => $collection_count, 'limit' => $limit ] );
 	}
 
+	/**
+	 * Get collection.
+	 * @return void
+	 */
 	public static function get() {
 		if ( ! Common::isSecurityValid( 'collection-edit-nonce' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'wdr-filter-collections' ) ] );
 		}
 		$id            = (int) Input::get( 'id', 0 );
 		$filter_fields = Rules::getFields();
@@ -69,15 +114,19 @@ class Collections {
 		wp_send_json_success( $response );
 	}
 
+	/**
+	 * Bulk delete collections.
+	 * @return void
+	 */
 	public static function bulkDelete() {
 		if ( ! Common::isSecurityValid( 'collection-list-nonce' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'wdr-filter-collections' ) ] );
 		}
 		$collection_ids = (string) Input::get( 'ids' );
 		$collection_ids = explode( ',', $collection_ids );
 		$collection_ids = apply_filters( 'wfc_before_bulk_delete', $collection_ids );
 		if ( empty( $collection_ids ) ) {
-			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'wdr-filter-collections' ) ] );
 		}
 		$delete_failed_collection = [];
 		$rule_assigned_list       = [];
@@ -88,25 +137,29 @@ class Collections {
 			}
 			// Don't delete collection if it assigned in rules.
 			if ( RuleCollections::isRuleHaveCollection( $collection_id ) ) {
-				$rule_assigned_list[] = ! empty( $collection->title ) ? __( $collection->title, 'woo-discount-rules' ) : '';
+				$rule_assigned_list[] = ! empty( $collection->title ) ? __( $collection->title, 'wdr-filter-collections' ) : '';
 				continue;
 			}
 			if ( ! CollectionModel::deleteById( $collection_id ) ) {
-				$delete_failed_collection[] = ! empty( $collection->title ) ? __( $collection->title, 'woo-discount-rules' ) : '';
+				$delete_failed_collection[] = ! empty( $collection->title ) ? __( $collection->title, 'wdr-filter-collections' ) : '';
 			}
 		}
 		if ( ! empty( $delete_failed_collection ) ) {
-			wp_send_json_error( [ 'message' => sprintf( __( 'Following collection delete failed: %s', 'woo-discount-rules' ), implode( ', ', $delete_failed_collection ) ) ] );
+			wp_send_json_error( [ 'message' => sprintf( __( 'Following collection delete failed: %s', 'wdr-filter-collections' ), implode( ', ', $delete_failed_collection ) ) ] );
 		}
 		if ( ! empty( $rule_assigned_list ) ) {
-			wp_send_json_error( [ 'message' => sprintf( __( 'Following collection used in rules: %s', 'woo-discount-rules' ), implode( ', ', $rule_assigned_list ) ) ] );
+			wp_send_json_error( [ 'message' => sprintf( __( 'Following collection used in rules: %s', 'wdr-filter-collections' ), implode( ', ', $rule_assigned_list ) ) ] );
 		}
-		wp_send_json_success( [ 'message' => __( 'Collections deleted successfully', 'woo-discount-rules' ) ] );
+		wp_send_json_success( [ 'message' => __( 'Collections deleted successfully', 'wdr-filter-collections' ) ] );
 	}
 
+	/**
+	 * Save collection.
+	 * @return void
+	 */
 	public static function save() {
 		if ( ! Common::isSecurityValid( 'collection-save-nonce' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'wdr-filter-collections' ) ] );
 		}
 		$filters = Rules::removeLabel( Util::jsonDecode( Input::get( 'filters', null ) ), 'filters' );
 		if ( ! empty( $filters ) ) {
@@ -133,7 +186,7 @@ class Collections {
 				return current( $errors );
 			}, $field_errors );
 			wp_send_json_error( [
-				'message'     => __( 'Basic validation failed', 'woo-discount-rules' ),
+				'message'     => __( 'Basic validation failed', 'wdr-filter-collections' ),
 				'field_error' => $field_errors
 			] );
 		}
@@ -149,7 +202,7 @@ class Collections {
 
 			if ( $id > 0 ) {
 				$data['id']      = $id;
-				$data['message'] = __( 'Collection saved successfully!', 'woo-discount-rules' );;
+				$data['message'] = __( 'Collection saved successfully!', 'wdr-filter-collections' );;
 				wp_send_json_success( $data );
 			}
 		} else {
@@ -157,16 +210,20 @@ class Collections {
 			$data['modified_at'] = $current_timestamp;
 			$result              = CollectionModel::update( $data, [ 'id' => $id ] );
 			if ( $result ) {
-				$data['message'] = __( 'Collection saved successfully!', 'woo-discount-rules' );;
+				$data['message'] = __( 'Collection saved successfully!', 'wdr-filter-collections' );;
 				wp_send_json_success( $data );
 			}
 		}
-		wp_send_json_error( [ 'message' => __( 'Collection save failed', 'woo-discount-rules' ) ] );
+		wp_send_json_error( [ 'message' => __( 'Collection save failed', 'wdr-filter-collections' ) ] );
 	}
 
+	/**
+	 * Search product,category,etc.,
+	 * @return void
+	 */
 	public static function fetch() {
 		if ( ! Common::isSecurityValid( 'collection-edit-nonce' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'wdr-filter-collections' ) ] );
 		}
 		$module              = (string) Input::get( 'module', '' );
 		$key                 = (string) Input::get( 'key', '' );
@@ -179,16 +236,20 @@ class Collections {
 		if ( Util::isMethodExists( $handler, 'fetch' ) ) {
 			wp_send_json_success( $handler->fetch( $args ) );
 		}
-		wp_send_json_error( [ 'message' => __( 'Invalid request.', 'woo-discount-rules' ) ] );
+		wp_send_json_error( [ 'message' => __( 'Invalid request.', 'wdr-filter-collections' ) ] );
 	}
 
+	/**
+	 * Validate all filter.
+	 * @return void
+	 */
 	public static function validateFilter() {
 		if ( ! Common::isSecurityValid( 'collection-edit-nonce' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'woo-discount-rules' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'wdr-filter-collections' ) ] );
 		}
 		$filter = Rules::removeSingleLabel( Util::jsonDecode( Input::get( 'filters', null ) ), 'filters' );
 		if ( empty( $filter['type'] ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid rule type', 'woo-discount-rules' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Invalid rule type', 'wdr-filter-collections' ) ] );
 		}
 		$errors = Rules::validateSingleFields( $filter );
 		if ( empty( $errors ) ) {
@@ -196,7 +257,61 @@ class Collections {
 		}
 		wp_send_json_error( [
 			'field_error' => $errors,
-			'message'     => __( 'Basic validation failed', 'woo-discount-rules' )
+			'message'     => __( 'Basic validation failed', 'wdr-filter-collections' )
 		] );
+	}
+
+	/**
+	 * Updates the rule collection.
+	 * This method is responsible for updating the rule collection based on the provided rule ID and data.
+	 * It checks if the rule ID is empty or if the filters data is empty before proceeding with the update.
+	 * It then deletes any existing entries in the rule collections table that match the rule ID.
+	 * It iterates through the filters and checks if the filter type is "collections" and if the filter value is not empty.
+	 * If these conditions are met, it iterates through the collection IDs and inserts a new entry into the rule collections table for each collection ID.
+	 *
+	 * @param   int    $rule_id  The ID of the rule.
+	 * @param   array  $data     The data containing the filters.
+	 *
+	 * @return void
+	 */
+	public static function updateRuleCollection( $rule_id, $data ) {
+		if ( empty( $rule_id ) ) {
+			return;
+		}
+		if ( empty( $data['filters'] ) ) {
+			return;
+		}
+		$filters = Util::jsonDecode( $data['filters'], true, false );
+		RuleCollections::delete( [ 'rule_id' => (int) $rule_id ], [ '%d' ] );
+		foreach ( $filters as $filter ) {
+			if ( ! empty( $filter['type'] ) && $filter['type'] == 'collections' && ! empty( $filter['value'] ) ) {
+				foreach ( $filter['value'] as $collection_id ) {
+					if ( ! empty( $collection_id ) ) {
+						RuleCollections::insert( [
+							'rule_id'       => (int) $rule_id,
+							'collection_id' => (int) $collection_id
+						], [ '%d', '%d' ] );
+					}
+				}
+
+			}
+		}
+	}
+
+	/**
+	 * Retrieves the addon page.
+	 * This method is responsible for determining the appropriate addon page to retrieve
+	 * based on the provided addon.
+	 * If the addon is 'wdr-filter-collections', the method
+	 * will render the main template.
+	 *
+	 * @param   string  $addon  The name of the addon.
+	 *
+	 * @return void
+	 */
+	public static function getAddonPage( $addon ) {
+		if ( $addon == 'wdr-filter-collections' ) {
+			Util::renderTemplate( WFC_PLUGIN_PATH . 'App/Views/main.php' );
+		}
 	}
 }
