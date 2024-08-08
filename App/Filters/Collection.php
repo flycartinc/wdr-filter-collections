@@ -95,8 +95,6 @@ class Collection extends BaseFilter {
 				}
 			}
 			if ( ! $collection_status ) {
-				$status = false;
-
 				return false;
 			}
 		}
@@ -106,11 +104,11 @@ class Collection extends BaseFilter {
 	}
 
 	protected static function getFilters( $collection ) {
-		if ( ! is_array( $collection ) || empty( $collection['collections'] ) ) {
+		if ( ! is_array( $collection ) || empty( $collection['filters'] ) ) {
 			return [];
 		}
 
-		return is_string( $collection['collections'] ) ? json_decode( $collection['collections'], true ) : [];
+		return is_string( $collection['filters'] ) ? json_decode( $collection['filters'], true ) : [];
 	}
 
 	/**

@@ -6,6 +6,7 @@ use WDR\Core\Helpers\Util;
 use WDR\Core\Helpers\WC;
 use WFC\App\Controllers\Collections;
 use WFC\App\Controllers\Labels;
+use WFC\App\Models\RuleCollections;
 
 defined( 'ABSPATH' ) or exit;
 
@@ -106,5 +107,29 @@ class Route {
 
 			return $filters;
 		} );
+
+		add_action( 'wdr_after_rule_save', function ( $rule_id, $data ) {
+			if ( empty( $rule_id ) ) {
+				return;
+			}
+			if ( empty( $data['filters'] ) ) {
+				return;
+			}
+			$filters = Util::jsonDecode( $data['filters'], true, false );
+			RuleCollections::delete( [ 'rule_id' => (int) $rule_id ], [ '%d' ] );
+			foreach ( $filters as $filter ) {
+				if ( ! empty( $filter['type'] ) && $filter['type'] == 'collections' && ! empty( $filter['value'] ) ) {
+					foreach ( $filter['value'] as $collection_id ) {
+						if ( ! empty( $collection_id ) ) {
+							RuleCollections::insert( [
+								'rule_id'       => (int) $rule_id,
+								'collection_id' => (int) $collection_id
+							], [ '%d', '%d' ] );
+						}
+					}
+
+				}
+			}
+		}, 10, 2 );
 	}
 }
