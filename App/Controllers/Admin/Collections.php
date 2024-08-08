@@ -28,8 +28,8 @@ class Collections {
 		if ( ! WC::hasAdminPrivilege() ) {
 			return;
 		}
-
-		if ( ! isset( $_GET['addon'] ) || $_GET['addon'] != 'wdr-filter-collections' ) {
+		$add_on = Input::get( 'addon' );
+		if ( $add_on != 'wdr-filter-collections' ) {
 			return;
 		}
 
@@ -137,17 +137,19 @@ class Collections {
 			}
 			// Don't delete collection if it assigned in rules.
 			if ( RuleCollections::isRuleHaveCollection( $collection_id ) ) {
-				$rule_assigned_list[] = ! empty( $collection->title ) ? __( $collection->title, 'wdr-filter-collections' ) : '';
+				$rule_assigned_list[] = ! empty( $collection->title ) ? $collection->title : '';
 				continue;
 			}
 			if ( ! CollectionModel::deleteById( $collection_id ) ) {
-				$delete_failed_collection[] = ! empty( $collection->title ) ? __( $collection->title, 'wdr-filter-collections' ) : '';
+				$delete_failed_collection[] = ! empty( $collection->title ) ? $collection->title : '';
 			}
 		}
 		if ( ! empty( $delete_failed_collection ) ) {
-			wp_send_json_error( [ 'message' => sprintf( __( 'Following collection delete failed: %s', 'wdr-filter-collections' ), implode( ', ', $delete_failed_collection ) ) ] );
+			// translators: First %s will replace a failed delete collection name
+			wp_send_json_error( [ 'message' => sprintf( __( 'Following collection delete failed: %1$s', 'wdr-filter-collections' ), implode( ', ', $delete_failed_collection ) ) ] );
 		}
 		if ( ! empty( $rule_assigned_list ) ) {
+			// translators: First %s will replace an assigned in rule collection name
 			wp_send_json_error( [ 'message' => sprintf( __( 'Following collection used in rules: %s', 'wdr-filter-collections' ), implode( ', ', $rule_assigned_list ) ) ] );
 		}
 		wp_send_json_success( [ 'message' => __( 'Collections deleted successfully', 'wdr-filter-collections' ) ] );
@@ -169,7 +171,7 @@ class Collections {
 		$relation_type = Input::get( 'relation_type', 'and' );
 		$data          = [
 			'title'         => wp_unslash( apply_filters( 'title_save_pre', wp_slash( $_POST['title'] ) ) ),
-			'filters'       => ! empty( $filters ) ? json_encode( $filters ) : null,
+			'filters'       => ! empty( $filters ) ? wp_json_encode( $filters ) : null,
 			'type'          => 'filter',
 			'relation_type' => in_array( $relation_type, [ 'and', 'or' ] ) ? $relation_type : 'and'
 		];
