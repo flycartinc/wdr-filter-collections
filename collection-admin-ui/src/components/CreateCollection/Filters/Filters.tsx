@@ -14,7 +14,6 @@ import {
 } from "@/src/zustand";
 import {
     getJSONData, handleFields,
-    handleShowAllProductsWarningCard,
 } from "@/src/helpers/utils";
 import SectionTitleDescContainer from "@/src/components/common/SectionTitleDescContainer";
 import {FilterTypeDropdown} from "./FilterTypeDropdown";
@@ -78,15 +77,9 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
 
 
     const handleAddFilter = (type: string) => {
-        let data = {...State};
-        if (type == "all_products") {
-            data.filters.unshift(getDefaultState(type));
-            setState(data);
-        } else {
             setIsDrawerForUpdate(false)
             setTempFilter(getDefaultState(type));
             setShow(false);
-        }
     };
 
     const matchAllOrAny = [
@@ -181,23 +174,6 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
                     </ColWrapper>
                     {/*<FilterTypeDropdown handleAddFilter={handleAddFilter}/>*/}
                 </RowWrapper>
-                {handleShowAllProductsWarningCard(State.filters) && (
-                    <Card className="wdr-rbbt-p-2">
-                        <RowWrapper alignItems={"wdr-rbbt-items-center"}>
-                            <Icon
-                                icon={"danger"}
-                                color={"wdr-rbbt-text-orange-dark"}
-                                customClass={"wdr-danger-icon"}
-                            />
-                            <Text
-                                fontSize={"wdr-rbbt-text-[12px]"}
-                                color={"wdr-rbbt-text-destructive"}
-                            >
-                                {labels.filters.not_in_list_warning_text}
-                            </Text>
-                        </RowWrapper>
-                    </Card>
-                )}
                 {
                     showDrawer && <FilterInputSheet
                         drawerSaveLoading={{val: drawerSaveLoading, set: setDrawerSaveLoading}}

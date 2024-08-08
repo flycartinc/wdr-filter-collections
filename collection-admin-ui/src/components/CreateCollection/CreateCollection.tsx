@@ -124,8 +124,16 @@ const createCollection = ({}) => {
         const saveAndClose = () => {
             saveCollection(true);
         }
+
         React.useEffect(() => {
             setPath(location.pathname.split('/').pop())
+            setState({
+                id: "0",
+                title: "",
+                description: "",
+                filters: [],
+                relation_type: "and"
+            });
         }, [])
 
         React.useEffect(() => {
@@ -136,19 +144,15 @@ const createCollection = ({}) => {
                     id: "0",
                     title: "",
                     description: "",
-                    filters: [
-                        {
-                            type: "all_products",
-                        },
-                    ],
+                    filters: [],
                     relation_type: "and"
-
                 });
                 setErrors({});
                 setErrorList([]);
             }
         }, [collection_id])
 
+    console.log(State)
         return <PageWrapper bgColor={"wdr-rbbt-bg-white"} customClassName={"wdr-create-collection-page-container"}>
 
             {loading ?

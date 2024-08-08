@@ -196,13 +196,6 @@ export const getValueFromOptions = (value: any, options: any, isGrouped: boolean
     return;
 
 }
-export const handleShowAllProductsWarningCard = (filters: Filter[]) => {
-    // @ts-ignore
-    let allFilterTypes = filters.map((filter: Filter) => filter?.type);
-    let checkEveryFilterHaveMethodNotInList: boolean = filters.filter((typeFilter: Filter) => typeFilter?.type !== "all_products").every((methodEvery: Filter) => methodEvery?.method === "not_in_list");
-    return !allFilterTypes.includes("all_products") && checkEveryFilterHaveMethodNotInList && filters.length > 0
-}
-
 export const handleFields = (newState: any, value: any, fields: any) => {
     fields = fields.split(".");
     let data = {...newState};

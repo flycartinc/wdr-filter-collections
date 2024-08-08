@@ -75,7 +75,7 @@ export const FilterTypeDropdown: React.FC<FilterTypeDropdownProps> = ({
                                     className={`!wdr-rbbt-p-2 wdr-rbbt-w-full wdr-rbbt-flex wdr-rbbt-justify-between ${!option.is_pro ? 'wdr-rbbt-cursor-not-allowed' : ''}`}
                                     key={i}
                                     onClick={() => {
-                                        option.is_pro && option.value != "all_products" && drawer.set(true);
+                                        option.is_pro && drawer.set(true);
                                         option.is_pro && handleAddFilter(option.value, setShow);
                                     }}
                                 >

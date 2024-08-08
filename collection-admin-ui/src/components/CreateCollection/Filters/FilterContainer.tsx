@@ -78,7 +78,6 @@ const FilterContainer = ({
                         })}
                     </RowWrapper>
                     <div className="wdr-rbbt-flex wdr-rbbt-gap-4 wdr-rbbt-items-center">
-                        {type !== "all_products" && (
                             <Icon
                                 customClass=""
                                 click={() => handleOpenEditDrawer(iterationKeyValue)}
@@ -86,7 +85,6 @@ const FilterContainer = ({
                                 tooltipTitle={commonLabels.edit_text}
                                 extraStyles={`wdr-rbbt-text-primary wdr-rbbt-font-semibold wdr-rbbt-cursor-pointer wdr-rbbt-text-base md:wdr-rbbt-text-lg wdr-rbbt-border wdr-rbbt-rounded-md wdr-rbbt-p-2`}
                             />
-                        )}
                         <Delete
                             toolTipTitle={commonLabels.delete_text}
                             click={() => deleteFilter(iterationKeyValue)}

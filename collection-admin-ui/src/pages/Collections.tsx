@@ -1,13 +1,12 @@
 import React, {ChangeEvent, useEffect, useState} from 'react';
 import {useLocalState} from "@/src/zustand/localState";
-import {useGetCollectionState, useLabelsState, usePathState} from "@/src/zustand";
-import {Option, BulkDeleteFunction, CollectionStatus} from "@/src/components/common/common.types";
+import { useLabelsState, usePathState} from "@/src/zustand";
+import {Option, BulkDeleteFunction} from "@/src/components/common/common.types";
 import {PostRequest} from "@/src/helpers/Request";
-import {getBulkActionLabel, getJSONData} from "@/src/helpers/utils";
+import { getJSONData} from "@/src/helpers/utils";
 import PageWrapper from "@/src/components/common/PageWrapper";
 import GroupShimmering from "@/src/components/common/GroupShimmering";
 import CollectionTable from "@/src/components/collections/CollectionTable";
-import {Tabs, TabsList, TabsTrigger} from "@/src/components/ui/tabs";
 import FlexBetweenWrapper from "@/src/components/common/FlexBetweenWrapper";
 import RowWrapper from "@/src/components/common/RowWrapper";
 import {
@@ -28,7 +27,6 @@ const Collections = () => {
     const {localState} = useLocalState();
     const [limit, setLimit] = React.useState<Option>({label: "10", value: "10"})
     let [offset, setOffset] = React.useState<number>(0);
-    const [bulkActionType, setBulkActionType] = React.useState<Option>({label: "Bulk Action", value: "bulk_action"})
     const [collections, setCollections] = useState([]);
     const [totalCollections, setTotalCollections] = React.useState<string>("")
     let [pageCount, setPageCount] = React.useState(0);
@@ -53,21 +51,6 @@ const Collections = () => {
             setSelectedCollectionList([...list, id])
         }
     }
-
-    const collectionStatus: CollectionStatus[] = [
-        {
-            label: "All",
-            value: "all",
-        },
-        {
-            label: "Active",
-            value: "active",
-        },
-        {
-            label: "Draft",
-            value: "draft",
-        },
-    ]
 
     const handleSelectAllCollection = () => {
         let list: string[] = [];
@@ -151,7 +134,6 @@ const Collections = () => {
         }
         setSelectAllCollection(false);
         setSelectedCollectionList([])
-        setBulkActionType({label: labels.collections_list.bulk_action, value: "bulk_action"})
     }
 
     const handlePagination = (data: any) => {
@@ -249,7 +231,6 @@ const Collections = () => {
                 }}
                 collections={collections}
                 deleteCollection={handleBulkDelete}
-                setBulkActionType={setBulkActionType}
                 getCollections={getCollections}
                 handleSelectCollection={handleSelectCollection}
                 handleStatus={handleBulkDelete}
