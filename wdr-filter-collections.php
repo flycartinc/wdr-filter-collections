@@ -3,7 +3,7 @@
  * Plugin Name:       Discount Rules: Collections
  * Plugin URI:        https://flycart.org
  * Description:       Collection filter for Discount Rule.
- * Version:           3.0.0
+ * Version:           1.0.0
  * Requires at least: 5.3
  * Requires PHP:      7.4.0
  * Author:            Flycart
