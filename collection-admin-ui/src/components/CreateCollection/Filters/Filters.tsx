@@ -13,6 +13,7 @@ import {
     useCollectionState,
 } from "@/src/zustand";
 import {
+    createToast,
     getJSONData, handleFields,
 } from "@/src/helpers/utils";
 import SectionTitleDescContainer from "@/src/components/common/SectionTitleDescContainer";
@@ -48,6 +49,7 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
     const [tempFilter, setTempFilter] = React.useState<any>({})
     const [keyValue, setKeyValue] = React.useState<any>(null)
     const {errorList, setErrorList} = useErrorState();
+    const [isCheckNotCompleted,setIsCheckNotCompleted]=React.useState(true)
     // let inputFieldsJSON = getFilterFields(allFilterFields, filter.type);
 
     const getDefaultState: any = (filterType: string) => {
@@ -122,6 +124,7 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
 
     const checkAllFields = async () => {
         setDrawerSaveLoading(true)
+        setIsCheckNotCompleted(true)
         let params = {
             wfc_nonce: localState.nonce.collection_edit_nonce,
             action: "wfc_filter_validate",
@@ -133,6 +136,7 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
             handleFIlterFields(tempFilter);
             setIsCheckedAllFields(true)
             setDrawerSaveLoading(false)
+            setIsCheckNotCompleted(false)
             setTimeout(() => {
                 setShowDrawer(false)
                 setTempFilter({})
@@ -181,6 +185,7 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
                         error={{val: tempErrorsList, set: setTempErrorsList}}
                         checkAllFields={checkAllFields}
                         handleFilterFields={handleFIlterFields}
+                        isCheckNotCompleted={{val: isCheckNotCompleted, set: setIsCheckNotCompleted}}
                         state={{val: tempFilter, set: setTempFilter}}
                         filterFields={tempFilter}
                         deleteFilter={deleteFilter}

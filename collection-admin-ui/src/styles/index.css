@@ -257,133 +257,6 @@ img{
     animation: wdr-lds-hourglass 1.2s infinite;
 }
 
-/* alertify modified css starts here */
-.ajs-dialog {
-    font-family: Helvetica, Arial, sans-serif;
-    width: 700px;
-    max-width: 700px !important;
-    display: flex;
-    flex-direction: column;
-    /* height: ; */
-    padding: 10px;
-    background-color: white;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.03), inset 0px -1px 0px #E7E7EF;
-    border-radius: 8px !important;
-}
-
-.ajs-header {
-    padding: 24px 24px !important;
-    color: #1D283D;
-    font-size: 18px;
-    font-family: Helvetica, Arial, sans-serif;
-    font-weight: 500;
-    line-height: 22px;
-    background-color: white;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #E7E7EF;
-    border-radius: 10px 10px 0 0;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.03), inset 0px -1px 0px #E7E7EF;
-}
-
-.ajs-body {
-    font-family: Helvetica, Arial, sans-serif;
-    background-color: white;
-    display: flex;
-    align-items: center;
-    color: #535863;
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 22px;
-    padding: 20px 20px 20px 0px;
-    background-color: white;
-}
-
-.ajs-footer {
-    font-family: Helvetica, Arial, sans-serif;
-    background-color: white;
-    padding: 10px 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    justify-content: flex-end;
-    border-top: 1px solid #E7E7EF;
-    box-shadow: inset 0px 1px 0px #E7E7EF;
-    border-radius: 0 0 10px 10px;
-}
-
-.ajs-close {
-    position: absolute;
-    right: -12px;
-    top: 6px;
-}
-
-/* .ajs-close::after{
-  display: block;
-  content: "\2716";
-} */
-.ajs-content {
-    color: #535863;
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 22px;
-    padding-left: 0;
-}
-
-.ajs-buttons {
-    padding: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.ajs-ok {
-    font-family: Helvetica, Arial, sans-serif;
-    color: #7A818F;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
-    padding: 8px 16px;
-    background-color: #ffffff;
-    border: 1px solid #7A818F;
-    border-radius: 6px;
-}
-
-.ajs-cancel {
-    font-family: Helvetica, Arial, sans-serif;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
-    padding: 8px 16px;
-    border: 1px solid #F5425D;
-    background-color: #F5425D;
-    border-radius: 6px;
-}
-
-.ajs-error {
-    font-family: Helvetica, Arial, sans-serif;
-    background: #F5425D;
-    box-shadow: 0px 4px 40px rgba(232, 13, 46, 0.3);
-    border-radius: 4px;
-    color: white;
-    padding: 15px;
-    font-size: 15px;
-    font-weight: 500;
-}
-
-.ajs-success {
-    font-family: Helvetica, Arial, sans-serif;
-    background: #00C288;
-    box-shadow: 0px 4px 40px rgba(0, 245, 172, 0.3);
-    border-radius: 4px;
-    color: white;
-    padding: 15px;
-    font-size: 15px;
-    font-weight: 500;
-}
-
 @keyframes wdr-rotate-animation {
     0% {
         transform: rotate(0deg);
@@ -468,5 +341,82 @@ img{
     100% {
         -webkit-transform: rotate(360deg);
         transform: rotate(360deg);
+    }
+}
+
+.wdr-toast-notification {
+    position: fixed;
+    top: 50px;
+    right: 20px;
+    z-index: 100;
+}
+
+.wdr-toast {
+    position: relative;
+    padding: 15px 45px 15px 45px !important;
+    margin-bottom: 10px;
+    width: auto;
+    border-radius: 6px;
+    animation: show 0.3s ease 1 forwards;
+}
+
+.wdr-toast .wdr-toast-msg {
+    color: #fff;
+    font-weight: bolder;
+}
+
+@keyframes show {
+    0% {
+        transform: translateX(100%);
+    }
+    40% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+.wdr-toast::before {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    content: '';
+    animation: timeOut 3s linear 1 forwards;
+}
+
+@keyframes timeOut {
+    to {
+        width: 0;
+    }
+}
+
+.wdr-toast.wdr-success::before {
+    background: seagreen;
+}
+
+.wdr-toast.wdr-error::before {
+    background: darkred;
+}
+
+.wdr-toast.wdr-success {
+    background-color: rgba(91, 189, 114, 0.95);
+}
+a:focus{
+    box-shadow: none !important;
+}
+.wdr-toast.wdr-error {
+    border-left-color: rgba(217, 92, 92, 0.50);
+    background-color: rgba(217, 92, 92, 0.95);
+}
+
+@keyframes hide {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(100%);
     }
 }

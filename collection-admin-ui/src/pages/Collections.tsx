@@ -201,27 +201,29 @@ const Collections = () => {
                             disabled={search.length == 0}
                             onClick={() => getCollections(true)}
                         >
-                            {/*{commonLabels.apply_text}*/} Search
+                          {commonLabels.search}
                         </Button>
-                        {/*<Icon*/}
-                        {/*    cursor={search.length > 0 ? "wdr-rbbt-cursor-pointer" : "wdr-rbbt-cursor-not-allowed"}*/}
-                        {/*    color={"wdr-rbbt-text-light"}*/}
-                        {/*    click={search.length > 0 ? () => getRules(false) : () => {*/}
-                        {/*    }}*/}
-                        {/*    tooltipTitle={commonLabels.refresh_text}*/}
-                        {/*    extraStyles={"wdr-rbbt-relative  wdr-rbbt-right-5 wdr-rbbt-border wdr-rbbt-border-gray-light wdr-rbbt-p-2 wdr-rbbt-rounded"}*/}
-                        {/*    icon={"refresh"} customClass={"wdr-rule-refresh-icon"}/>*/}
                     </RowWrapper>
                 }
             </RowWrapper>
-            <Button className='wdr-rbbt-flex wdr-rbbt-gap-2'
-                    onClick={() => {
-                        navigate(`/collections/0`)
-                    }}
-            >
-                <Icon icon={"add-circle"} customClass={"wfc-add-circle"} color={"wdr-rbbt-text-white"}/>
-                {commonLabels.add_collections}
-            </Button>
+            <RowWrapper extraStyles={"wdr-rbbt-justify-end"}>
+                <Button variant={"outline"} className='wdr-rbbt-flex wdr-rbbt-gap-2'
+                        onClick={() => {
+                            window.open(commonLabels.discount_rules_url,"_self")
+                        }}
+                >
+                    <Icon icon={"add-circle"} customClass={"wfc-arrow-line-left"} color={"wdr-rbbt-text-primary"}/>
+                    {commonLabels.back_to_discount_rules}
+                </Button>
+                <Button className='wdr-rbbt-flex wdr-rbbt-gap-2'
+                        onClick={() => {
+                            navigate(`/collections/0`)
+                        }}
+                >
+                    <Icon icon={"add-circle"} customClass={"wfc-add-circle"} color={"wdr-rbbt-text-white"}/>
+                    {commonLabels.add_collections}
+                </Button>
+            </RowWrapper>
         </FlexBetweenWrapper>
         {loading ? <GroupShimmering listData={limit.value} dataHeight={`wdr-rbbt-h-[86px]`}/> :
             <CollectionTable
@@ -251,7 +253,7 @@ const Collections = () => {
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Button variant="outline"
-                                className='wdr-rbbt-flex wdr-rbbt-gap-3 wdr-rbbt-border wdr-rbbt-border-primary'>{limit.label}
+                                className='wdr-rbbt-flex wdr-rbbt-gap-3 wdr-rbbt-border wdr-rbbt-border-primary focus-visible:!wdr-rbbt-ring-0'>{limit.label}
                             <Icon color={"wdr-rbbt-text-primary"} icon={"arrow-down"}
                                   customClass={"wdr-bulk-action-icon"}
                             /> </Button>
