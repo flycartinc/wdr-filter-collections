@@ -53,6 +53,11 @@ class Labels {
 				'next'                 => __( 'Next', 'wdr-filter-collections' ),
 				'match_all'            => __( 'Match All', 'wdr-filter-collections' ),
 				'match_any'            => __( 'Match Any', 'wdr-filter-collections' ),
+				'edit_text'            => __( 'edit', 'wdr-filter-collections' ),
+				'discount_rules_url'   =>   admin_url() . '?page=woo-discount-rules#/add-ons',
+				'delete_text'            => __( 'delete', 'wdr-filter-collections' ),
+				'back_to_discount_rules'  => __( 'Back to Discount rules', 'wdr-filter-collections' ),
+				'search'            => __( 'Search', 'wdr-filter-collections' ),
 			],
 			'select_options'  => [
 				'bulk_action_options' => [
@@ -83,8 +88,8 @@ class Labels {
 				'delete_cancel'              => __( 'Cancel', 'wdr-filter-collections' ),
 				'bulk_delete_title'          => __( 'Delete Collections ?', 'wdr-filter-collections' ),
 				'bulk_delete_desc'           => __( 'Do you want to delete these selected collections?', 'wdr-filter-collections' ),
-				'bulk_delete_ok'             => __( 'Ok', 'wdr-filter-collections' ),
-				'bulk_delete_cancel'         => __( 'Cancel', 'wdr-filter-collections' ),
+				'bulk_delete_ok'             => __( 'Yes, Delete Collections', 'wdr-filter-collections' ),
+				'bulk_delete_cancel'         => __( 'No, Keep Collections', 'wdr-filter-collections' ),
 				'title_text'                 => __( 'Title', 'wdr-filter-collections' ),
 				'discount_type'              => __( 'Discount Type', 'wdr-filter-collections' ),
 				'start_date'                 => __( 'Start Date', 'wdr-filter-collections' ),

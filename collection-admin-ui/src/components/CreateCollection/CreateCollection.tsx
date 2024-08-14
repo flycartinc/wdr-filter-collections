@@ -25,7 +25,7 @@ import {PostRequest} from "../../helpers/Request";
 // } from "../../helpers/utils";
 import {useLocation, useNavigate, useParams} from "react-router-dom";
 import Filters from "@/src/components/CreateCollection/Filters/Filters";
-import {getErrorList, getJSONData, processField} from "@/src/helpers/utils";
+import {createToast, getErrorList, getJSONData, processField} from "@/src/helpers/utils";
 import TitleSection from "@/src/components/CreateCollection/TitleSection";
 
 
@@ -103,6 +103,7 @@ const createCollection = ({}) => {
             let res = await PostRequest(params);
             let resJSON = getJSONData(res?.data);
             if (resJSON.success) {
+                createToast(resJSON.data.message, 'wdr-success')
                 if (close) {
                     navigate("/collections")
                 } else {

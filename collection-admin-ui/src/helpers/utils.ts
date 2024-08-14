@@ -196,6 +196,27 @@ export const getValueFromOptions = (value: any, options: any, isGrouped: boolean
     return;
 
 }
+
+export const createToast =(text:any, type:any)=> {
+    let newToast = document.createElement('div');
+    newToast.classList.add('wdr-toast', type);
+    newToast.innerHTML = `
+        <div class="wdr-toast-content">
+            <span class="wdr-toast-msg">${text}</span>
+        </div>
+    `;
+    //@ts-ignore
+    document.querySelector('.wdr-toast-notification').appendChild(newToast);
+    //@ts-ignore
+
+    newToast.timeOut = setTimeout(function () {
+        newToast.style.animation = 'hide 0.3s ease 1 forwards';
+        newToast.addEventListener('animationend', () => {
+            newToast.remove();
+        });
+    }, 3000);
+}
+
 export const handleFields = (newState: any, value: any, fields: any) => {
     fields = fields.split(".");
     let data = {...newState};

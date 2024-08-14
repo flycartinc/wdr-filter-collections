@@ -39,6 +39,10 @@ export interface FilterTypeProps {
         val: any,
         set: React.Dispatch<React.SetStateAction<any>>
     },
+    isCheckNotCompleted: {
+        val: any,
+        set: React.Dispatch<React.SetStateAction<any>>
+    },
     state: {
         val: any,
         set: React.Dispatch<React.SetStateAction<any>>

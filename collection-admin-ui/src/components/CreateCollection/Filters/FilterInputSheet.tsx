@@ -30,6 +30,7 @@ const FilterInputSheet = ({
                               state,
                               drawerSaveLoading,
                               error,
+                              isCheckNotCompleted,
                               checkAllFields,
                               isCheckedAllFields,
                               keyValue,
@@ -76,6 +77,7 @@ const FilterInputSheet = ({
             drawer.set(false)
             keyValue.set(null)
             isCheckedAllFields.set(false)
+            isCheckNotCompleted.set(true)
         }
     }, [drawer.val]);
 
@@ -138,6 +140,7 @@ const FilterInputSheet = ({
                                         <Button
                                             className=" wdr-rbbt-gap-3 focus-visible:!wdr-rbbt-ring-0 wdr-rbbt-flex wdr-rbbt-justify-center wdr-rbbt-items-center !wdr-rbbt-px-3 wdr-rbbt-w-[105px]"
                                             onClick={checkAllFields}
+                                            disabled={drawerSaveLoading.val || !isCheckNotCompleted.val}
                                         >
                                             {drawerSaveLoading.val ? (
                                                 <ClipLoader size={"20px"} color="white"></ClipLoader>) : ''}
@@ -260,7 +263,8 @@ const FilterInputSheet = ({
                                 <div className="wdr-rbbt-flex wdr-rbbt-justify-end">
                                     <Button
                                         className="wdr-rbbt-flex wdr-rbbt-justify-center focus-visible:!wdr-rbbt-ring-0 wdr-rbbt-w-[105px] wdr-rbbt-gap-3 !wdr-rbbt-px-3"
-                                        onClick={checkAllFields}
+                                        onClick={checkAllFields} disabled={drawerSaveLoading.val || !isCheckNotCompleted.val}
+
                                     >
                                         {drawerSaveLoading.val ? (
                                             <ClipLoader size={"20px"} color="white"></ClipLoader>) : ''}

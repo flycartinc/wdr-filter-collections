@@ -7,7 +7,7 @@ const Pagination = ({handlePageClick, pageCount, forcePage, loading}: Pagination
     const commonLabels = useLabelsState().labels.common;
     return <ReactPaginate
         previousLabel={
-            <p className="  wdr-rbbt-text-md  wdr-rbbt-text-black-light wdr-rbbt-bg-transparent wdr-rbbt-p-2 wdr-rbbt-scale-125 ">{commonLabels.previous} </p>
+            <p className=" wdr-rbbt-text-md  wdr-rbbt-text-black-light wdr-rbbt-bg-transparent wdr-rbbt-p-2 wdr-rbbt-scale-125 ">{commonLabels.previous} </p>
         }
         nextLabel={
             <p className=" wdr-rbbt-text-md  wdr-rbbt-text-black-light wdr-rbbt-bg-transparent wdr-rbbt-p-2 wdr-rbbt-scale-125 ">{commonLabels.next} </p>
