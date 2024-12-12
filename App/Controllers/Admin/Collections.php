@@ -176,12 +176,24 @@ class Collections {
 			'relation_type' => in_array( $relation_type, [ 'and', 'or' ] ) ? $relation_type : 'and'
 		];
 		$validator     = new Validator( $data );
+		$validator::addRule('isClean', function ($field, $value, array $params, $fields) {
+			// Check if the value is not empty
+			if (!empty($value)) {
+				// Return true if the value does not contain '/', '\', or '.'
+				return !preg_match('/[\/\\\\.]/', $value);
+			}
+			// Return true for empty values (no validation needed)
+			return true;
+		});
 		$validator->labels( [
 			'title'         => __( 'This field', 'wp-loyalty-rules' ),
 			'filters'       => __( 'Filters', 'wp-loyalty-rules' ),
 			'type'          => __( 'Type', 'wp-loyalty-rules' ),
 			'relation_type' => __( 'This field', 'wp-loyalty-rules' ),
 		] );
+		$validator->rule('required', 'title')->message(__('{field} is required', 'woo-discount-rules'));
+		$validator->rule('isClean', ['title'])->message(__('{field} is Contain Invalid Vaule', 'woo-discount-rules'));
+
 		if ( ! $validator->validate() ) {
 			$field_errors = $validator->errors();
 			$field_errors = array_map( function ( $errors ) {
