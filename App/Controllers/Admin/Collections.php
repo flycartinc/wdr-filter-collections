@@ -167,24 +167,19 @@ class Collections {
 		if ( ! empty( $filters ) ) {
 			$filters = Rules::getFilterVariations( $filters );
 		}
-
-		$relation_type = Input::get( 'relation_type', 'and' );
+		$collection_id = Input::get( 'id' );
+		if( !empty( $collection_id ) && !empty(self::getCollectionLinkedRules( $collection_id ))) {
+			wp_send_json_error( [ 'message' => __( 'Attention: This collection was linked to the following rules, so your changes will be reflect in all the linked rules', 'wdr-filter-collections' ) ] );
+		}
+		$relation_type = str_replace('"', '',wp_unslash(  Input::get( 'relation_type', 'and' )));
 		$data          = [
-			'title'         => wp_unslash( apply_filters( 'title_save_pre', wp_slash( $_POST['title'] ) ) ),
+			'title'         => wp_unslash( apply_filters( 'title_save_pre', $_POST['title']  ) ),
 			'filters'       => ! empty( $filters ) ? wp_json_encode( $filters ) : null,
 			'type'          => 'filter',
 			'relation_type' => in_array( $relation_type, [ 'and', 'or' ] ) ? $relation_type : 'and'
 		];
+
 		$validator     = new Validator( $data );
-		$validator::addRule('isClean', function ($field, $value, array $params, $fields) {
-			// Check if the value is not empty
-			if (!empty($value)) {
-				// Return true if the value does not contain '/', '\', or '.'
-				return !preg_match('/[\/\\\\.]/', $value);
-			}
-			// Return true for empty values (no validation needed)
-			return true;
-		});
 		$validator->labels( [
 			'title'         => __( 'This field', 'wp-loyalty-rules' ),
 			'filters'       => __( 'Filters', 'wp-loyalty-rules' ),
@@ -192,7 +187,6 @@ class Collections {
 			'relation_type' => __( 'This field', 'wp-loyalty-rules' ),
 		] );
 		$validator->rule('required', 'title')->message(__('{field} is required', 'woo-discount-rules'));
-		$validator->rule('isClean', ['title'])->message(__('{field} is Contain Invalid Vaule', 'woo-discount-rules'));
 
 		if ( ! $validator->validate() ) {
 			$field_errors = $validator->errors();
@@ -310,6 +304,25 @@ class Collections {
 
 			}
 		}
+	}
+
+	/**
+	 * Get Collection linked Rules (ids)
+	 *
+	 * @param $collection_id
+	 * @return array
+	 */
+	public static function getCollectionLinkedRules($collection_id)
+	{
+		$collection_id = intval($collection_id);
+		if ($collection_id) {
+			$query = "SELECT rule_id FROM {table} WHERE collection_id = {$collection_id}";
+			$results = RuleCollections::getResults($query);
+			if (is_array($results) && !empty($results)) {
+				return array_map(function ($row) { return isset($row->rule_id) ? $row->rule_id : 0; }, $results);
+			}
+		}
+		return [];
 	}
 
 	/**
