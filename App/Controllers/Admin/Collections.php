@@ -181,12 +181,12 @@ class Collections {
 
 		$validator     = new Validator( $data );
 		$validator->labels( [
-			'title'         => __( 'This field', 'wp-loyalty-rules' ),
-			'filters'       => __( 'Filters', 'wp-loyalty-rules' ),
-			'type'          => __( 'Type', 'wp-loyalty-rules' ),
-			'relation_type' => __( 'This field', 'wp-loyalty-rules' ),
+			'title'         => __( 'This field', 'wdr-filter-collections' ),
+			'filters'       => __( 'Filters', 'wdr-filter-collections' ),
+			'type'          => __( 'Type', 'wdr-filter-collections' ),
+			'relation_type' => __( 'This field', 'wdr-filter-collections' ),
 		] );
-		$validator->rule('required', 'title')->message(__('{field} is required', 'woo-discount-rules'));
+		$validator->rule('required', 'title')->message(__('{field} is required', 'wdr-filter-collections'));
 
 		if ( ! $validator->validate() ) {
 			$field_errors = $validator->errors();
