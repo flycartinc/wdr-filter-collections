@@ -83,13 +83,13 @@ const FilterInputSheet = ({
 
     const getButtonText = () => {
         if (keyValue.val == null && !isCheckedAllFields.val) {
-            return 'Add';
+            return labels.common.save;
         } else if (keyValue.val == null && isCheckedAllFields.val) {
-            return 'Added';
+            return labels.common.saved;
         } else if (keyValue.val != null && !isCheckedAllFields.val) {
-            return 'Update';
+            return labels.common.update;
         } else if (keyValue.val != null && isCheckedAllFields.val) {
-            return 'Updated';
+            return labels.common.updated;
         } else {
             return '';
         }

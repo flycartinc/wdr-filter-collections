@@ -27,6 +27,8 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Filters from "@/src/components/CreateCollection/Filters/Filters";
 import { createToast, getErrorList, getJSONData, processField } from "@/src/helpers/utils";
 import TitleSection from "@/src/components/CreateCollection/TitleSection";
+import {Card} from "@/src/components/ui/card";
+
 
 
 const createCollection = ({ }) => {
@@ -74,6 +76,8 @@ const createCollection = ({ }) => {
             setServerTime(resJSON?.data.server_time);
             collection_id !== "0" && alert(resJSON.data.message)
         }
+        console.log(State)
+
         setLoading(false);
     }
 
@@ -161,6 +165,7 @@ const createCollection = ({ }) => {
             <ColWrapper extraStyles={"wdr-rbbt-gap-y-3 md:wdr-rbbt-gap-y-4"}>
 
                 <RowWrapper>
+
                     <ColWrapper width={"wdr-rbbt-w-8/12"} gapY={"wdr-rbbt-gap-y-2 md:wdr-rbbt-gap-y-3"}>
                         <RowWrapper extraStyles={"wdr-rbbt-mt-2 wdr-rbbt-flex wdr-rbbt-gap-4"}
                             alignItems={"wdr-rbbt-items-center"}>
@@ -175,10 +180,29 @@ const createCollection = ({ }) => {
                         {/*title section*/}
                         <TitleSection collection_id={collection_id} loading={loading} />
                         {/* ************************ Filter section ********************************** */}
-
+                        <ColWrapper width={"wdr-rbbt-w-full"} gapY={"wdr-rbbt-gap-y-2 md:wdr-rbbt-gap-y-3"}>
+                            { State.show_rule_notice && (
+                                <Card className="wdr-rbbt-p-2">
+                                    <RowWrapper alignItems={"wdr-rbbt-items-center"}>
+                                        <Icon
+                                            icon={"danger"}
+                                            color={"wdr-rbbt-text-orange-dark"}
+                                            customClass={"wdr-danger-icon"}
+                                        />
+                                        <Text
+                                            fontSize={"wdr-rbbt-text-[12px]"}
+                                            color={"wdr-rbbt-text-destructive"}
+                                        >
+                                            {labels.common.show_rule_used_alert}
+                                        </Text>
+                                    </RowWrapper>
+                                </Card>
+                            )}
+                        </ColWrapper>
                         <Filters loading={loading}
                             showFilterWarning={{ val: showFilterWarning, set: setShowFilterWarning }} />
                     </ColWrapper>
+
                     <ColWrapper width={"wdr-rbbt-w-4/12"} height={"wdr-rbbt-h-50vh"}
                         extraStyles={" wdr-rbbt-rounded-md wdr-rbbt-px-2"}>
                         <RowWrapper alignItems={"wdr-rbbt-items-center"} justifyContent={"wdr-rbbt-justify-end"}

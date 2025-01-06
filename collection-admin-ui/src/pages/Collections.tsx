@@ -91,6 +91,7 @@ const Collections = () => {
         setLoading(true);
         let res = await PostRequest(params);
         let resJSON = getJSONData(res?.data);
+
         if (resJSON.success) {
             setCollections(resJSON.data.items)
             setTotalCollections(resJSON.data.total_count)

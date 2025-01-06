@@ -54,10 +54,14 @@ class Labels {
 				'match_all'            => __( 'Match All', 'wdr-filter-collections' ),
 				'match_any'            => __( 'Match Any', 'wdr-filter-collections' ),
 				'edit_text'            => __( 'edit', 'wdr-filter-collections' ),
+				'save'                 => __( 'Save', 'wdr-filter-collections' ),
+				'saved'                => __( 'Saved', 'wdr-filter-collections' ),
+				'update'               => __( 'update', 'wdr-filter-collections' ),
+				'updated'              => __( 'updated', 'wdr-filter-collections' ),
 				'discount_rules_url'   =>   admin_url() . '?page=woo-discount-rules#/add-ons',
-				'delete_text'            => __( 'delete', 'wdr-filter-collections' ),
 				'back_to_discount_rules'  => __( 'Back to Discount rules', 'wdr-filter-collections' ),
 				'search'            => __( 'Search', 'wdr-filter-collections' ),
+				'show_rule_used_alert' => __( 'Attention: This collection is linked to rules, so your changes will be reflect in all the linked rules', 'wdr-filter-collections' )
 			],
 			'select_options'  => [
 				'bulk_action_options' => [
