@@ -80,9 +80,6 @@ class Collection extends BaseFilter {
 						continue;
 					}
 					$handler = Module::getHandler( 'filters', $filter['type'] );
-					if (!empty($data['method']) && $data['method'] == 'not_in_list') {
-						$filter['method'] = 'not_in_list';
-					}
 
 					if ( $handler && $handler->check( $filter, $product, $args ) ) {
 						if ( $relation_ship == 'or' ) {
@@ -99,8 +96,11 @@ class Collection extends BaseFilter {
 			}
 			$return_status [] = $collection_status;
 		}
-		// Check with selected collection values
-		return in_array( true,($return_status),true);
+		if(in_array( true,($return_status))){
+			return  $data['method'] == 'in_list' ? true : false;
+		}else {
+			return $data['method'] == 'not_in_list' ? true : false;
+		}
 	}
 
 	protected static function getFilters( $collection ) {
