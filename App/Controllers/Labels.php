@@ -45,7 +45,7 @@ class Labels {
 		}
 		wp_send_json_success( [
 			'common'          => [
-				'no_collections_found' => __( 'Create a collection for filters. Get started now!', 'wdr-filter-collections' ),
+				'no_collections_found' => __( 'Oops, it appears that the collection you searched for was not found!', 'wdr-filter-collections' ),
 				'delete_text'          => __( 'Delete', 'wdr-filter-collections' ),
 				'add_collections'      => __( 'Add Collections', 'wdr-filter-collections' ),
 				'previous'             => __( 'Prev', 'wdr-filter-collections' ),

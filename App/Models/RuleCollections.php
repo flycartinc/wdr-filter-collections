@@ -29,7 +29,8 @@ class RuleCollections extends BaseModel {
 		if ( empty( $collection_id ) ) {
 			return false;
 		}
-
-		return ! empty( self::db()->get_row( "SELECT * FROM {table} WHERE `collection_id` = %d", $collection_id ) );
+		$where = [ self::db()->prepare( 'collection_id=%d', $collection_id ) ];
+		$query = self::buildQuery( [ '*' ], self::getTableName(), '', $where );
+		return self::fetchData( $query, 'value' );
 	}
 }
