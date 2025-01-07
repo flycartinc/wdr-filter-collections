@@ -97,7 +97,7 @@ class Collection extends BaseFilter {
 			$return_status [] = $collection_status;
 		}
 		if(in_array( true,($return_status))){
-			return  $data['method'] == 'in_list' ? true : false;
+			return $data['method'] == 'in_list' ? true : false;
 		}else {
 			return $data['method'] == 'not_in_list' ? true : false;
 		}
