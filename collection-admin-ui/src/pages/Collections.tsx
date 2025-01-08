@@ -3,7 +3,7 @@ import {useLocalState} from "@/src/zustand/localState";
 import { useLabelsState, usePathState} from "@/src/zustand";
 import {Option, BulkDeleteFunction} from "@/src/components/common/common.types";
 import {PostRequest} from "@/src/helpers/Request";
-import { getJSONData} from "@/src/helpers/utils";
+import {createToast, getJSONData} from "@/src/helpers/utils";
 import PageWrapper from "@/src/components/common/PageWrapper";
 import GroupShimmering from "@/src/components/common/GroupShimmering";
 import CollectionTable from "@/src/components/collections/CollectionTable";
@@ -91,6 +91,7 @@ const Collections = () => {
         setLoading(true);
         let res = await PostRequest(params);
         let resJSON = getJSONData(res?.data);
+
         if (resJSON.success) {
             setCollections(resJSON.data.items)
             setTotalCollections(resJSON.data.total_count)
@@ -110,12 +111,11 @@ const Collections = () => {
             action: "wfc_bulk_delete_collections",
             ids,
         }
-        setLoading(true);
         let res = await PostRequest(params);
         let resJSON = getJSONData(res?.data);
         if (resJSON.success) {
             //alert(resJSON.data.message)
-
+            createToast(resJSON.data.message, 'wdr-success')
             const lastPage = Math.ceil(parseInt(totalCollections) / parseInt(limit.value));
             const lastPageCount = parseInt(totalCollections) - offset;
             const reduce = parseInt(limit.value);
@@ -131,6 +131,7 @@ const Collections = () => {
 
         } else if (resJSON.success === false) {
             //alert(resJSON.data.message)
+            createToast(resJSON.data.message, 'wdr-error')
         }
         setSelectAllCollection(false);
         setSelectedCollectionList([])

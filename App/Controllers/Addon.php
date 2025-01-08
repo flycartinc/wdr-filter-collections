@@ -27,7 +27,7 @@ class Addon {
 		}
 		if ( ! empty( $filters ) && ! isset( $filters['collections'] ) ) {
 			$filters['collections'] = [
-				'label'       => __( 'Filter Collection', 'wdr-filter-collections' ),
+				'label'       => __( 'Collection Filter', 'wdr-filter-collections' ),
 				'description' => __( 'Collection of filters', 'wdr-filter-collections' ),
 			];
 			if ( Util::isPro() ) {

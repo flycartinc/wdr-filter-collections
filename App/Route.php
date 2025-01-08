@@ -15,7 +15,6 @@ class Route {
 	 * @return void
 	 */
 	public static function init() {
-
 		if ( is_admin() ) {
 			if ( wp_doing_ajax() ) {
 				add_action( 'wp_ajax_wfc_local_data', [ Labels::class, 'getLocalData' ] );

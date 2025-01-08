@@ -2,21 +2,21 @@
 # This file is distributed under the GPL v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Discount Rules: Collections 3.0.0\n"
+"Project-Id-Version: Discount Rules: Collections 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wdr-filter-collections\n"
 "Last-Translator: Flycart <support@flycart.org>\n"
 "Language-Team: Flycart <support@flycart.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-08-08T09:25:54+00:00\n"
+"POT-Creation-Date: 2024-12-13T10:31:17+05:30\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: wdr-filter-collections\n"
 
 #. Plugin Name of the plugin
 #: wdr-filter-collections.php
-#: wdr-filter-collections.php:54
+#: wdr-filter-collections.php:51
 msgid "Discount Rules: Collections"
 msgstr ""
 
@@ -49,10 +49,10 @@ msgstr ""
 #: App/Controllers/Admin/Collections.php:123
 #: App/Controllers/Admin/Collections.php:129
 #: App/Controllers/Admin/Collections.php:164
-#: App/Controllers/Admin/Collections.php:191
-#: App/Controllers/Admin/Collections.php:228
-#: App/Controllers/Admin/Collections.php:250
+#: App/Controllers/Admin/Collections.php:203
+#: App/Controllers/Admin/Collections.php:240
 #: App/Controllers/Admin/Collections.php:262
+#: App/Controllers/Admin/Collections.php:274
 #: App/Controllers/Labels.php:38
 msgid "Basic validation failed"
 msgstr ""
@@ -71,20 +71,20 @@ msgstr ""
 msgid "Collections deleted successfully"
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:207
-#: App/Controllers/Admin/Collections.php:215
+#: App/Controllers/Admin/Collections.php:219
+#: App/Controllers/Admin/Collections.php:227
 msgid "Collection saved successfully!"
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:219
+#: App/Controllers/Admin/Collections.php:231
 msgid "Collection save failed"
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:241
+#: App/Controllers/Admin/Collections.php:253
 msgid "Invalid request."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:254
+#: App/Controllers/Admin/Collections.php:266
 msgid "Invalid rule type"
 msgstr ""
 
@@ -93,7 +93,7 @@ msgid "Create a collection for filters. Get started now!"
 msgstr ""
 
 #: App/Controllers/Labels.php:49
-#: App/Controllers/Labels.php:65
+#: App/Controllers/Labels.php:70
 msgid "Delete"
 msgstr ""
 
@@ -121,103 +121,125 @@ msgstr ""
 msgid "Match Any"
 msgstr ""
 
-#: App/Controllers/Labels.php:61
-#: App/Controllers/Labels.php:93
+#: App/Controllers/Labels.php:56
+msgid "edit"
+msgstr ""
+
+#: App/Controllers/Labels.php:58
+msgid "delete"
+msgstr ""
+
+#: App/Controllers/Labels.php:59
+msgid "Back to Discount rules"
+msgstr ""
+
+#: App/Controllers/Labels.php:60
+msgid "Search"
+msgstr ""
+
+#: App/Controllers/Labels.php:66
+#: App/Controllers/Labels.php:98
 msgid "Bulk Action"
 msgstr ""
 
-#: App/Controllers/Labels.php:78
+#: App/Controllers/Labels.php:83
 msgid "Collection List"
 msgstr ""
 
-#: App/Controllers/Labels.php:79
+#: App/Controllers/Labels.php:84
 #: App/Filters/Collection.php:39
 #: App/Filters/Collection.php:40
 msgid "Search Collections"
 msgstr ""
 
-#: App/Controllers/Labels.php:80
+#: App/Controllers/Labels.php:85
 msgid "Delete Collection?"
 msgstr ""
 
-#: App/Controllers/Labels.php:81
+#: App/Controllers/Labels.php:86
 msgid "Do you want to delete this collection?"
 msgstr ""
 
-#: App/Controllers/Labels.php:82
-#: App/Controllers/Labels.php:86
+#: App/Controllers/Labels.php:87
 msgid "Ok"
 msgstr ""
 
-#: App/Controllers/Labels.php:83
-#: App/Controllers/Labels.php:87
-#: App/Controllers/Labels.php:113
+#: App/Controllers/Labels.php:88
+#: App/Controllers/Labels.php:118
 msgid "Cancel"
 msgstr ""
 
-#: App/Controllers/Labels.php:84
+#: App/Controllers/Labels.php:89
 msgid "Delete Collections ?"
 msgstr ""
 
-#: App/Controllers/Labels.php:85
+#: App/Controllers/Labels.php:90
 msgid "Do you want to delete these selected collections?"
 msgstr ""
 
-#: App/Controllers/Labels.php:88
-msgid "Title"
-msgstr ""
-
-#: App/Controllers/Labels.php:89
-msgid "Discount Type"
-msgstr ""
-
-#: App/Controllers/Labels.php:90
-msgid "Start Date"
-msgstr ""
-
 #: App/Controllers/Labels.php:91
-msgid "End Date"
+msgid "Yes, Delete Collections"
 msgstr ""
 
 #: App/Controllers/Labels.php:92
-msgid "Status"
+msgid "No, Keep Collections"
+msgstr ""
+
+#: App/Controllers/Labels.php:93
+msgid "Title"
 msgstr ""
 
 #: App/Controllers/Labels.php:94
-msgid "Language"
+msgid "Discount Type"
 msgstr ""
 
 #: App/Controllers/Labels.php:95
-msgid "Action"
+msgid "Start Date"
 msgstr ""
 
 #: App/Controllers/Labels.php:96
-msgid "Disable Collections"
+msgid "End Date"
 msgstr ""
 
 #: App/Controllers/Labels.php:97
-msgid "Are you sure want to disable these selected collections?"
-msgstr ""
-
-#: App/Controllers/Labels.php:98
-msgid "Yes, Disable collections"
+msgid "Status"
 msgstr ""
 
 #: App/Controllers/Labels.php:99
-#: App/Controllers/Labels.php:103
-#: App/Controllers/Labels.php:107
-msgid "No, Keep collections"
+msgid "Language"
 msgstr ""
 
 #: App/Controllers/Labels.php:100
-msgid "Enable Collections"
+msgid "Action"
 msgstr ""
 
 #: App/Controllers/Labels.php:101
-msgid "Are you sure want to enable these selected collections?"
+msgid "Disable Collections"
 msgstr ""
 
 #: App/Controllers/Labels.php:102
+msgid "Are you sure want to disable these selected collections?"
+msgstr ""
+
+#: App/Controllers/Labels.php:103
+msgid "Yes, Disable collections"
+msgstr ""
+
+#: App/Controllers/Labels.php:104
+#: App/Controllers/Labels.php:108
+#: App/Controllers/Labels.php:112
+msgid "No, Keep collections"
+msgstr ""
+
+#: App/Controllers/Labels.php:105
+msgid "Enable Collections"
+msgstr ""
+
+#: App/Controllers/Labels.php:106
+msgid "Are you sure want to enable these selected collections?"
+msgstr ""
+
+#: App/Controllers/Labels.php:107
 msgid "Yes, Enable collections"
 msgstr ""
 
@@ -245,43 +267,43 @@ msgstr ""
 msgid "Save & Close"
 msgstr ""
 
-#: App/Controllers/Labels.php:116
+#: App/Controllers/Labels.php:121
 msgid "Filters"
 msgstr ""
 
-#: App/Controllers/Labels.php:117
+#: App/Controllers/Labels.php:122
 msgid "Relation type"
 msgstr ""
 
-#: App/Controllers/Labels.php:118
+#: App/Controllers/Labels.php:123
 msgid "Choose products / categories / tags / attributes that gets the discount"
 msgstr ""
 
-#: App/Controllers/Labels.php:119
+#: App/Controllers/Labels.php:124
 msgid "Include an 'All products' filter with the 'Not in list' type to apply the discount to all products, excluding the specific filter."
 msgstr ""
 
-#: App/Controllers/Labels.php:121
+#: App/Controllers/Labels.php:126
 msgid "Choose products that get the discount using \"In List\". If you want to exclude a few products, choose \"Not In List\" and select the products you wanted to exclude from discount. (You can add multiple filters)"
 msgstr ""
 
-#: App/Controllers/Labels.php:124
+#: App/Controllers/Labels.php:129
 msgid "Choose categories that get the discount using \"In List\". If you want to exclude a few categories, choose \"Not In List\" and select the categories you wanted to exclude from discount. (You can add multiple filters of same type)"
 msgstr ""
 
-#: App/Controllers/Labels.php:127
+#: App/Controllers/Labels.php:132
 msgid "Choose attributes that get the discount using \"In List\". If you want to exclude a few attributes, choose \"Not In List\" and select the attributes you wanted to exclude from discount. (You can add multiple filters of same type)"
 msgstr ""
 
-#: App/Controllers/Labels.php:130
+#: App/Controllers/Labels.php:135
 msgid "Choose tags that get the discount using \"In List\". If you want to exclude a few tags, choose \"Not In List\" and select the tags you wanted to exclude from discount. (You can add multiple filters of same type)"
 msgstr ""
 
-#: App/Controllers/Labels.php:133
+#: App/Controllers/Labels.php:138
 msgid "Choose SKU that get the discount using \"In List\". If you want to exclude a few SKU, choose \"Not In List\" and select the SKU you wanted to exclude from discount. (You can add multiple filters of same type)"
 msgstr ""
 
-#: App/Controllers/Labels.php:136
+#: App/Controllers/Labels.php:141
 msgid "Choose whether you want to include (or exclude) products on sale (those having a sale price) for the discount"
 msgstr ""
 

@@ -62,6 +62,7 @@ class Collections {
 		}
 
 		$shorting_field = (string) Input::get( 'sorting_field', '' );
+
 		$shorting_field = explode( '_', $shorting_field );
 		$order_by       = isset( $shorting_field[0] ) && in_array( $shorting_field[0], [
 			'id',
@@ -94,7 +95,10 @@ class Collections {
 		if ( ! Common::isSecurityValid( 'collection-edit-nonce' ) ) {
 			wp_send_json_error( [ 'message' => __( 'Basic validation failed', 'wdr-filter-collections' ) ] );
 		}
+
+
 		$id            = (int) Input::get( 'id', 0 );
+
 		$filter_fields = Rules::getFields();
 
 		if ( isset( $filter_fields['all_products'] ) ) {
@@ -103,14 +107,20 @@ class Collections {
 		if ( isset( $filter_fields['collections'] ) ) {
 			unset( $filter_fields['collections'] );
 		}
+
 		if ( empty( $id ) ) {
 			wp_send_json_success( [ 'filter_fields' => $filter_fields ] );
 		}
 		$response = CollectionModel::getById( $id );
+
+		if(!empty(self::getCollectionLinkedRules( $id ))) {
+			$response['show_rule_notice'] = true;
+		}
 		if ( ! empty( $response ) ) {
 			$response['filters'] = ! empty( $response['filters'] ) ? Rules::addLabel( Util::jsonDecode( $response['filters'], true, false ), 'filters' ) : null;
 		}
 		$response['filter_fields'] = $filter_fields;
+
 		wp_send_json_success( $response );
 	}
 
@@ -166,10 +176,6 @@ class Collections {
 		$filters = Rules::removeLabel( Util::jsonDecode( Input::get( 'filters', null ) ), 'filters' );
 		if ( ! empty( $filters ) ) {
 			$filters = Rules::getFilterVariations( $filters );
-		}
-		$collection_id = Input::get( 'id' );
-		if( !empty( $collection_id ) && !empty(self::getCollectionLinkedRules( $collection_id ))) {
-			wp_send_json_error( [ 'message' => __( 'Attention: This collection was linked to the following rules, so your changes will be reflect in all the linked rules', 'wdr-filter-collections' ) ] );
 		}
 		$relation_type = str_replace('"', '',wp_unslash(  Input::get( 'relation_type', 'and' )));
 		$data          = [

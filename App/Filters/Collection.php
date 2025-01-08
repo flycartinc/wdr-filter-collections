@@ -66,15 +66,15 @@ class Collection extends BaseFilter {
 		if ( empty( $data['method'] ) || empty( $data['value'] ) ) {
 			return false;
 		}
-		$status = false;
-
+		$return_status = [];
 		foreach ( $data['value'] as $collection_id ) {
-			$status            = true;
 			$collection_status = false;
 			$collection        = Collections::getById( $collection_id );
+
 			if ( ! empty( $collection ) && $collection['id'] == $collection_id ) {
 				$relation_ship     = ! empty( $collection['relation_type'] ) ? $collection['relation_type'] : 'and';
 				$collection_status = ( $relation_ship == 'and' );
+
 				foreach ( self::getFilters( $collection ) as $filter ) {
 					if ( empty( $filter['type'] ) ) {
 						continue;
@@ -94,13 +94,13 @@ class Collection extends BaseFilter {
 					}
 				}
 			}
-			if ( ! $collection_status ) {
-				return false;
-			}
+			$return_status [] = $collection_status;
 		}
-
-		// Check with selected collection values
-		return $status;
+		if(in_array( true,($return_status))){
+			return $data['method'] == 'in_list';
+		}else {
+			return $data['method'] == 'not_in_list';
+		}
 	}
 
 	protected static function getFilters( $collection ) {

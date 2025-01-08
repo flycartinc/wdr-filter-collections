@@ -89,4 +89,10 @@ class Collections extends BaseModel {
 
 		return self::fetchData( $query, 'value' );
 	}
+
+	public static function deleteById( int  $id )
+	{
+		return self::db()->delete(self::getTableName(), ['id' => $id], '%d');
+	}
+
 }
