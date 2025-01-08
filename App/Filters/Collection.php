@@ -103,7 +103,7 @@ class Collection extends BaseFilter {
 		}
 	}
 
-	protected static function getFilters( $collection ) {
+	public static function getFilters( $collection ) {
 		if ( ! is_array( $collection ) || empty( $collection['filters'] ) ) {
 			return [];
 		}
