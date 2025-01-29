@@ -4,7 +4,6 @@ namespace WFC\App\Controllers\Admin;
 
 use Valitron\Validator;
 use WDR\Core\Controllers\Admin\Rules;
-use WDR\Core\Models\Custom\AdminRule;
 use WDR\Core\Helpers\Input;
 use WDR\Core\Helpers\Module;
 use WDR\Core\Helpers\Util;
