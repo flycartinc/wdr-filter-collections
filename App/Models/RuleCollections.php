@@ -31,6 +31,6 @@ class RuleCollections extends BaseModel {
 		}
 		$where = [ self::db()->prepare( 'collection_id=%d', $collection_id ) ];
 		$query = self::buildQuery( [ '*' ], self::getTableName(), '', $where );
-		return self::fetchData( $query, 'value' );
+		return self::fetchData( $query, 'multiple' );
 	}
 }

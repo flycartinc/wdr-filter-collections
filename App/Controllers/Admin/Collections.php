@@ -4,6 +4,7 @@ namespace WFC\App\Controllers\Admin;
 
 use Valitron\Validator;
 use WDR\Core\Controllers\Admin\Rules;
+use WDR\Core\Models\Custom\AdminRule;
 use WDR\Core\Helpers\Input;
 use WDR\Core\Helpers\Module;
 use WDR\Core\Helpers\Util;
@@ -146,9 +147,17 @@ class Collections {
 				continue;
 			}
 			// Don't delete collection if it assigned in rules.
-			if ( RuleCollections::isRuleHaveCollection( $collection_id ) ) {
-				$rule_assigned_list[] = ! empty( $collection->title ) ? $collection->title : '';
-				continue;
+			$assigned_rules = RuleCollections::isRuleHaveCollection( $collection_id ) ;
+			if ( $assigned_rules) {
+				foreach ($assigned_rules as $rule_data) {
+					$rules = AdminRule::getRule($rule_data['rule_id']);
+					if(!empty($rules) && !empty($rules->status) && in_array($rules->status,['active','draft'])) {
+						$rule_assigned_list[  ] = ! empty( $collection['title'] ) ? $collection['title'] : '';
+					}
+				}
+				if(!empty($rules->status) && in_array($rules->status,['active','draft'])) {
+					continue;
+				}
 			}
 			if ( ! CollectionModel::deleteById( $collection_id ) ) {
 				$delete_failed_collection[] = ! empty( $collection->title ) ? $collection->title : '';
@@ -289,6 +298,7 @@ class Collections {
 	 * @return void
 	 */
 	public static function updateRuleCollection( $rule_id, $data ) {
+
 		if ( empty( $rule_id ) ) {
 			return;
 		}
@@ -310,6 +320,36 @@ class Collections {
 
 			}
 		}
+	}
+
+
+	/**
+	 * remove the rule collection.
+	 * This method is responsible for updating the rule collection based on the provided rule ID and data.
+	 * It checks if the rule ID is empty or if the filters data is empty before proceeding with the update.
+	 * It then deletes any existing entries in the rule collections table that match the rule ID.
+	 * It iterates through the filters and checks if the filter type is "collections" and if the filter value is not empty.
+	 * If these conditions are met, it iterates through the collection IDs and inserts a new entry into the rule collections table for each collection ID.
+	 *
+	 * @param   int    $rule_id  The ID of the rule.
+	 * @param   array  $data     The data containing the filters.
+	 *
+	 * @return void
+	 */
+	public static function removeRuleCollection( $rule_ids, $data ) {
+
+		if ( empty( $rule_ids ) && !is_array( $rule_ids ) ) {
+			return;
+		}
+		if ( empty( $data['status'] ) ) {
+			return;
+		}
+		if($data['status']  == 'trash') {
+			foreach ($rule_ids as $rule_id) {
+				RuleCollections::delete( [ 'rule_id' => (int) $rule_id ], [ '%d' ] );
+			}
+		}
+
 	}
 
 	/**

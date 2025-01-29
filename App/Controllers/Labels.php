@@ -55,6 +55,8 @@ class Labels {
 				'match_any'            => __( 'Match Any', 'wdr-filter-collections' ),
 				'edit_text'            => __( 'edit', 'wdr-filter-collections' ),
 				'save'                 => __( 'Save', 'wdr-filter-collections' ),
+				'add'                  => __( 'Add', 'wdr-filter-collections' ),
+				'added'                => __( 'Added', 'wdr-filter-collections' ),
 				'saved'                => __( 'Saved', 'wdr-filter-collections' ),
 				'update'               => __( 'update', 'wdr-filter-collections' ),
 				'updated'              => __( 'updated', 'wdr-filter-collections' ),
