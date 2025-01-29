@@ -147,20 +147,13 @@ class Collections {
 				continue;
 			}
 			// Don't delete collection if it assigned in rules.
-			$assigned_rules = RuleCollections::isRuleHaveCollection( $collection_id ) ;
-			if ( $assigned_rules) {
-				foreach ($assigned_rules as $rule_data) {
-					$rules = AdminRule::getRule($rule_data['rule_id']);
-					if(!empty($rules) && !empty($rules->status) && in_array($rules->status,['active','draft'])) {
-						$rule_assigned_list[  ] = ! empty( $collection['title'] ) ? $collection['title'] : '';
-					}
-				}
-				if(!empty($rules->status) && in_array($rules->status,['active','draft'])) {
-					continue;
-				}
+			if ( RuleCollections::isRuleHaveCollection( $collection_id ) ) {
+				$rule_assigned_list[] = ! empty( $collection['title'] ) ? $collection['title'] : '';
+				continue;
 			}
+
 			if ( ! CollectionModel::deleteById( $collection_id ) ) {
-				$delete_failed_collection[] = ! empty( $collection->title ) ? $collection->title : '';
+				$delete_failed_collection[] = ! empty( $collection['title'] ) ? $collection['title'] : '';
 			}
 		}
 		if ( ! empty( $delete_failed_collection ) ) {
