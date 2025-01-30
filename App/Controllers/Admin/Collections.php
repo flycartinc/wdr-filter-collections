@@ -147,12 +147,11 @@ class Collections {
 			}
 			// Don't delete collection if it assigned in rules.
 			if ( RuleCollections::isRuleHaveCollection( $collection_id ) ) {
-				$rule_assigned_list[] = ! empty( $collection['title'] ) ? $collection['title'] : '';
+				$rule_assigned_list[] = is_array($collection ) && !empty( $collection['title'] ) ? $collection['title']  : '';
 				continue;
 			}
-
 			if ( ! CollectionModel::deleteById( $collection_id ) ) {
-				$delete_failed_collection[] = ! empty( $collection['title'] ) ? $collection['title'] : '';
+				$delete_failed_collection[] = is_array($collection ) && !empty( $collection['title'] ) ? $collection['title']  : '';
 			}
 		}
 		if ( ! empty( $delete_failed_collection ) ) {
