@@ -325,22 +325,18 @@ class Collections {
 	 * @param   int    $rule_id  The ID of the rule.
 	 * @param   array  $data     The data containing the filters.
 	 *
-	 * @return void
+	 * @return array
 	 */
 	public static function removeRuleCollection( $rule_ids, $data ) {
-
-		if ( empty( $rule_ids ) && !is_array( $rule_ids ) ) {
-			return;
-		}
-		if ( empty( $data['status'] ) ) {
-			return;
+		if ( empty( $rule_ids ) || !is_array( $rule_ids )  || empty( $data['status'] )) {
+			return $rule_ids;
 		}
 		if($data['status']  == 'trash') {
 			foreach ($rule_ids as $rule_id) {
 				RuleCollections::delete( [ 'rule_id' => (int) $rule_id ], [ '%d' ] );
 			}
 		}
-
+		return $rule_ids;
 	}
 
 	/**
