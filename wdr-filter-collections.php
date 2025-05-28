@@ -24,7 +24,6 @@ if ( ! function_exists( 'isWDRDiscountRuleActive' ) ) {
 		return in_array( 'woo-discount-rules-pro/woo-discount-rules-pro.php', $active_plugins, false ) || in_array( 'woo-discount-rules/woo-discount-rules.php', $active_plugins, false );
 	}
 }
-
 /**
  * Check discount rules plugin is latest.
  */

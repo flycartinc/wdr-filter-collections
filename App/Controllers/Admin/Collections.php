@@ -83,6 +83,14 @@ class Collections {
 		];
 
 		$collections      = CollectionModel::gets( $args );
+		foreach ( $collections as &$collection ) {
+			$collection['created_at']  = ! empty( $collection['created_at'] )
+				? WC::beforeDisplayDate( $collection['created_at'], WC::getWpFormat() )
+				: 'N/A';
+			$collection['modified_at'] = ! empty( $collection['modified_at'] )
+				? WC::beforeDisplayDate( $collection['modified_at'], WC::getWpFormat() )
+				: 'N/A';
+		}
 		$collection_count = (int) CollectionModel::getTotalCount( [ 'search' => $search ] );
 		wp_send_json_success( [ 'items' => $collections, 'total_count' => $collection_count, 'limit' => $limit ] );
 	}

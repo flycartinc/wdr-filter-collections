@@ -97,6 +97,8 @@ class Labels {
 				'bulk_delete_ok'             => __( 'Yes, Delete Collections', 'wdr-filter-collections' ),
 				'bulk_delete_cancel'         => __( 'No, Keep Collections', 'wdr-filter-collections' ),
 				'title_text'                 => __( 'Title', 'wdr-filter-collections' ),
+				'created'                    => __( 'Created', 'wdr-filter-collections' ),
+				'modified'                   => __( 'Modified', 'wdr-filter-collections' ),
 				'discount_type'              => __( 'Discount Type', 'wdr-filter-collections' ),
 				'start_date'                 => __( 'Start Date', 'wdr-filter-collections' ),
 				'end_date'                   => __( 'End Date', 'wdr-filter-collections' ),

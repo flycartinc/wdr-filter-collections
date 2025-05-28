@@ -54,7 +54,7 @@ const CollectionTableFields = ({
                     extraStyles={"wdr-rbbt-overflow-hidden wdr-rbbt-max-w-max wdr-rbbt-overflow-ellipsis wdr-rbbt-whitespace-nowrap wdr-rbbt-py-1 wdr-rbbt-w-[90%]"}
                     color={"wdr-rbbt-text-primary"}
                     cursor={"wdr-rbbt-cursor-pointer"}
-                >Created
+                >{collection.created_at}
                 </Text>
             </RowWrapper>
         </CollectionTableField>
@@ -64,7 +64,7 @@ const CollectionTableFields = ({
                     extraStyles={"wdr-rbbt-overflow-hidden wdr-rbbt-max-w-max wdr-rbbt-overflow-ellipsis wdr-rbbt-whitespace-nowrap wdr-rbbt-py-1 wdr-rbbt-w-[90%]"}
                     color={"wdr-rbbt-text-primary"}
                     cursor={"wdr-rbbt-cursor-pointer"}
-                >Modified
+                >{collection.modified_at}
                 </Text>
             </RowWrapper>
         </CollectionTableField>

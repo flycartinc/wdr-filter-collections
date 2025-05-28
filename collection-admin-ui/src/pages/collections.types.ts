@@ -79,6 +79,7 @@ export interface DataTypes {
     start_date: string,
     expires_on: string,
     created_at: string,
+    modified_at: string,
     create_at_formatted: string,
     status: ToggleSwitchValues,
     schedule_from_formatted: string,
