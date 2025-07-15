@@ -30,7 +30,8 @@ class Route {
 			add_action( 'admin_enqueue_scripts', [ Collections::class, 'addAdminScripts' ] );
 			add_action( 'wdr_after_rule_duplicate', [ Collections::class, 'updateRuleCollection' ], 10, 2 );
 			add_action( 'wdr_after_rule_save', [ Collections::class, 'updateRuleCollection' ], 10, 2 );
-
+			add_filter( 'wdr_before_rule_action', [ Collections::class, 'removeRuleCollection' ], 10, 2 );
+			
 			add_action( 'wdr_addons_page', [ Collections::class, 'getAddonPage' ] );
 		}
 		add_filter( 'wdr_addon_list', [ Addon::class, 'addAddonList' ] );

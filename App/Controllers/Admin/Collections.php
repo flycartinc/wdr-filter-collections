@@ -83,6 +83,14 @@ class Collections {
 		];
 
 		$collections      = CollectionModel::gets( $args );
+		foreach ( $collections as &$collection ) {
+			$collection['created_at']  = ! empty( $collection['created_at'] )
+				? WC::beforeDisplayDate( $collection['created_at'], WC::getWpFormat() )
+				: 'N/A';
+			$collection['modified_at'] = ! empty( $collection['modified_at'] )
+				? WC::beforeDisplayDate( $collection['modified_at'], WC::getWpFormat() )
+				: 'N/A';
+		}
 		$collection_count = (int) CollectionModel::getTotalCount( [ 'search' => $search ] );
 		wp_send_json_success( [ 'items' => $collections, 'total_count' => $collection_count, 'limit' => $limit ] );
 	}
@@ -147,11 +155,11 @@ class Collections {
 			}
 			// Don't delete collection if it assigned in rules.
 			if ( RuleCollections::isRuleHaveCollection( $collection_id ) ) {
-				$rule_assigned_list[] = ! empty( $collection->title ) ? $collection->title : '';
+				$rule_assigned_list[] = is_array($collection ) && !empty( $collection['title'] ) ? $collection['title']  : '';
 				continue;
 			}
 			if ( ! CollectionModel::deleteById( $collection_id ) ) {
-				$delete_failed_collection[] = ! empty( $collection->title ) ? $collection->title : '';
+				$delete_failed_collection[] = is_array($collection ) && !empty( $collection['title'] ) ? $collection['title']  : '';
 			}
 		}
 		if ( ! empty( $delete_failed_collection ) ) {
@@ -289,6 +297,7 @@ class Collections {
 	 * @return void
 	 */
 	public static function updateRuleCollection( $rule_id, $data ) {
+
 		if ( empty( $rule_id ) ) {
 			return;
 		}
@@ -310,6 +319,32 @@ class Collections {
 
 			}
 		}
+	}
+
+
+	/**
+	 * remove the rule collection.
+	 * This method is responsible for updating the rule collection based on the provided rule ID and data.
+	 * It checks if the rule ID is empty or if the filters data is empty before proceeding with the update.
+	 * It then deletes any existing entries in the rule collections table that match the rule ID.
+	 * It iterates through the filters and checks if the filter type is "collections" and if the filter value is not empty.
+	 * If these conditions are met, it iterates through the collection IDs and inserts a new entry into the rule collections table for each collection ID.
+	 *
+	 * @param   int    $rule_id  The ID of the rule.
+	 * @param   array  $data     The data containing the filters.
+	 *
+	 * @return array
+	 */
+	public static function removeRuleCollection( $rule_ids, $data ) {
+		if ( empty( $rule_ids ) || !is_array( $rule_ids )  || empty( $data['status'] )) {
+			return $rule_ids;
+		}
+		if($data['status']  == 'trash') {
+			foreach ($rule_ids as $rule_id) {
+				RuleCollections::delete( [ 'rule_id' => (int) $rule_id ], [ '%d' ] );
+			}
+		}
+		return $rule_ids;
 	}
 
 	/**

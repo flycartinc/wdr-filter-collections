@@ -199,8 +199,7 @@ const createCollection = ({ }) => {
                                 </Card>
                             )}
                         </ColWrapper>
-                        <Filters loading={loading}
-                            showFilterWarning={{ val: showFilterWarning, set: setShowFilterWarning }} />
+                        <Filters saveCollection={saveCollection} />
                     </ColWrapper>
 
                     <ColWrapper width={"wdr-rbbt-w-4/12"} height={"wdr-rbbt-h-50vh"}

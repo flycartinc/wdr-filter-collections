@@ -85,7 +85,7 @@ const FilterInputSheet = ({
         if (keyValue.val == null && !isCheckedAllFields.val) {
             return labels.common.save;
         } else if (keyValue.val == null && isCheckedAllFields.val) {
-            return labels.common.saved;
+            return labels.common.added;
         } else if (keyValue.val != null && !isCheckedAllFields.val) {
             return labels.common.update;
         } else if (keyValue.val != null && isCheckedAllFields.val) {
