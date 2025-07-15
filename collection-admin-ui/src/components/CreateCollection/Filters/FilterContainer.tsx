@@ -44,7 +44,7 @@ const FilterContainer = ({
             <Card key={iterationKeyValue}
                   className={`wdr-rbbt-p-3 ${errors.includes(`filters.${iterationKeyValue}.value`) ? '!wdr-rbbt-border-red-500' : ''}  !wdr-rbbt-shadow wdr-rbbt-drop-shadow-sm wdr-rbbt-relative ${iterationKeyValue == keyValue ? 'wdr-rbbt-border-orange-light !wdr-rbbt-bg-[#F7F3EE] wdr-rbbt-border-2' : ''}`}>
                 <div className="wdr-rbbt-flex wdr-rbbt-justify-between wdr-rbbt-items-center wdr-rbbt-gap-4">
-                    <RowWrapper extraStyles='wdr-rbbt-gap-x-6'>
+                    <RowWrapper extraStyles='wdr-rbbt-gap-x-16'>
                         <div className=" wdr-rbbt-w-[120px]">
                             <Text
                                 fontSize={"wdr-rbbt-text-sm"}

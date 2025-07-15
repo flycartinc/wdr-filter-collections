@@ -27,14 +27,10 @@ import {PostRequest} from "@/src/helpers/Request";
 import {Option} from "@/src/components/common/common.types";
 
 export interface FiltersProps {
-    showFilterWarning: {
-        val: boolean;
-        set: React.Dispatch<React.SetStateAction<boolean>>;
-    };
-    loading: boolean;
+  saveCollection:any
 }
 
-const Filters = ({showFilterWarning, loading}: FiltersProps) => {
+const Filters = ({saveCollection}: FiltersProps) => {
     const State = useCollectionState().collectionState;
     const setState = useCollectionState().setCollectionState;
     const [drawerSaveLoading, setDrawerSaveLoading] = React.useState<boolean>(false)
@@ -137,6 +133,7 @@ const Filters = ({showFilterWarning, loading}: FiltersProps) => {
             setIsCheckedAllFields(true)
             setDrawerSaveLoading(false)
             setIsCheckNotCompleted(false)
+            saveCollection()
             setTimeout(() => {
                 setShowDrawer(false)
                 setTempFilter({})
