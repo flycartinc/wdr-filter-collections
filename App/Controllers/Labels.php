@@ -45,6 +45,8 @@ class Labels {
 		}
 		wp_send_json_success( [
 			'common'          => [
+				'enter_two_character_text' =>  __('Please enter at least 2 characters','wdr-filter-collections' ),
+				'no_data_text'         => __('No data available','wdr-filter-collections' ),
 				'no_collections_found' => __( 'Oops, it appears that the collection you searched for was not found!', 'wdr-filter-collections' ),
 				'delete_text'          => __( 'Delete', 'wdr-filter-collections' ),
 				'add_collections'      => __( 'Add Collections', 'wdr-filter-collections' ),
