@@ -12,6 +12,7 @@
  * Domain Path:       /i18n/languages
  * License:           GPL v3 or later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
+ * Requires Plugins:  woo-discount-rules
  */
 defined( 'ABSPATH' ) || exit;
 if ( ! function_exists( 'isWDRDiscountRuleActive' ) ) {
@@ -48,7 +49,7 @@ add_action( 'before_woocommerce_init', function () {
 if ( ! isWDRDiscountRuleActive() || !isWDRLatestVersion() ) {
 	return;
 }
-defined( 'WFC_PLUGIN_NAME' ) || define( 'WFC_PLUGIN_NAME', __( 'Discount Rules: Collections', 'wdr-filter-collections' ) );
+defined( 'WFC_PLUGIN_NAME' ) || define( 'WFC_PLUGIN_NAME', 'Discount Rules: Collections');
 defined( 'WFC_PLUGIN_FILE' ) || define( 'WFC_PLUGIN_FILE', __FILE__ );
 defined( 'WFC_PLUGIN_PATH' ) || define( 'WFC_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 defined( 'WFC_PLUGIN_URL' ) || define( 'WFC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -62,6 +63,12 @@ require WFC_PLUGIN_PATH . 'vendor/autoload.php';
 if ( ! class_exists( '\WFC\App\Route' ) ) {
 	return;
 }
+
+add_action( 'plugins_loaded', function () {
+	if ( function_exists( 'load_plugin_textdomain' ) ) {
+		load_plugin_textdomain( 'wdr-filter-collections', false, basename( dirname( __FILE__ ) ) . '/i18n/languages/' );
+	}
+});
 
 if (! method_exists(\WFC\App\Route::class, 'init')) return;
 
