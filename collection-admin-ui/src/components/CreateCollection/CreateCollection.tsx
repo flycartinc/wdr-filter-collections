@@ -107,7 +107,7 @@ const createCollection = ({ }) => {
         let res = await PostRequest(params);
         let resJSON = getJSONData(res?.data);
         if (resJSON.success) {
-            createToast(resJSON.data.message, 'wdr-success')
+            createToast(resJSON.data.message, true)
             if (close) {
                 navigate("/collections")
             } else {
@@ -119,7 +119,7 @@ const createCollection = ({ }) => {
             await getCollectionData(resJSON.data.id === undefined ? collection_id : resJSON.data.id);
 
         } else if (resJSON.success === false) {
-            createToast(resJSON.data.message, 'wdr-error')
+            createToast(resJSON.data.message, false)
             setErrors(resJSON.data);
             getErrorList(resJSON.data, setErrorList);
         }

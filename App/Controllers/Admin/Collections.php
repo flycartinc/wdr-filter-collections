@@ -47,7 +47,7 @@ class Collections {
 			if ( $js_file_name == 'main.bundle.js' ) {
 				$js_name     = WFC_PLUGIN_SLUG . '-react-ui-' . substr( $js_file_name, 0, - 3 );
 				$js_file_url = WFC_PLUGIN_URL . $path;
-				wp_enqueue_script( $js_name, $js_file_url, [], WFC_PLUGIN_VERSION . '&t=' . time() );
+				wp_enqueue_script( $js_name, $js_file_url, [], WFC_PLUGIN_VERSION . '&t=' . time() ); //phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter
 			}
 		}
 	}
@@ -168,7 +168,7 @@ class Collections {
 		}
 		if ( ! empty( $rule_assigned_list ) ) {
 			// translators: First %s will replace an assigned in rule collection name
-			wp_send_json_error( [ 'message' => sprintf( __( 'Following collection used in rules: %s', 'wdr-filter-collections' ), implode( ', ', $rule_assigned_list ) ) ] );
+			wp_send_json_error( [ 'message' => sprintf( __( 'The following collection names are configured in the rule: %s', 'wdr-filter-collections' ), implode( ', ', $rule_assigned_list ) ) ] );
 		}
 		wp_send_json_success( [ 'message' => __( 'Collections deleted successfully', 'wdr-filter-collections' ) ] );
 	}
@@ -186,8 +186,9 @@ class Collections {
 			$filters = Rules::getFilterVariations( $filters );
 		}
 		$relation_type = str_replace('"', '',wp_unslash(  Input::get( 'relation_type', 'and' )));
+		$title  = !empty($_POST['title']) ? sanitize_text_field( wp_unslash($_POST['title'])) : ''; //phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$data          = [
-			'title'         => wp_unslash( apply_filters( 'title_save_pre', $_POST['title']  ) ),
+			'title'         => wp_unslash( apply_filters( 'title_save_pre', $title ) ),
 			'filters'       => ! empty( $filters ) ? wp_json_encode( $filters ) : null,
 			'type'          => 'filter',
 			'relation_type' => in_array( $relation_type, [ 'and', 'or' ] ) ? $relation_type : 'and'
