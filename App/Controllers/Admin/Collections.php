@@ -47,7 +47,8 @@ class Collections {
 			if ( $js_file_name == 'main.bundle.js' ) {
 				$js_name     = WFC_PLUGIN_SLUG . '-react-ui-' . substr( $js_file_name, 0, - 3 );
 				$js_file_url = WFC_PLUGIN_URL . $path;
-				wp_enqueue_script( $js_name, $js_file_url, [], WFC_PLUGIN_VERSION . '&t=' . time() ); //phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter
+				//phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter
+				wp_enqueue_script( $js_name, $js_file_url, [], WFC_PLUGIN_VERSION . '&t=' . time() ); 
 			}
 		}
 	}
