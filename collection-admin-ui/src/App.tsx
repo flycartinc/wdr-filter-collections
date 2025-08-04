@@ -7,6 +7,7 @@ import {useLabelsState, usePathState} from "./zustand";
 import LoadingAnimation from "@/src/components/common/LoadingAnimation";
 import CreateCollection from "@/src/components/CreateCollection/CreateCollection";
 import PageTitleContainer from "@/src/components/common/PageTitleContainer";
+import {Toaster} from "@/src/components/ui/toaster";
 
 const Collections = React.lazy(() => import("@/src/pages/Collections"));
 
@@ -43,7 +44,8 @@ const App: FC = () => {
 
     return (<div
         className={'wdr-wrapper wdr-rbbt-bg-white wdr-rbbt-rounded-md wdr-rbbt-gap-y-5 wdr-rbbt-min-h-[95vh] wdr-rbbt-flex wdr-rbbt-w-full wdr-rbbt-flex-col 2xl:wdr-rbbt-gap-y-2 wdr-rbbt-p-3 md:wdr-rbbt-p-4'}>
-        {loading ? <LoadingAnimation height={"wdr-rbbt-h-75vh"}/> :
+        <Toaster richColors expand={true} theme={"dark"} duration={1000}/>
+            {loading ? <LoadingAnimation height={"wdr-rbbt-h-75vh"}/> :
             <React.Suspense fallback={<LoadingAnimation height={"wdr-rbbt-h-75vh"}/>}>
                 <div className="wdr-toast-notification"></div>
                 <HashRouter>

@@ -115,7 +115,7 @@ const Collections = () => {
         let resJSON = getJSONData(res?.data);
         if (resJSON.success) {
             //alert(resJSON.data.message)
-            createToast(resJSON.data.message, 'wdr-success')
+            createToast(resJSON.data.message, true)
             const lastPage = Math.ceil(parseInt(totalCollections) / parseInt(limit.value));
             const lastPageCount = parseInt(totalCollections) - offset;
             const reduce = parseInt(limit.value);
@@ -131,7 +131,7 @@ const Collections = () => {
 
         } else if (resJSON.success === false) {
             //alert(resJSON.data.message)
-            createToast(resJSON.data.message, 'wdr-error')
+            createToast(resJSON.data.message, false)
         }
         setSelectAllCollection(false);
         setSelectedCollectionList([])

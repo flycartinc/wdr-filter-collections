@@ -2,6 +2,7 @@ import {CollectionsTableHeaderProps} from "@/src/pages/collections.types";
 import {Option} from "@/src/components/common/common.types";
 import {GroupedOption} from "@/src/components/common/SelectField";
 import {PostRequest} from "@/src/helpers/Request";
+import {toast} from 'sonner';
 
 export const isString = (data: any): string => {
     if (typeof data === "string") {
@@ -197,24 +198,32 @@ export const getValueFromOptions = (value: any, options: any, isGrouped: boolean
 
 }
 
-export const createToast =(text:any, type:any)=> {
-    let newToast = document.createElement('div');
-    newToast.classList.add('wdr-toast', type);
-    newToast.innerHTML = `
-        <div class="wdr-toast-content">
-            <span class="wdr-toast-msg">${text}</span>
-        </div>
-    `;
-    //@ts-ignore
-    document.querySelector('.wdr-toast-notification').appendChild(newToast);
-    //@ts-ignore
+export const createToast =(message: string, isSuccess: boolean = true)=> {
+    const toastMessageStyle: any = {
+        position: 'top-right'
+    };
 
-    newToast.timeOut = setTimeout(function () {
-        newToast.style.animation = 'hide 0.3s ease 1 forwards';
-        newToast.addEventListener('animationend', () => {
-            newToast.remove();
-        });
-    }, 3000);
+    const showToast = isSuccess ? toast.success : toast.error;
+    showToast(message, toastMessageStyle);
+
+
+    // let newToast = document.createElement('div');
+    // newToast.classList.add('wdr-toast', type);
+    // newToast.innerHTML = `
+    //     <div class="wdr-toast-content">
+    //         <span class="wdr-toast-msg">${text}</span>
+    //     </div>
+    // `;
+    // //@ts-ignore
+    // document.querySelector('.wdr-toast-notification').appendChild(newToast);
+    // //@ts-ignore
+    //
+    // newToast.timeOut = setTimeout(function () {
+    //     newToast.style.animation = 'hide 0.3s ease 1 forwards';
+    //     newToast.addEventListener('animationend', () => {
+    //         newToast.remove();
+    //     });
+    // }, 3000);
 }
 
 export const handleFields = (newState: any, value: any, fields: any) => {
