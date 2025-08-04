@@ -187,7 +187,8 @@ class Collections {
 			$filters = Rules::getFilterVariations( $filters );
 		}
 		$relation_type = str_replace('"', '',wp_unslash(  Input::get( 'relation_type', 'and' )));
-		$title  = !empty($_POST['title']) ? sanitize_text_field( wp_unslash($_POST['title'])) : ''; //phpcs:ignore WordPress.Security.NonceVerification.Missing
+		//phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$title  = !empty($_POST['title']) ? sanitize_text_field( wp_unslash($_POST['title'])) : ''; 
 		$data          = [
 			'title'         => wp_unslash( apply_filters( 'title_save_pre', $title ) ),
 			'filters'       => ! empty( $filters ) ? wp_json_encode( $filters ) : null,
