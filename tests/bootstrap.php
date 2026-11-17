@@ -3,6 +3,8 @@
 // classes the add-on extends are stubbed here as tests need them; state lives in $GLOBALS['wfc_test'] (reset per test).
 
 define( 'ABSPATH', sys_get_temp_dir() . '/' );
+define( 'ARRAY_A', 'ARRAY_A' );
+define( 'OBJECT', 'OBJECT' );
 define( 'WFC_PLUGIN_NAME', 'Discount Rules: Collections' );
 define( 'WFC_PLUGIN_VERSION', '2.0.0' );
 define( 'WFC_PLUGIN_FILE', __DIR__ . '/../wdr-filter-collections.php' );
@@ -90,7 +92,15 @@ function register_deactivation_hook( $file, $callback ) {
 	$GLOBALS['wfc_test']['hooks']['deactivate'] = $callback;
 }
 
-// Discount Rules Core: only what the add-on extends
+function wp_json_encode( $data ) {
+	return json_encode( $data );
+}
+
+function wp_strip_all_tags( $text ) {
+	return trim( strip_tags( $text ) );
+}
+
+// Discount Rules Core: only what the add-on uses. BaseModel answers reads from $GLOBALS['wfc_test']['rows'][<table>] (id => row).
 // phpcs:disable
 eval( 'namespace WDR\Core\Models\Custom; abstract class BaseModel {
 	const TABLE_NAME = "";
@@ -100,4 +110,30 @@ eval( 'namespace WDR\Core\Models\Custom; abstract class BaseModel {
 		$GLOBALS["wfc_test"]["queries"][] = str_replace( "{table}", static::getTableName(), $query );
 		return [];
 	}
+	public static function getRow( string $query, array $values = [], string $output = "OBJECT" ) {
+		$GLOBALS["wfc_test"]["reads"] = ( $GLOBALS["wfc_test"]["reads"] ?? 0 ) + 1;
+		return $GLOBALS["wfc_test"]["rows"][ static::TABLE_NAME ][ $values[0] ] ?? null;
+	}
+	public static function getResults( string $query, array $values = [], string $output = "OBJECT" ) {
+		return array_values( $GLOBALS["wfc_test"]["rows"][ static::TABLE_NAME ] ?? [] );
+	}
+}
+class AdminRule extends BaseModel { const TABLE_NAME = "wdr_discount_rules"; public function create() {} }' );
+
+// Core's filter handlers: a fake one passes when the filter row says `pass` => true
+eval( 'namespace WDR\Core\Helpers; class Module {
+	public static function getHandler( $type, $key ) {
+		return in_array( $key, [ "missing" ], true ) ? null : new class { public function check( $filter, $product, $args = [] ) { return ! empty( $filter["pass"] ); } };
+	}
 }' );
+eval( 'namespace WDR\Core\Modules\Filters; abstract class BaseFilter {
+	protected function validateFields( array $data, array $fields, string $key ): bool { return true; }
+}' );
+eval( 'namespace WDR\Core\Controllers\Admin; class Rules {
+	public static function getFieldOptions( $key = "" ) { return []; }
+	public static function getFields( $type = "filters" ) { return [ "products" => [], "product_category" => [], "all_products" => [], "collections" => [] ]; }
+	public static function validateSingleFields( array $data, $type = "filters" ) { return empty( $data["value"] ) ? [ "value" => "required" ] : []; }
+}' );
+if ( ! class_exists( 'WC_Product' ) ) {
+	eval( 'class WC_Product {}' );
+}

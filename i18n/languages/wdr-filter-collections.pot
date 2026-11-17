@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T12:33:49+00:00\n"
+"POT-Creation-Date: 2026-11-17T12:51:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: wdr-filter-collections\n"
@@ -35,9 +35,56 @@ msgstr ""
 msgid "Flycart"
 msgstr ""
 
+#: App/Controllers/Admin/Collections.php:24
+msgid "Security check failed. Reload the page and try again."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:54
+#: App/Controllers/Admin/Collections.php:76
+msgid "Collection not found."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:79
+msgid "Please correct the highlighted fields."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:86
+msgid "The collection could not be saved."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:90
+msgid "Collection saved."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:118
+msgid "Invalid filter."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:126
+msgid "The title is required."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:128
+msgid "The title must be plain text (no HTML)."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:130
+msgid "The title can have at most 255 characters."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:133
+msgid "Add at least one filter."
+msgstr ""
+
+#: App/Controllers/Admin/Collections.php:147
+msgid "This filter type cannot be used in a collection."
+msgstr ""
+
 #: App/Controllers/Admin/Page.php:21
 #: App/Controllers/Admin/Page.php:22
-#: App/Controllers/Admin/Page.php:75
+#: App/Controllers/Admin/Page.php:77
+#: App/Filters/Collection.php:40
+#: App/Route.php:32
 msgid "Collections"
 msgstr ""
 
@@ -45,24 +92,36 @@ msgstr ""
 msgid "Group products once (products, categories, tags, attributes, SKU, on sale) and use the group in many rules: the Collections filter and Buy X Get Y - Collections."
 msgstr ""
 
-#: App/Controllers/Admin/Page.php:76
+#: App/Controllers/Admin/Page.php:78
 msgid "Back to Discount Rules"
 msgstr ""
 
-#: App/Controllers/Admin/Page.php:77
+#: App/Controllers/Admin/Page.php:79
 msgid "Add Collection"
 msgstr ""
 
-#: App/Controllers/Admin/Page.php:78
+#: App/Controllers/Admin/Page.php:80
 msgid "Collection"
 msgstr ""
 
-#: App/Controllers/Admin/Page.php:79
+#: App/Controllers/Admin/Page.php:81
 msgid "Loading…"
 msgstr ""
 
-#: App/Controllers/Admin/Page.php:80
+#: App/Controllers/Admin/Page.php:82
 msgid "The request failed. Please try again."
+msgstr ""
+
+#: App/Filters/Collection.php:25
+msgid "Type"
+msgstr ""
+
+#: App/Filters/Collection.php:32
+msgid "Should be"
+msgstr ""
+
+#: App/Filters/Collection.php:41
+msgid "Search collections"
 msgstr ""
 
 #. translators: 1: plugin name, 2: PHP version
@@ -93,4 +152,8 @@ msgstr ""
 #. translators: %s: plugin name
 #: App/Helpers/Plugin.php:86
 msgid "%s requires Discount Rules to run in v3 mode."
+msgstr ""
+
+#: App/Route.php:33
+msgid "Choose collections whose products get the discount."
 msgstr ""

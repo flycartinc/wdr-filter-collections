@@ -48,12 +48,12 @@ class PluginTest extends TestCase {
 		$this->assertStringContainsString( 'WooCommerce 9.0', Plugin::message( 'wc_version' ) );
 	}
 
-	public function test_boot_runs_once_makes_the_tables_and_registers_the_slug(): void {
+	public function test_boot_runs_once_makes_the_table_and_registers_the_slug(): void {
 		$GLOBALS['wfc_test']['is_admin'] = true;
 		Plugin::boot();
 		Plugin::boot();
 		$this->assertTrue( Plugin::isBooted() );
-		$this->assertCount( 2, $GLOBALS['wfc_test']['queries'], 'tables made once' );
+		$this->assertCount( 1, $GLOBALS['wfc_test']['queries'], 'table made once' );
 		$this->assertSame( [ 'wdr-filter-collections' ], get_option( 'wdr_active_addons' ) );
 		$this->assertCount( 1, $GLOBALS['wfc_test']['actions']['wdr_addons_page'], 'routes added once' );
 	}

@@ -3,14 +3,14 @@
 namespace WFC\App;
 
 use WFC\App\Models\Collections;
-use WFC\App\Models\RuleCollections;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Lifecycle: the add-on's slug in Discount Rules' `wdr_active_addons` (its Add-ons menu exists only while that list has a slug),
- * the two tables (created, and later altered, by `wfc_db_version`; never dropped — not on deactivate, not on uninstall), and the
- * old v2 add-on switched off.
+ * the collections table (created, and later altered, by `wfc_db_version`; never dropped — not on deactivate, not on uninstall),
+ * and the old v2 add-on switched off. Which rules use a collection is read from the rules table when asked (Collections::usedBy),
+ * so there is no link table.
  */
 class Setup {
 	const ADDON_SLUG = 'wdr-filter-collections';
@@ -61,7 +61,6 @@ class Setup {
 			return;
 		}
 		( new Collections() )->create();
-		( new RuleCollections() )->create();
 		update_option( self::DB_VERSION_OPTION, self::DB_VERSION );
 	}
 }

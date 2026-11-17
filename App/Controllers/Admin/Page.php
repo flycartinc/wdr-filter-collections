@@ -71,6 +71,8 @@ class Page {
 			'plugin_title'  => WFC_PLUGIN_NAME,
 			'version'       => WFC_PLUGIN_VERSION,
 			'nonce'         => WC::createNonce( self::NONCE ),
+			// the filter drawer searches products / categories / … through Core's own `wdr_ajax_fetch` (its nonce)
+			'core_nonce'    => WC::createNonce( 'rule-list-nonce' ),
 			'labels'        => [
 				'title'           => __( 'Collections', 'wdr-filter-collections' ),
 				'back_to_rules'   => __( 'Back to Discount Rules', 'wdr-filter-collections' ),

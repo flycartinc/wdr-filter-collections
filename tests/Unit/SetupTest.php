@@ -5,7 +5,7 @@ namespace WFC\Tests\Unit;
 use PHPUnit\Framework\TestCase;
 use WFC\App\Setup;
 
-/** C1 · lifecycle: the slug in wdr_active_addons, the old v2 add-on switched off, the tables made once per schema version. */
+/** C1 · lifecycle: the slug in wdr_active_addons, the old v2 add-on switched off, the table made once per schema version. */
 class SetupTest extends TestCase {
 	protected function setUp(): void {
 		wfc_test_reset();
@@ -41,16 +41,13 @@ class SetupTest extends TestCase {
 	public function test_tables_are_made_once_per_schema_version_never_dropped(): void {
 		Setup::maybeCreateTables();
 		$queries = $GLOBALS['wfc_test']['queries'];
-		$this->assertCount( 2, $queries );
+		$this->assertCount( 1, $queries, 'one table: which rules use a collection is read from the rules table' );
 		$this->assertStringContainsString( 'CREATE TABLE wp_wfc_filter_collections', $queries[0] );
 		$this->assertStringContainsString( 'PRIMARY KEY  (id)', $queries[0] );
-		$this->assertStringContainsString( 'CREATE TABLE wp_wfc_rule_collections', $queries[1] );
-		$this->assertStringContainsString( 'UNIQUE KEY rule_collection (rule_id,collection_id)', $queries[1] );
-		$this->assertStringContainsString( 'KEY collection_id (collection_id)', $queries[1] );
 		$this->assertStringNotContainsString( 'DROP', implode( ' ', $queries ) );
 		$this->assertSame( Setup::DB_VERSION, get_option( Setup::DB_VERSION_OPTION ) );
 
 		Setup::maybeCreateTables();
-		$this->assertCount( 2, $GLOBALS['wfc_test']['queries'], 'same schema version: no second CREATE' );
+		$this->assertCount( 1, $GLOBALS['wfc_test']['queries'], 'same schema version: no second CREATE' );
 	}
 }
