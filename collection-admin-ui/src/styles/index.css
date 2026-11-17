@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -33,6 +34,12 @@
         --ring: 222.2 84% 4.9%;
 
         --radius: 0.5rem;
+
+        --chart-1: 12 76% 61%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
     }
 
     .dark {
@@ -64,6 +71,46 @@
         --input: 217.2 32.6% 17.5%;
         --ring: 212.7 26.8% 83.9%;
     }
+
+    /* V3 admin UI — scope Barlow only to the plugin root.
+       Do NOT apply font-family on <body> because that also affects WP admin sidebar/menu. */
+    body.wdr-v3-admin-ui #wdr-main {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+        @apply wdr-rbbt-font-sans;
+    }
+
+    /* Radix poppers/portals render inside our portal container (#wdr-main). */
+    body.wdr-v3-admin-ui #wdr-main [data-radix-popper-content-wrapper],
+    body.wdr-v3-admin-ui #wdr-main [data-radix-portal] {
+        font-family: "Barlow", sans-serif;
+    }
+}
+
+/* Radix tooltip + Tailwind merge: default bg-white can win over arbitrary bg; WP admin can
+   force light text. Lock dark tooltip contrast for V3. */
+body.wdr-v3-admin-ui .wdr-v3-tooltip-dark {
+    background-color: #171717 !important;
+    color: #f5f5f5 !important;
+    border-color: transparent !important;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-tooltip-dark .wdr-v3-tooltip-dark__html {
+    color: #f5f5f5 !important;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-tooltip-dark .wdr-v3-tooltip-dark__html * {
+    color: inherit !important;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-tooltip-dark .wdr-v3-tooltip-dark__html a {
+    color: #7dd3fc !important;
+    text-decoration: underline;
+}
+
+/* Plain-text tooltips (e.g. rules search) — same contrast as rich HTML tooltips in WP admin */
+body.wdr-v3-admin-ui .wdr-v3-tooltip-dark > p {
+    color: #f5f5f5 !important;
+    font-family: "Barlow", sans-serif;
 }
 
 .wdr-flex-center {
@@ -78,33 +125,170 @@
     @apply wdr-rbbt-flex wdr-rbbt-items-center;
 }
 
+/* Lightweight in-house toast notifications (replaces Sonner in admin-ui only). */
+.wdr-notification {
+    position: fixed;
+    top: var(--wdr-toast-top, 64px);
+    right: var(--wdr-toast-right, 20px);
+    z-index: 10060;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 420px;
+}
+
+.wdr-toast {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    animation: wdr-toast-in 0.2s ease;
+    font-family: "Barlow", sans-serif;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background-color: #1A1C1D !important;
+    color: #F3F4F6 !important;
+    min-width: 300px;
+}
+
+.wdr-toast-icon-success {
+    color: #10B981;
+}
+
+.wdr-toast.error {
+    background-color: #e56162 !important;
+    padding: 12px 16px !important;
+    min-height: unset !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    border-left: none !important;
+}
+
+.wdr-toast-icon-error {
+    color: #fff;
+}
+
+.wdr-toast.error .wdr-toast-msg {
+    color: #fff !important;
+}
+
+.wdr-toast.error .wdr-toast-close {
+    color: #fff !important;
+}
+
+.wdr-toast-icon-warning {
+    color: #f59e0b;
+}
+
+.wdr-toast-icon-info {
+    color: #3b82f6;
+}
+
+.wdr-toast-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wdr-toast-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.wdr-toast-msg {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.wdr-toast-close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    opacity: 0.6;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.wdr-toast-close:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes wdr-toast-in {
+    from {
+        transform: translateX(24px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-.wdr-rbbt-desc-label-size{
-    @apply !wdr-rbbt-text-[11px] !wdr-rbbt-italic;
+.wdr-rule-limits-datepicker .react-datepicker {
+    margin-right: 0 !important;
+}
+
+.wdr-rbbt-desc-label-size {
+    @apply !wdr-rbbt-text-[13px] wdr-rbbt-text-gray-500 !wdr-rbbt-not-italic !wdr-rbbt-font-normal;
+}
+
+.wdr-select-rule-name {
+    top: 0 !important;
 }
 
 .wdr-rbbt-card-container {
     @apply wdr-rbbt-p-2 wdr-rbbt-rounded wdr-rbbt-border wdr-rbbt-border-gray-light wdr-rbbt-bg-white
 }
 
-#wdr-main {
-    font-family: "helvetica", sans-serif;
+.css-8n6v04-option:hover {
+    background: hsl(var(--secondary)) !important;
 }
 
-.ajs-ok:focus-visible {
-    outline: none !important;
+.css-19gyxg0-option:hover {
+    background: hsl(var(--secondary)) !important;
+}
+
+#wdr-main .wdr-dialog {
+    font-family: "Barlow", sans-serif !important;
+}
+
+.wdr-rbbt-suggested-addon {
+    overflow-y: scroll;
+}
+
+@media (max-height: 600px) {
+    .wdr-rbbt-suggested-addon {
+        scrollbar-width: none !important;
+    }
 }
 
 .wdr-navbar-container a:first-child {
     border-top-left-radius: 5px !important;
 }
-.css-1fouw4m-option{
-    background:hsl(var(--primary));
+
+.css-1fouw4m-option {
+    background: hsl(var(--primary));
 }
 
 .wdr-navbar-container a:last-child {
@@ -115,32 +299,17 @@
     box-shadow: none !important;
 }
 
-input:focus {
-    border: 2px solid hsl(var(--primary)) !important;
-    box-shadow: none !important;
-    color: inherit;
-}
+/* Blanket `input`/`textarea` overrides used to force a 6px radius, the old
+   border colour and a 2px focus border with !important, which beat every
+   utility class — fields could never take the design tokens, and bare inputs
+   (colour hex, react-select search) got a border they should not have. The
+   Input/Textarea components carry those tokens themselves now. */
 
-input {
-    border: 1px solid hsl(var(--input)) !important;
-    border-radius: 0.375rem !important;
-
-}
-
-textarea:focus {
-    border: 2px solid hsl(var(--primary)) !important;
-    box-shadow: none !important;
-    color: inherit;
-}
-
-textarea {
-    border: 1px solid hsl(var(--input)) !important;
-    border-radius: 0.375rem !important;
-}
 .wdr-button:active {
     filter: brightness(0.95);
     transform: scale(0.96);
 }
+
 .css-1cvgb6a-control {
     border: 2px solid black !important;
     border-radius: 0.375rem !important;
@@ -151,6 +320,31 @@ textarea {
     border-color: #b3b3b3 !important;
 }
 
+.wdr-scrollbar-w-none {
+    scrollbar-width: none;
+}
+
+/* Keep condition modal scrollbar stable while field content grows/collapses. */
+.wdr-condition-modal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #9ca3af #f3f4f6;
+}
+
+.wdr-condition-modal-scroll::-webkit-scrollbar {
+    width: 10px;
+}
+
+.wdr-condition-modal-scroll::-webkit-scrollbar-track {
+    background: #f3f4f6;
+    border-radius: 10px;
+}
+
+.wdr-condition-modal-scroll::-webkit-scrollbar-thumb {
+    background: #9ca3af;
+    border-radius: 10px;
+    border: 2px solid #f3f4f6;
+}
+
 .wdr-input-primary-border:focus {
     border-color: #2444A9 !important;
 }
@@ -159,6 +353,68 @@ textarea {
     border: 2px solid #D9534F !important;
     border-radius: 6px;
     background-color: rgba(254, 244, 244, 0.35686);
+}
+
+/* Beat global `input:focus` (primary ring) so validation error stays visible */
+.wdr-input-error:focus {
+    border: 2px solid #D9534F !important;
+    box-shadow: none !important;
+    color: inherit;
+}
+
+.wdr-exclusive-badge {
+    background-color: #f0ad4e;
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 10px;
+    padding: 4px 12px 4px 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    line-height: 1;
+    position: relative;
+    margin-left: 8px;
+    border-radius: 0 12px 12px 0;
+}
+
+.wdr-exclusive-badge::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 9px 8px 9px 0;
+    border-color: transparent #f0ad4e transparent transparent;
+}
+
+.wdr-exclusive-dot {
+    width: 5px;
+    height: 5px;
+    background-color: #1a1a1a;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-left: -2px;
+}
+
+.wdr-license-card-gradient {
+    background: linear-gradient(135deg, #fffcf5 0%, #fff 50%, #f9f0ff 100%);
+}
+
+.wdr-license-icon-gradient {
+    background: linear-gradient(135deg, #ff7e5f 0%, #f5576c 100%);
+}
+
+.wdr-license-btn-gradient {
+    background: linear-gradient(90deg, #ff6b1d 0%, #ff1d8e 100%) !important;
+    border: none !important;
+}
+
+.wdr-license-btn-gradient:hover {
+    opacity: 0.95;
+    transform: translateY(-0.5px);
 }
 
 .wdr-green-border {
@@ -191,30 +447,37 @@ textarea {
     box-shadow: none !important;
     border: none !important;
 }
+
 .select-menu-outer input {
     height: 20px;
 }
-.wdr-rbbt-__value-container{
+
+.wdr-rbbt-__value-container {
     padding: 6px !important;
 }
+
+/* Must use the same radius as SelectField styles.control (8px). !important was overriding Emotion and made async selects look square vs rounded buttons/cards. */
 .wdr-rbbt-__control {
-    border-radius: 4px !important;
+    border-radius: 0.5rem !important;
     border: 1px solid hsl(var(--input)) !important;
+    overflow: hidden;
 }
 
-.select-menu-outer input{
+.select-menu-outer input {
     border-radius: 0px !important;
     border: 0px solid hsl(var(--input)) !important;
 }
+
 .wdr-rbbt-__group-heading {
     font-size: 13px !important;
     font-weight: bold !important;
     color: #2444A9 !important;
 }
 
-img{
+img {
     display: inline;
 }
+
 .wdr-rotate {
     animation: wdr-rotate-animation infinite 1s linear;
 }
@@ -225,18 +488,229 @@ img{
 }
 
 
-.react-datepicker__close-icon::after {
-    background: #8c8f94 !important;
+/* Date clear (×) — V3 DateTimePicker only (.wdr-v3-datepicker-root) */
+body.wdr-v3-admin-ui .wdr-v3-datepicker-root .react-datepicker__close-icon {
+    cursor: pointer;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px 0 0 !important;
+    right: 2px;
+    top: 0;
+    height: 100%;
+    width: auto;
+    background: transparent !important;
 }
 
-.wdr-search-collection-input, .wdr-search-addon-input {
+body.wdr-v3-admin-ui .wdr-v3-datepicker-root .react-datepicker__close-icon::after {
+    cursor: pointer !important;
+    content: "×" !important;
+    background-color: transparent !important;
+    color: #64748b !important;
+    border: none !important;
+    border-radius: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 2px !important;
+    font-size: 1.25rem !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    transition: color 0.15s ease;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-root .react-datepicker__close-icon:hover::after {
+    background-color: transparent !important;
+    border: none !important;
+    color: #dc2626 !important;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-root .react-datepicker__close-icon--disabled {
+    cursor: default !important;
+    opacity: 0.5;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-root .react-datepicker__close-icon--disabled::after {
+    cursor: default !important;
+    background-color: transparent !important;
+    color: #cbd5e1 !important;
+    border: none !important;
+}
+
+/* V3 date field — Lucide Calendar1 in place of default solid calendar glyph */
+body.wdr-v3-admin-ui .wdr-v3-datepicker-root .react-datepicker__input-container .react-datepicker__calendar-icon {
+    top: 50% !important;
+    left: 0.125rem;
+    transform: translateY(-50%);
+    padding: 0.25rem !important;
+    margin-right: 0.375rem !important;
+    box-sizing: content-box;
+    color: #0f172a;
+    width: 1rem !important;
+    height: 1rem !important;
+    vertical-align: middle;
+}
+
+/* Shrink field to content so the clear (×) sits next to the value instead of far right in a full-width row */
+body.wdr-v3-admin-ui .wdr-v3-datepicker-root .react-datepicker-wrapper {
+    width: fit-content !important;
+    max-width: 100% !important;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-root .react-datepicker__input-container {
+    width: fit-content !important;
+    max-width: 100% !important;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-root .react-datepicker__input-container input {
+    box-sizing: border-box !important;
+    field-sizing: content;
+    min-width: 11.5rem !important;
+    max-width: 100% !important;
+}
+
+/* V3 datepicker popper — compact calendar (reports + rule builder), aligned with modern WP-style pickers */
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper {
+    z-index: 10050 !important;
+    font-family: "Barlow", sans-serif;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+    font-family: inherit;
+    overflow: hidden;
+    font-size: 0.875rem;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__header {
+    background: #fff;
+    border-bottom: 1px solid #f3f4f6;
+    padding-top: 10px;
+    border-radius: 12px 12px 0 0;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__current-month {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    padding-bottom: 8px;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__navigation {
+    top: 12px;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__navigation-icon::before {
+    border-color: #64748b;
+    border-width: 2px 2px 0 0;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day-names {
+    margin-bottom: 4px;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day-name {
+    color: #94a3b8;
+    font-size: 0.7rem;
+    font-weight: 500;
+    width: 1.95rem;
+    line-height: 1.95rem;
+    margin: 0.08rem;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__month {
+    margin: 0.35rem 0.5rem 0.75rem;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day {
+    width: 1.95rem;
+    line-height: 1.95rem;
+    margin: 0.08rem;
+    border-radius: 8px;
+    color: #0f172a;
+    font-size: 0.8125rem;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day:hover {
+    background-color: #e0f2fe !important;
+    color: #0c4a6e !important;
+    border-radius: 8px;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day--outside-month {
+    color: #cbd5e1;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day--disabled {
+    color: #e2e8f0 !important;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day--keyboard-selected:not(.react-datepicker__day--selected) {
+    background-color: #e0f2fe !important;
+    color: #0c4a6e !important;
+    border-radius: 8px;
+    outline: none;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day--selected,
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day--selected:hover {
+    background: #0f172a !important;
+    color: #fff !important;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 2px #2563eb;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__day--today:not(.react-datepicker__day--selected) {
+    font-weight: 600;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border-radius: 8px;
+}
+
+/* Date + time layout */
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__time-container {
+    border-left: 1px solid #f3f4f6;
+    width: 84px;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__time-container .react-datepicker__time {
+    background: #fff;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box {
+    width: 84px;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__time-list-item:hover {
+    background: #e0f2fe !important;
+    color: #0c4a6e !important;
+}
+
+body.wdr-v3-admin-ui .wdr-v3-datepicker-popper .react-datepicker__time-list-item--selected {
+    background: #0f172a !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.wdr-search-rule-input, .wdr-search-addon-input {
     padding-left: 40px !important;
     padding-right: 0px !important;
 }
 
-.wdr-rbbt-filter-type{
+.wdr-rbbt-filter-type {
     width: inherit !important;
 }
+
 .wdr-lds-hourglass {
     display: inline-block;
     position: relative;
@@ -256,6 +730,7 @@ img{
     border-color: #337AB7 transparent #337AB7 transparent;
     animation: wdr-lds-hourglass 1.2s infinite;
 }
+
 
 @keyframes wdr-rotate-animation {
     0% {
@@ -344,79 +819,19 @@ img{
     }
 }
 
-.wdr-toast-notification {
-    position: fixed;
-    top: 50px;
-    right: 20px;
-    z-index: 100;
+/* react-colorful inside the discount-bar popover: match the field tokens.
+   NB: `.wdr-color-picker` is taken — it is a 32x32 swatch elsewhere. */
+.wdr-bar-color-picker .react-colorful__saturation {
+    border-radius: 8px 8px 0 0;
 }
 
-.wdr-toast {
-    position: relative;
-    padding: 15px 45px 15px 45px !important;
-    margin-bottom: 10px;
-    width: auto;
-    border-radius: 6px;
-    animation: show 0.3s ease 1 forwards;
+.wdr-bar-color-picker .react-colorful__hue {
+    height: 14px;
+    border-radius: 0 0 8px 8px;
 }
 
-.wdr-toast .wdr-toast-msg {
-    color: #fff;
-    font-weight: bolder;
-}
-
-@keyframes show {
-    0% {
-        transform: translateX(100%);
-    }
-    40% {
-        transform: translateX(-50%);
-    }
-    100% {
-        transform: translateX(0%);
-    }
-}
-
-.wdr-toast::before {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    content: '';
-    animation: timeOut 3s linear 1 forwards;
-}
-
-@keyframes timeOut {
-    to {
-        width: 0;
-    }
-}
-
-.wdr-toast.wdr-success::before {
-    background: seagreen;
-}
-
-.wdr-toast.wdr-error::before {
-    background: darkred;
-}
-
-.wdr-toast.wdr-success {
-    background-color: rgba(91, 189, 114, 0.95);
-}
-a:focus{
-    box-shadow: none !important;
-}
-.wdr-toast.wdr-error {
-    border-left-color: rgba(217, 92, 92, 0.50);
-    background-color: rgba(217, 92, 92, 0.95);
-}
-
-@keyframes hide {
-    0% {
-        transform: translateX(0%);
-    }
-    100% {
-        transform: translateX(100%);
-    }
+.wdr-bar-color-picker .react-colorful__pointer {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
 }

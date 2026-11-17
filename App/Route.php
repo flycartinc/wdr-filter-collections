@@ -2,39 +2,18 @@
 
 namespace WFC\App;
 
-use WDR\Core\Helpers\Util;
-use WFC\App\Controllers\Addon;
-use WFC\App\Controllers\Admin\Collections;
-use WFC\App\Controllers\Labels;
+use WFC\App\Controllers\Admin\Page;
 
-defined( 'ABSPATH' ) or exit;
+defined( 'ABSPATH' ) || exit;
 
+/** Every hook the add-on adds, once Discount Rules v3 is running (Helpers\Plugin::boot). */
 class Route {
-	/**
-	 * Initializes the plugin.
-	 * @return void
-	 */
-	public static function init() {
-		if ( is_admin() ) {
-			if ( wp_doing_ajax() ) {
-				add_action( 'wp_ajax_wfc_local_data', [ Labels::class, 'getLocalData' ] );
-				add_action( 'wp_ajax_wfc_get_labels', [ Labels::class, 'getLabels' ] );
-				add_action( 'wp_ajax_wfc_collection_save', [ Collections::class, 'save' ] );
-				add_action( 'wp_ajax_wfc_get_collections', [ Collections::class, 'gets' ] );
-				add_action( 'wp_ajax_wfc_bulk_delete_collections', [ Collections::class, 'bulkDelete' ] );
-
-				add_action( 'wp_ajax_wfc_get_collection', [ Collections::class, 'get' ] );
-				add_action( 'wp_ajax_wfc_ajax_fetch', [ Collections::class, 'fetch' ] );
-				add_action( 'wp_ajax_wfc_filter_validate', [ Collections::class, 'validateFilter' ] );
-			}
-			add_action( 'admin_enqueue_scripts', [ Collections::class, 'addAdminScripts' ] );
-			add_action( 'wdr_after_rule_duplicate', [ Collections::class, 'updateRuleCollection' ], 10, 2 );
-			add_action( 'wdr_after_rule_save', [ Collections::class, 'updateRuleCollection' ], 10, 2 );
-			add_filter( 'wdr_before_rule_action', [ Collections::class, 'removeRuleCollection' ], 10, 2 );
-			
-			add_action( 'wdr_addons_page', [ Collections::class, 'getAddonPage' ] );
+	public static function init(): void {
+		if ( ! is_admin() ) {
+			return;
 		}
-		add_filter( 'wdr_addon_list', [ Addon::class, 'addAddonList' ] );
-		add_filter( 'wdr_filters', [ Addon::class, 'addFilter' ] );
+		add_filter( 'wdr_addon_list', [ Page::class, 'addonEntry' ] );
+		add_action( 'wdr_addons_page', [ Page::class, 'render' ] );
+		add_action( 'admin_enqueue_scripts', [ Page::class, 'enqueue' ] );
 	}
 }
