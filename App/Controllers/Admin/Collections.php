@@ -20,16 +20,34 @@ defined( 'ABSPATH' ) || exit;
  */
 class Collections {
 	private static function guard(): void {
-		if ( ! WC::hasAdminPrivilege() || ! WC::verifyNonce( (string) Input::get( 'wfc_nonce', '' ), Page::NONCE ) ) {
+		if ( ! WC::hasAdminPrivilege() || ! WC::verifyNonce( self::text( 'wfc_nonce' ), Page::NONCE ) ) {
 			wp_send_json_error( [ 'message' => __( 'Security check failed. Reload the page and try again.', 'wdr-filter-collections' ) ], 403 );
 		}
+	}
+
+	/**
+	 * A request field as text — its default when it is not a string: an array sent in its place (`ids[]=…`) never reaches a cast
+	 * (PHP's "Array to string conversion"; C8 #TC-COL-071).
+	 */
+	private static function text( string $key, string $default = '', string $type = 'params', $sanitize = 'text' ): string {
+		$value = Input::get( $key, $default, $type, $sanitize );
+
+		return is_string( $value ) ? $value : $default;
+	}
+
+	/** A request field as a whole number — its default when it is not a single value (an array would cast to 1). */
+	private static function number( string $key, int $default = 0 ): int {
+		$value = Input::get( $key, $default );
+
+		return is_scalar( $value ) ? (int) $value : $default;
 	}
 
 	/** @hooked wp_ajax_wfc_collections */
 	public static function list(): void {
 		self::guard();
-		$search = (string) Input::get( 'search', '' );
-		$limit  = min( 100, max( 1, (int) Input::get( 'limit', 10 ) ) );
+		// WordPress slashes request data: unslashed, so "Men's" finds Men's (C8 #TC-COL-071)
+		$search = sanitize_text_field( wp_unslash( self::text( 'search', '', 'params', false ) ) );
+		$limit  = min( 100, max( 1, self::number( 'limit', 10 ) ) );
 		$items  = array_map( function ( $row ) {
 			return [
 				'id'       => $row['id'],
@@ -38,7 +56,7 @@ class Collections {
 				'created'  => self::byOn( $row['created_by'], $row['created_at'] ),
 				'modified' => self::byOn( $row['modified_by'], $row['modified_at'] ),
 			];
-		}, Model::page( $search, (string) Input::get( 'order_by', 'id' ), (string) Input::get( 'order', 'desc' ), $limit, (int) Input::get( 'offset', 0 ) ) );
+		}, Model::page( $search, self::text( 'order_by', 'id' ), self::text( 'order', 'desc' ), $limit, self::number( 'offset' ) ) );
 
 		wp_send_json_success( [ 'items' => $items, 'total' => Model::count( $search ), 'limit' => $limit ] );
 	}
@@ -47,7 +65,7 @@ class Collections {
 	public static function get(): void {
 		self::guard();
 		$data = [ 'filter_fields' => self::filterFields(), 'filter_options' => self::filterOptions() ];
-		$id   = (int) Input::get( 'id', 0 );
+		$id   = self::number( 'id' );
 		if ( $id > 0 ) {
 			$collection = Model::find( $id );
 			if ( ! $collection ) {
@@ -62,13 +80,13 @@ class Collections {
 	/** @hooked wp_ajax_wfc_collection_save */
 	public static function save(): void {
 		self::guard();
-		$id      = (int) Input::get( 'id', 0 );
+		$id      = self::number( 'id' );
 		// raw first, so HTML in it can be refused (v2 did) instead of silently stripped; stored sanitized
-		$title   = trim( wp_unslash( (string) Input::get( 'title', '', 'post', false ) ) );
-		$filters = Util::jsonDecode( (string) Input::get( 'filters', '[]', 'post', false ) );
+		$title   = trim( wp_unslash( self::text( 'title', '', 'post', false ) ) );
+		$filters = Util::jsonDecode( self::text( 'filters', '[]', 'post', false ) );
 		$data    = [
 			'title'         => $title,
-			'relation_type' => Input::get( 'relation_type', 'and' ) === 'or' ? 'or' : 'and',
+			'relation_type' => self::text( 'relation_type', 'and' ) === 'or' ? 'or' : 'and',
 			'filters'       => is_array( $filters ) ? array_values( Rules::removeLabel( $filters, 'filters' ) ) : [],
 		];
 		$errors = self::validate( $data );
@@ -93,7 +111,7 @@ class Collections {
 	/** @hooked wp_ajax_wfc_collection_delete — one id or many (`ids` "1,2,3"); a collection a rule uses stays, with that rule list. */
 	public static function delete(): void {
 		self::guard();
-		$ids     = array_filter( array_map( 'intval', explode( ',', (string) Input::get( 'ids', '' ) ) ) );
+		$ids     = array_filter( array_map( 'intval', explode( ',', self::text( 'ids' ) ) ) );
 		$deleted = [];
 		$refused = [];
 		foreach ( array_unique( $ids ) as $id ) {
@@ -114,7 +132,7 @@ class Collections {
 	/** @hooked wp_ajax_wfc_filter_validate — one filter row from the drawer, before it joins the collection. */
 	public static function validateFilter(): void {
 		self::guard();
-		$filter = Util::jsonDecode( (string) Input::get( 'filter', '{}', 'post', false ) );
+		$filter = Util::jsonDecode( self::text( 'filter', '{}', 'post', false ) );
 		$errors = is_array( $filter ) ? self::filterErrors( Rules::removeSingleLabel( $filter, 'filters' ) ) : [ 'type' => __( 'Invalid filter.', 'wdr-filter-collections' ) ];
 		empty( $errors ) ? wp_send_json_success() : wp_send_json_error( [ 'field_error' => $errors ] );
 	}

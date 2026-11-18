@@ -91,7 +91,8 @@ class Collection extends BaseFilter {
 
 	/** Search for the rule editor: by title or `#id`; only the search term is taken from the request. */
 	public function fetch( array $args ): array {
-		$search = is_string( $args['search'] ?? null ) ? $args['search'] : '';
+		// Core's wdr_ajax_fetch hands the request's args on still slashed: unslashed here, so "Men's" finds Men's
+		$search = is_string( $args['search'] ?? null ) ? wp_unslash( $args['search'] ) : '';
 
 		return array_map( [ __CLASS__, 'option' ], Collections::page( $search, 'title', 'asc', 20, 0 ) );
 	}
