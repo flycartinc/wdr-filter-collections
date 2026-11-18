@@ -101,13 +101,25 @@ class Collection extends BaseFilter {
 		return [ 'label' => '#' . $collection['id'] . ' ' . $collection['title'], 'value' => (string) $collection['id'] ];
 	}
 
+	/** Stored ids → the editor's "#id title" options; a collection that is gone is left out (this filter and Buy X Get Y – Collections). */
+	public static function options( array $ids ): array {
+		return array_values( array_filter( array_map( function ( $id ) {
+			$collection = Collections::find( (int) $id );
+
+			return $collection ? self::option( $collection ) : null;
+		}, $ids ) ) );
+	}
+
+	/** The editor's options (or bare ids) → the ids stored. */
+	public static function ids( array $values ): array {
+		return array_values( array_filter( array_map( function ( $option ) {
+			return is_array( $option ) ? ( $option['value'] ?? null ) : $option;
+		}, $values ) ) );
+	}
+
 	public function addLabel( array $data ): array {
 		if ( ! empty( $data['value'] ) && is_array( $data['value'] ) ) {
-			$data['value'] = array_values( array_filter( array_map( function ( $id ) {
-				$collection = Collections::find( (int) $id );
-
-				return $collection ? self::option( $collection ) : null;
-			}, $data['value'] ) ) );
+			$data['value'] = self::options( $data['value'] );
 		}
 
 		return $data;
@@ -115,9 +127,7 @@ class Collection extends BaseFilter {
 
 	public function removeLabel( array $data ): array {
 		if ( isset( $data['value'] ) && is_array( $data['value'] ) ) {
-			$data['value'] = array_values( array_filter( array_map( function ( $option ) {
-				return is_array( $option ) ? ( $option['value'] ?? null ) : $option;
-			}, $data['value'] ) ) );
+			$data['value'] = self::ids( $data['value'] );
 		}
 
 		return $data;

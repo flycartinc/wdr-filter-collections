@@ -137,3 +137,37 @@ eval( 'namespace WDR\Core\Controllers\Admin; class Rules {
 if ( ! class_exists( 'WC_Product' ) ) {
 	eval( 'class WC_Product {}' );
 }
+
+// Pro or Free: $GLOBALS['wfc_test']['is_pro'] (Pro unless a test says otherwise)
+eval( 'namespace WDR\Core\Helpers; class Util {
+	public static function isPro(): bool { return $GLOBALS["wfc_test"]["is_pro"] ?? true; }
+}' );
+eval( 'namespace WDR\Core\Models\Custom; class RuleModel {
+	private $discount_data;
+	public function __construct( array $discount_data = [] ) { $this->discount_data = $discount_data; }
+	public function getDiscountData(): array { return $this->discount_data; }
+}' );
+
+// Pro's Buy X Get Y pieces Buy X Get Y – Collections stands on: Categories' fields (a range's bounds + its categories), the shared
+// trait (its errors; validateFields() fails a field listed in $GLOBALS['wfc_test']['bxgy_errors']), the sub-type interface
+eval( 'namespace WDR\Pro\Modules\Rules\BuyXGetYTypes; interface BuyXGetYTypeInterface {}
+class BuyXGetYCategories {
+	public static function getFields( array $data ): array {
+		$fields = [ "type" => [ "required" => true ], "mode" => [ "options" => [ "cheapest", "highest" ] ] ];
+		foreach ( (array) ( $data["ranges"] ?? [] ) as $key => $range ) {
+			$fields[ "ranges.$key.from" ]       = [ "required" => true ];
+			$fields[ "ranges.$key.categories" ] = [ "required" => true, "is_valid_category" => true ];
+		}
+		return $fields;
+	}
+}' );
+eval( 'namespace WDR\Pro\Modules\Rules\BuyXGetYTraits; trait BuyXGetYCommon {
+	private $errors = [];
+	public function getErrors(): array { return $this->errors; }
+	public function setError( $key, $value ) { $this->errors[ $key ] = $value; }
+	protected function validateFields( array $data, array $fields ): bool {
+		$GLOBALS["wfc_test"]["validated_fields"] = $fields;
+		foreach ( (array) ( $GLOBALS["wfc_test"]["bxgy_errors"] ?? [] ) as $field ) { $this->setError( $field, "required" ); }
+		return empty( $GLOBALS["wfc_test"]["bxgy_errors"] );
+	}
+}' );
