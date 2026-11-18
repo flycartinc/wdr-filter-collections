@@ -1,6 +1,5 @@
 import * as React from "react"
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
-import { Check, ChevronRight, Circle } from "lucide-react"
 
 import { cn } from "@/src/lib/utils"
 
@@ -32,7 +31,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
     {...props}
   >
     {children}
-    <ChevronRight className="wdr-rbbt-ml-auto wdr-rbbt-h-4 wdr-rbbt-w-4" />
+    <i className="wdr wdrf-chevron-small-right wdr-rbbt-ml-auto wdr-rbbt-h-4 wdr-rbbt-w-4" aria-hidden />
   </DropdownMenuPrimitive.SubTrigger>
 ))
 DropdownMenuSubTrigger.displayName =
@@ -42,14 +41,16 @@ const DropdownMenuSubContent = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.SubContent>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>
 >(({ className, ...props }, ref) => (
+  <DropdownMenuPrimitive.Portal>
   <DropdownMenuPrimitive.SubContent
     ref={ref}
     className={cn(
-      "wdr-rbbt-z-50 wdr-rbbt-min-w-[8rem] wdr-rbbt-overflow-hidden wdr-rbbt-rounded-md wdr-rbbt-border wdr-rbbt-bg-popover wdr-rbbt-p-1 wdr-rbbt-text-popover-foreground wdr-rbbt-shadow-lg data-[state=open]:wdr-rbbt-animate-in data-[state=closed]:wdr-rbbt-animate-out data-[state=closed]:wdr-rbbt-fade-out-0 data-[state=open]:wdr-rbbt-fade-in-0 data-[state=closed]:wdr-rbbt-zoom-out-95 data-[state=open]:wdr-rbbt-zoom-in-95 data-[side=bottom]:wdr-rbbt-slide-in-from-top-2 data-[side=left]:wdr-rbbt-slide-in-from-right-2 data-[side=right]:wdr-rbbt-slide-in-from-left-2 data-[side=top]:wdr-rbbt-slide-in-from-bottom-2",
+      "wdr-rbbt-font-sans wdr-rbbt-z-50 wdr-rbbt-min-w-[8rem] wdr-rbbt-overflow-hidden wdr-rbbt-rounded-md wdr-rbbt-border wdr-rbbt-bg-popover wdr-rbbt-p-1 wdr-rbbt-text-popover-foreground wdr-rbbt-shadow-lg data-[state=open]:wdr-rbbt-animate-in data-[state=closed]:wdr-rbbt-animate-out data-[state=closed]:wdr-rbbt-fade-out-0 data-[state=open]:wdr-rbbt-fade-in-0 data-[state=closed]:wdr-rbbt-zoom-out-95 data-[state=open]:wdr-rbbt-zoom-in-95 data-[side=bottom]:wdr-rbbt-slide-in-from-top-2 data-[side=left]:wdr-rbbt-slide-in-from-right-2 data-[side=right]:wdr-rbbt-slide-in-from-left-2 data-[side=top]:wdr-rbbt-slide-in-from-bottom-2",
       className
     )}
     {...props}
   />
+  </DropdownMenuPrimitive.Portal>
 ))
 DropdownMenuSubContent.displayName =
   DropdownMenuPrimitive.SubContent.displayName
@@ -63,7 +64,7 @@ const DropdownMenuContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "wdr-rbbt-z-50 wdr-rbbt-min-w-[8rem] wdr-rbbt-overflow-hidden wdr-rbbt-rounded-md wdr-rbbt-border wdr-rbbt-bg-popover wdr-rbbt-p-1 wdr-rbbt-text-popover-foreground wdr-rbbt-shadow-md data-[state=open]:wdr-rbbt-animate-in data-[state=closed]:wdr-rbbt-animate-out data-[state=closed]:wdr-rbbt-fade-out-0 data-[state=open]:wdr-rbbt-fade-in-0 data-[state=closed]:wdr-rbbt-zoom-out-95 data-[state=open]:wdr-rbbt-zoom-in-95 data-[side=bottom]:wdr-rbbt-slide-in-from-top-2 data-[side=left]:wdr-rbbt-slide-in-from-right-2 data-[side=right]:wdr-rbbt-slide-in-from-left-2 data-[side=top]:wdr-rbbt-slide-in-from-bottom-2",
+        "wdr-rbbt-font-sans wdr-rbbt-z-50 wdr-rbbt-min-w-[8rem] wdr-rbbt-overflow-hidden wdr-rbbt-rounded-md wdr-rbbt-border wdr-rbbt-bg-popover wdr-rbbt-p-1 wdr-rbbt-text-popover-foreground wdr-rbbt-shadow-md data-[state=open]:wdr-rbbt-animate-in data-[state=closed]:wdr-rbbt-animate-out data-[state=closed]:wdr-rbbt-fade-out-0 data-[state=open]:wdr-rbbt-fade-in-0 data-[state=closed]:wdr-rbbt-zoom-out-95 data-[state=open]:wdr-rbbt-zoom-in-95 data-[side=bottom]:wdr-rbbt-slide-in-from-top-2 data-[side=left]:wdr-rbbt-slide-in-from-right-2 data-[side=right]:wdr-rbbt-slide-in-from-left-2 data-[side=top]:wdr-rbbt-slide-in-from-bottom-2",
         className
       )}
       {...props}
@@ -105,7 +106,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   >
     <span className="wdr-rbbt-absolute wdr-rbbt-left-2 wdr-rbbt-flex wdr-rbbt-h-3.5 wdr-rbbt-w-3.5 wdr-rbbt-items-center wdr-rbbt-justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
-        <Check className="wdr-rbbt-h-4 wdr-rbbt-w-4" />
+        <i className="wdr wdrf-tick wdr-rbbt-h-4 wdr-rbbt-w-4" aria-hidden />
       </DropdownMenuPrimitive.ItemIndicator>
     </span>
     {children}
@@ -128,7 +129,7 @@ const DropdownMenuRadioItem = React.forwardRef<
   >
     <span className="wdr-rbbt-absolute wdr-rbbt-left-2 wdr-rbbt-flex wdr-rbbt-h-3.5 wdr-rbbt-w-3.5 wdr-rbbt-items-center wdr-rbbt-justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
-        <Circle className="wdr-rbbt-h-2 wdr-rbbt-w-2 wdr-rbbt-fill-current" />
+        <i className="wdr wdrf-radio wdr-rbbt-h-2 wdr-rbbt-w-2 wdr-rbbt-text-current" aria-hidden />
       </DropdownMenuPrimitive.ItemIndicator>
     </span>
     {children}

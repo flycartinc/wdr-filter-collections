@@ -1,20 +1,11 @@
-import React from "react";
-import App from "./App";
-import "./styles/index.css"
+import "./webpack-public-path";
+import "./styles/index.css";
 import {createRoot} from "react-dom/client";
+import App from "./App";
 
-
-let target = document.getElementById("wdr-filter-collection-main");
+const target = document.getElementById("wfc-app");
 if (target) {
-    let root = createRoot(target);
-    root.render(<App/>);
-} else {
-    setTimeout(() => {
-        target = document.getElementById("wdr-filter-collection-main");
-        if (target) {
-            let root = createRoot(target);
-            root.render(<App/>);
-        }
-    }, 1000)
+    // Discount Rules' admin-ui CSS is scoped to this body class (as its own index.tsx sets it)
+    document.body.classList.add("wdr-v3-admin-ui");
+    createRoot(target).render(<App/>);
 }
-

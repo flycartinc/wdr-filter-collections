@@ -1,23 +1,27 @@
 {
   "name": "flycartinc/wdr-filter-collections",
-  "description": "Filter collection for Discount Rule plugin.",
+  "description": "Collections add-on for Discount Rules for WooCommerce (v3).",
   "minimum-stability": "stable",
-  "license": "proprietary",
-  "authors": [
-    {
-      "name": "cartrabbit",
-      "email": "email@example.com"
-    }
-  ],
+  "license": "GPL-3.0-or-later",
   "require": {
-    "php": "7.4.*",
+    "php": ">=7.4",
     "ext-json": "*",
-    "vlucas/valitron": "^1.4",
-    "yahnis-elsts/plugin-update-checker": "^4.11"
+    "yahnis-elsts/plugin-update-checker": "^6.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.5"
   },
   "autoload": {
     "psr-4": {
       "WFC\\": ""
     }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "WFC\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "mkdir -p tests/log && phpunit --testdox --colors=never | tee tests/log/unit.log"
   }
 }

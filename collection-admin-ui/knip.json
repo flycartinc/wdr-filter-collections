@@ -1,0 +1,13 @@
+{
+  "project": [
+    "src/**/*.{ts,tsx}"
+  ],
+  "ignoreDependencies": [
+    "autoprefixer",
+    "postcss-preset-env",
+    "lightningcss"
+  ],
+  "ignore": [
+    "src/components/ui/**"
+  ]
+}

@@ -5,3 +5,5 @@ assets/admin/js/dist
 collection-admin-ui/node_modules
 collection-admin-ui/package-lock.json
 composer.lock
+tests/log
+.phpunit.result.cache
