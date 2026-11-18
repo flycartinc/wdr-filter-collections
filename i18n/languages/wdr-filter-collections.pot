@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T12:51:52+00:00\n"
+"POT-Creation-Date: 2026-11-18T10:15:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: wdr-filter-collections\n"
@@ -39,77 +39,280 @@ msgstr ""
 msgid "Security check failed. Reload the page and try again."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:54
-#: App/Controllers/Admin/Collections.php:76
+#: App/Controllers/Admin/Collections.php:72
+#: App/Controllers/Admin/Collections.php:94
 msgid "Collection not found."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:79
+#: App/Controllers/Admin/Collections.php:97
 msgid "Please correct the highlighted fields."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:86
+#: App/Controllers/Admin/Collections.php:104
 msgid "The collection could not be saved."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:90
+#: App/Controllers/Admin/Collections.php:108
 msgid "Collection saved."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:118
+#: App/Controllers/Admin/Collections.php:136
 msgid "Invalid filter."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:126
+#: App/Controllers/Admin/Collections.php:144
 msgid "The title is required."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:128
+#: App/Controllers/Admin/Collections.php:146
 msgid "The title must be plain text (no HTML)."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:130
+#: App/Controllers/Admin/Collections.php:148
 msgid "The title can have at most 255 characters."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:133
+#: App/Controllers/Admin/Collections.php:151
 msgid "Add at least one filter."
 msgstr ""
 
-#: App/Controllers/Admin/Collections.php:147
+#: App/Controllers/Admin/Collections.php:165
 msgid "This filter type cannot be used in a collection."
 msgstr ""
 
-#: App/Controllers/Admin/Page.php:21
 #: App/Controllers/Admin/Page.php:22
-#: App/Controllers/Admin/Page.php:77
+#: App/Controllers/Admin/Page.php:23
+#: App/Controllers/Admin/Page.php:91
 #: App/Filters/Collection.php:40
-#: App/Route.php:32
+#: App/Route.php:37
+#: App/Route.php:59
 msgid "Collections"
 msgstr ""
 
-#: App/Controllers/Admin/Page.php:25
+#: App/Controllers/Admin/Page.php:26
 msgid "Group products once (products, categories, tags, attributes, SKU, on sale) and use the group in many rules: the Collections filter and Buy X Get Y - Collections."
 msgstr ""
 
-#: App/Controllers/Admin/Page.php:78
+#: App/Controllers/Admin/Page.php:92
 msgid "Back to Discount Rules"
 msgstr ""
 
-#: App/Controllers/Admin/Page.php:79
-msgid "Add Collection"
-msgstr ""
-
-#: App/Controllers/Admin/Page.php:80
-msgid "Collection"
-msgstr ""
-
-#: App/Controllers/Admin/Page.php:81
-msgid "Loading…"
-msgstr ""
-
-#: App/Controllers/Admin/Page.php:82
+#: App/Controllers/Admin/Page.php:93
 msgid "The request failed. Please try again."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:94
+msgid "Edit"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:95
+msgid "Delete"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:96
+msgid "Cancel"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:97
+msgid "Save"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:98
+msgid "OK"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:99
+msgid "Pro"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:100
+msgid "Select"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:101
+msgid "Please enter 2 or more characters"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:102
+msgid "No data available"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:104
+msgid "Add New Collection"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:105
+msgid "Documentation"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:106
+msgid "Search by title or #ID"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:107
+msgid "Select all"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:108
+#: App/Controllers/Admin/Page.php:135
+msgid "Title"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:109
+#: App/Controllers/Admin/Page.php:137
+msgid "Filters"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:110
+msgid "Created"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:111
+msgid "Modified"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:112
+msgid "Action"
+msgstr ""
+
+#. translators: 1: user name, 2: date and time
+#: App/Controllers/Admin/Page.php:114
+msgid "By: %1$s, On: %2$s"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:115
+msgid "No collections found."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:116
+msgid "No collections match your search."
+msgstr ""
+
+#. translators: %d: number of selected collections
+#: App/Controllers/Admin/Page.php:118
+msgid "%d selected"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:119
+msgid "Delete selected"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:120
+msgid "Delete collection?"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:121
+msgid "Delete collections?"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:122
+msgid "The collection will be deleted permanently."
+msgstr ""
+
+#. translators: %d: number of collections
+#: App/Controllers/Admin/Page.php:124
+msgid "The %d selected collections will be deleted permanently."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:125
+msgid "Collection deleted."
+msgstr ""
+
+#. translators: %d: number of collections
+#: App/Controllers/Admin/Page.php:127
+msgid "%d collections deleted."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:128
+msgid "Collection in use"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:129
+msgid "These rules use the collection, so it was not deleted. Remove it from the rules first:"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:131
+msgid "New Collection"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:132
+msgid "Edit Collection"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:133
+msgid "#Collection ID:"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:134
+msgid "Save & Close"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:136
+msgid "Collection Title"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:138
+msgid "Choose the products that belong to this collection (products, categories, attributes, tags, SKU and so on). Use \"Not in list\" to leave some out."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:139
+msgid "Products must match"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:140
+msgid "Match All"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:141
+msgid "Match Any"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:142
+msgid "A product belongs to the collection when it passes every filter."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:143
+msgid "A product belongs to the collection when it passes at least one filter."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:144
+msgid "Add filter"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:145
+msgid "Add at least one filter: an empty collection matches no product."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:146
+msgid "This filter has an error. Edit it to fix it."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:147
+msgid "Remove filter?"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:148
+msgid "The filter leaves the collection when you save it."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:149
+msgid "Save a collection in use?"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:150
+msgid "These rules use this collection. Saving changes the products they discount:"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:152
+msgid "Collections is a Pro feature"
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:153
+msgid "Unlock this feature by upgrading to Discount Rules Pro: group products once and use the group in many rules."
+msgstr ""
+
+#: App/Controllers/Admin/Page.php:154
+msgid "Upgrade to Pro"
 msgstr ""
 
 #: App/Filters/Collection.php:25
@@ -121,6 +324,7 @@ msgid "Should be"
 msgstr ""
 
 #: App/Filters/Collection.php:41
+#: App/Route.php:58
 msgid "Search collections"
 msgstr ""
 
@@ -154,6 +358,14 @@ msgstr ""
 msgid "%s requires Discount Rules to run in v3 mode."
 msgstr ""
 
-#: App/Route.php:33
+#: App/Route.php:38
 msgid "Choose collections whose products get the discount."
+msgstr ""
+
+#: App/Route.php:55
+msgid "Buy X Get Y - Collections"
+msgstr ""
+
+#: App/Rules/BuyXGetYCollections.php:59
+msgid "This collection does not exist."
 msgstr ""

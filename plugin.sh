@@ -27,7 +27,8 @@ wp i18n make-pot . "i18n/languages/$plugin_name.pot" --slug="$plugin_name" --dom
 echo "Copy:"
 rm -rf "$pack_folder"
 mkdir -p "$plugin_folder"
-for item in App assets i18n vendor readme.txt "$plugin_name.php"; do
+# composer.json beside vendor/ (Plugin Check: missing_composer_json_file)
+for item in App assets i18n vendor composer.json readme.txt "$plugin_name.php"; do
   cp -r "$current_dir/$item" "$plugin_folder/$item"
 done
 # source maps and the update checker's own dev files stay out of the zip
