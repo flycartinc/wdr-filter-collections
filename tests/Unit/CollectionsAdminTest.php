@@ -54,4 +54,14 @@ class CollectionsAdminTest extends TestCase {
 		$this->assertSame( [ [ 'id' => 1, 'title' => 'Filter rule' ], [ 'id' => 2, 'title' => 'BXGY rule' ] ], Collections::usedBy( 4 ) );
 		$this->assertSame( [], Collections::usedBy( 5 ) );
 	}
+
+	public function test_a_changed_collection_saves_every_rule_using_it_again_for_the_sale_page(): void {
+		$GLOBALS['wfc_test']['rows']['wdr_discount_rules'] = [
+			1 => [ 'id' => '1', 'title' => 'Filter rule', 'filters' => json_encode( [ [ 'type' => 'collections', 'value' => [ '4' ] ] ] ), 'discount_data' => '' ],
+			2 => [ 'id' => '2', 'title' => 'BXGY rule', 'filters' => '[]', 'discount_data' => json_encode( [ 'type' => 'bxgy_collection', 'ranges' => [ [ 'collections' => [ '4' ] ] ] ] ) ],
+			3 => [ 'id' => '3', 'title' => 'Other', 'filters' => json_encode( [ [ 'type' => 'collections', 'value' => [ '6' ] ] ] ), 'discount_data' => '' ],
+		];
+		Collections::reseedRules( 4 );
+		$this->assertSame( [ [ 'wdr_rule_saved', [ 1 ] ], [ 'wdr_rule_saved', [ 2 ] ] ], $GLOBALS['wfc_test']['done'] );
+	}
 }

@@ -83,14 +83,32 @@ PRIMARY KEY  (id)
 			$ok                 = $id > 0;
 		}
 		unset( self::$cache[ $id ] );
+		if ( $ok ) {
+			self::reseedRules( $id );
+		}
 
 		return $ok ? $id : 0;
 	}
 
 	public static function remove( int $id ): bool {
 		unset( self::$cache[ $id ] );
+		$removed = (bool) self::deleteById( $id );
+		if ( $removed ) {
+			self::reseedRules( $id );
+		}
 
-		return (bool) self::deleteById( $id );
+		return $removed;
+	}
+
+	/**
+	 * A collection's members changed without any product or rule save: every rule using it is saved again for Discount Rules —
+	 * its sale page index rows are seeded again (Core's `wdr_rule_saved`, docs/v3/sale-page-plan.md S8, P4).
+	 */
+	public static function reseedRules( int $id ): void {
+		foreach ( self::usedBy( $id ) as $rule ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Discount Rules' own hook (wdr_ prefix)
+			do_action( 'wdr_rule_saved', $rule['id'] );
+		}
 	}
 
 	/**

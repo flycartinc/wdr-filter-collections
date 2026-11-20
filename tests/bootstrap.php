@@ -56,6 +56,11 @@ function add_action( $tag, $callback, $priority = 10, $accepted_args = 1 ) {
 	return true;
 }
 
+// every call lands in $GLOBALS['wfc_test']['done'] ([ tag, args ]); nothing runs
+function do_action( $tag, ...$args ) {
+	$GLOBALS['wfc_test']['done'][] = [ $tag, $args ];
+}
+
 function add_filter( $tag, $callback, $priority = 10, $accepted_args = 1 ) {
 	return add_action( $tag, $callback, $priority, $accepted_args );
 }
