@@ -1,10 +1,10 @@
 === Discount Rules: Collections ===
 Contributors: flycart
 Tags: discount rules, collections, woocommerce discounts, buy x get y, product groups
-Requires at least: 6.0
+Requires at least: 7.1
 Tested up to: 7.1
-Requires PHP: 7.4
-Stable tag: 2.0.0
+Requires PHP: 8.1
+Stable tag: 3.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,7 +51,7 @@ The add-on installs, but the Collections screens, the filter and Buy X Get Y - C
 
 == Changelog ==
 
-= 2.0.0 =
+= 3.0.0 =
 * Rebuilt for Discount Rules v3: new Collections screens (list with search, sort and bulk delete; the collection editor with
   Discount Rules' own filters).
 * The Collections filter and Buy X Get Y - Collections for Discount Rules v3 Pro.
