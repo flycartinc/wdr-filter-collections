@@ -6,13 +6,15 @@ define( 'ABSPATH', sys_get_temp_dir() . '/' );
 define( 'ARRAY_A', 'ARRAY_A' );
 define( 'OBJECT', 'OBJECT' );
 define( 'WFC_PLUGIN_NAME', 'Discount Rules: Collections' );
-define( 'WFC_PLUGIN_VERSION', '2.0.0' );
+define( 'WFC_PLUGIN_VERSION', '3.0.0' );
 define( 'WFC_PLUGIN_FILE', __DIR__ . '/../wdr-filter-collections.php' );
 define( 'WFC_PLUGIN_PATH', dirname( __DIR__ ) . '/' );
 define( 'WFC_PLUGIN_URL', 'http://example.test/wp-content/plugins/wdr-filter-collections/' );
+// WordPress and WooCommerce as wdr-filter-collections.php (v3's minimum). PHP stays at 7.4.0: the suite runs on PHP 7.4 CLI, and the
+// real 8.1.0 would make every failure() 'php'.
 define( 'WFC_REQUIRED_PHP_VERSION', '7.4.0' );
-define( 'WFC_REQUIRED_WP_VERSION', '6.0' );
-define( 'WFC_REQUIRED_WC_VERSION', '9.0' );
+define( 'WFC_REQUIRED_WP_VERSION', '7.1' );
+define( 'WFC_REQUIRED_WC_VERSION', '11.3' );
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -21,7 +23,7 @@ function wfc_test_reset( array $state = [] ): void {
 	$GLOBALS['wfc_test'] = array_merge( [
 		'options'     => [],
 		'active'      => [],           // active plugin files
-		'wp_version'  => '6.8',
+		'wp_version'  => '7.2',
 		'is_admin'    => false,
 		'deactivated' => [],           // deactivate_plugins() calls
 		'queries'     => [],           // BaseModel::executeDatabaseQuery() SQL
@@ -103,6 +105,12 @@ function wp_json_encode( $data ) {
 
 function wp_strip_all_tags( $text ) {
 	return trim( strip_tags( $text ) );
+}
+
+function plugin_basename( $file ) {
+	$file = realpath( $file ) ?: $file;
+
+	return basename( dirname( $file ) ) . '/' . basename( $file );
 }
 
 // Discount Rules Core: only what the add-on uses. BaseModel answers reads from $GLOBALS['wfc_test']['rows'][<table>] (id => row).

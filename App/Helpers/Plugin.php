@@ -8,9 +8,9 @@ use WFC\App\Setup;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * When the add-on runs, and why not. Discount Rules' v3 Core fires `wdr_after_init` only after its own checks passed (PHP 7.4,
- * WordPress 6.0, WooCommerce 9.0 — the same floors as ours) and never in v2 mode, so reaching `boot()` is the requirement check;
- * `failure()` only explains, in wp-admin, why it was not reached.
+ * When the add-on runs, and why not. Discount Rules' v3 Core fires `wdr_after_init` only after its own checks passed (v3's minimum:
+ * PHP 8.1, WordPress 7.1, WooCommerce 11.3 — the same as our header — or lower where support's snippet lowered it) and never in v2
+ * mode, so reaching `boot()` is the requirement check; `failure()` only explains, in wp-admin, why it was not reached.
  */
 class Plugin {
 	/** @var bool */

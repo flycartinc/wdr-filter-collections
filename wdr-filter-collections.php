@@ -3,16 +3,17 @@
  * Plugin Name:          Discount Rules: Collections
  * Plugin URI:           https://www.flycart.org
  * Description:          Reusable product collections for Discount Rules: a Collections filter and Buy X Get Y - Collections.
- * Version:              2.0.0
- * Requires at least:    6.0
- * Requires PHP:         7.4
+ * Version:              3.0.0
+ * Requires at least:    7.1
+ * Requires PHP:         8.1
  * Author:               Flycart
  * Author URI:           https://www.flycart.org
  * Text Domain:          wdr-filter-collections
  * Domain Path:          /i18n/languages
  * License:              GPL v3 or later
  * License URI:          https://www.gnu.org/licenses/gpl-3.0.html
- * WC requires at least: 9.0
+ * WC requires at least: 11.3
+ * WC tested up to:      11.3
  * Requires Plugins:     woocommerce
  */
 
@@ -26,14 +27,14 @@ add_action( 'before_woocommerce_init', function () {
 } );
 
 defined( 'WFC_PLUGIN_NAME' ) || define( 'WFC_PLUGIN_NAME', 'Discount Rules: Collections' );
-defined( 'WFC_PLUGIN_VERSION' ) || define( 'WFC_PLUGIN_VERSION', '2.0.0' );
+defined( 'WFC_PLUGIN_VERSION' ) || define( 'WFC_PLUGIN_VERSION', '3.0.0' );
 defined( 'WFC_PLUGIN_SLUG' ) || define( 'WFC_PLUGIN_SLUG', 'wdr-filter-collections' );
 defined( 'WFC_PLUGIN_FILE' ) || define( 'WFC_PLUGIN_FILE', __FILE__ );
 defined( 'WFC_PLUGIN_PATH' ) || define( 'WFC_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 defined( 'WFC_PLUGIN_URL' ) || define( 'WFC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-defined( 'WFC_REQUIRED_PHP_VERSION' ) || define( 'WFC_REQUIRED_PHP_VERSION', '7.4.0' );
-defined( 'WFC_REQUIRED_WP_VERSION' ) || define( 'WFC_REQUIRED_WP_VERSION', '6.0' );
-defined( 'WFC_REQUIRED_WC_VERSION' ) || define( 'WFC_REQUIRED_WC_VERSION', '9.0' );
+defined( 'WFC_REQUIRED_PHP_VERSION' ) || define( 'WFC_REQUIRED_PHP_VERSION', '8.1.0' );
+defined( 'WFC_REQUIRED_WP_VERSION' ) || define( 'WFC_REQUIRED_WP_VERSION', '7.1' );
+defined( 'WFC_REQUIRED_WC_VERSION' ) || define( 'WFC_REQUIRED_WC_VERSION', '11.3' );
 
 if ( ! file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	return;

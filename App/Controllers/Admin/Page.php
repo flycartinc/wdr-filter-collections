@@ -18,9 +18,11 @@ class Page {
 	const NONCE = 'wfc-collections';
 
 	public static function addonEntry( array $addons ): array {
-		$addons[ Setup::ADDON_SLUG ] = [
+		// over the remote list's entry (static.flycart.net discount_rule/list.json), not instead of it: its icon, add-on link and
+		// requirements stay on the card
+		$addons[ Setup::ADDON_SLUG ] = array_merge( $addons[ Setup::ADDON_SLUG ] ?? [], [
 			'name'        => __( 'Collections', 'wdr-filter-collections' ),
-			'label'       => __( 'Collections', 'wdr-filter-collections' ),
+			'label'       => __( 'Features', 'wdr-filter-collections' ),
 			'author'      => 'Flycart',
 			'version'     => WFC_PLUGIN_VERSION,
 			'description' => __( 'Group products once (products, categories, tags, attributes, SKU, on sale) and use the group in many rules: the Collections filter and Buy X Get Y - Collections.', 'wdr-filter-collections' ),
@@ -28,7 +30,7 @@ class Page {
 			'page_url'    => '{addon_page}',
 			'is_pro'      => true,
 			'is_external' => true,
-		];
+		] );
 
 		return $addons;
 	}

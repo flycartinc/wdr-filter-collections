@@ -1,6 +1,6 @@
 {
   "name": "wdr-filter-collections-admin-ui",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "Collections add-on admin app — same stack and versions as Discount Rules' admin-ui; outputs ../assets/admin/js/dist/main.bundle.js + ../assets/admin/css/dist/style.css",
   "sideEffects": [

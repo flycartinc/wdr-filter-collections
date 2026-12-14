@@ -18,17 +18,20 @@ class PluginTest extends TestCase {
 		$booted->setValue( null, false );
 	}
 
-	private function site( array $active, string $wc_version = '11.3.0', string $wp = '6.8' ): void {
+	private function site( array $active, string $wc_version = '11.3.2', string $wp = '7.2' ): void {
 		wfc_test_reset( [ 'options' => [ 'active_plugins' => $active, 'woocommerce_version' => $wc_version ], 'wp_version' => $wp ] );
 	}
 
 	public function test_the_first_missing_requirement_is_the_reason(): void {
-		$this->site( [ self::WC, self::WDR ], '11.3.0', '5.9' );
+		$this->site( [ self::WC, self::WDR ], '11.3.2', '7.0' );
 		$this->assertSame( 'wp', Plugin::failure() );
 		$this->site( [ self::WDR ] );
 		$this->assertSame( 'wc', Plugin::failure() );
-		$this->site( [ self::WC, self::WDR ], '8.9.1' );
+		$this->site( [ self::WC, self::WDR ], '11.2.9' );
 		$this->assertSame( 'wc_version', Plugin::failure() );
+		// exactly the minimum (WordPress 7.1, WooCommerce 11.3.0) passes: the rest is Discount Rules
+		$this->site( [ self::WC, self::WDR ], '11.3.0', '7.1' );
+		$this->assertSame( 'wdr_v3', Plugin::failure() );
 		$this->site( [ self::WC ] );
 		$this->assertSame( 'wdr', Plugin::failure() );
 	}
@@ -45,7 +48,8 @@ class PluginTest extends TestCase {
 			$this->assertStringStartsWith( 'Discount Rules: Collections requires ', Plugin::message( $reason ), $reason );
 		}
 		$this->assertStringContainsString( 'v3 mode', Plugin::message( 'wdr_v3' ) );
-		$this->assertStringContainsString( 'WooCommerce 9.0', Plugin::message( 'wc_version' ) );
+		$this->assertStringContainsString( 'WooCommerce 11.3', Plugin::message( 'wc_version' ) );
+		$this->assertStringContainsString( 'WordPress 7.1', Plugin::message( 'wp' ) );
 	}
 
 	public function test_boot_runs_once_makes_the_table_and_registers_the_slug(): void {
