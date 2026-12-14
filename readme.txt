@@ -24,7 +24,7 @@ Define it once and use it in as many rules as you like:
 Edit a collection and every rule that uses it follows at once. A collection a rule uses cannot be deleted, and saving one asks
 first, listing those rules.
 
-Requirements: WooCommerce 9.0 or later and Discount Rules 3.0 or later. The Collections filter and Buy X Get Y - Collections
+Requirements: WooCommerce 11.3 or later and Discount Rules 3.0 or later. The Collections filter and Buy X Get Y - Collections
 need Discount Rules Pro.
 
 == Installation ==
@@ -57,7 +57,4 @@ The add-on installs, but the Collections screens, the filter and Buy X Get Y - C
 * The Collections filter and Buy X Get Y - Collections for Discount Rules v3 Pro.
 * Rules read a collection live: an edit reaches every rule at once.
 * A collection in use cannot be deleted; saving one lists the rules it changes.
-* Requires WordPress 6.0, PHP 7.4, WooCommerce 9.0 and Discount Rules 3.0.
-
-= 1.2.2 =
-* The add-on for Discount Rules v2.
+* Requires WordPress 7.1, PHP 8.1, WooCommerce 11.3 and Discount Rules 3.0.
